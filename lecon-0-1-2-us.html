@@ -22,86 +22,38 @@
     </div>
   </header>
 
-  <main id=top>
-    <section class=hero aria-labelledby=lesson-hero-title>
-      <div class=hero__bg aria-hidden=true></div>
-      <div class=hero__grid aria-hidden=true></div>
-
-      <div class=hero__content>
-        <div class=hero__intro>
-          <span class=hero__eyebrow>
-            <i class="fa fa-graduation-cap" aria-hidden=true></i>
-            Lesson 0.1.2 · Module 0.1 · Free
-          </span>
-          <h1 id=lesson-hero-title class=hero__title>Your first Kotlin program, val, var and types</h1>
-          <p class=hero__desc>You already know how to break a task down into inputs, processing and output. By the end of this lesson, you will be able to translate a simple algorithm into Kotlin, choose between val and var, declare the four pieces of TaskFlow task data with suitable types and check their output in the console.</p>
-          <div class=hero__actions>
-            <a href=/formation-us.html class="btn btn--outline">
-              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
-            </a>
-            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
-          </div>
+  <main id=top data-lesson="0.1.2">
+    <section class=reader-head aria-labelledby=lesson-hero-title>
+      <div class=container>
+        <div class=reader-links>
+          <a class=back-program href="/formation-us.html#program">← Back to lessons</a>
+          <a class=language href="/lecon-0-1-2.html" lang=fr hreflang=fr>Français</a>
         </div>
-
-        <div class=hero__visual>
-          <div class=hero__card>
-            <div class=lesson-hero-meta>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-clock-o" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Duration</span>
-                  <span class=lesson-hero-meta__value>60 min</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-bookmark" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Module</span>
-                  <span class=lesson-hero-meta__value>0.1</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-unlock" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Access</span>
-                  <span class=lesson-hero-meta__value>Free</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-graduation-cap" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Number</span>
-                  <span class=lesson-hero-meta__value>0.1.2</span>
-                </div>
-              </div>
-            </div>
-            <span class="hero__badge hero__badge--1">
-              <i class="fa fa-code" aria-hidden=true></i>
-              TaskFlow
-            </span>
-            <span class="hero__badge hero__badge--2">
-              <i class="fa fa-android" aria-hidden=true></i>
-              Android
-            </span>
-          </div>
-        </div>
+        <h1 id=lesson-hero-title>Your first Kotlin program, val, var and types</h1>
+        <p class=reader-meta>
+          <strong>Lesson 0.1.2</strong>
+          <span>Module 0.1</span>
+          <span class=lesson-hero-meta__value>60 min</span>
+          <span>Free</span>
+        </p>
+        <p class=reader-goal>You already know how to break a task down into inputs, processing and output. By the end of this lesson, you will be able to translate a simple algorithm into Kotlin, choose between val and var, declare the four pieces of TaskFlow task data with suitable types and check their output in the console.</p><a class=start-reading href="#tab-theory">Start lesson ↓</a>
       </div>
     </section>
-
-    <section class="lesson-content section-padding">
+    <section class=lesson-content>
       <div class=container>
-
-<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs aria-label="Lesson 0.1.2"><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
 <a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+          <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Turn a paper algorithm into a Kotlin program you can run in the console.</h2>
+<details class=outline><summary>In this lesson</summary><ol><li><a href="#topic-1">From pseudocode to a program</a></li><li><a href="#topic-2">Understand the basic vocabulary</a></li><li><a href="#topic-3">Choose val, var and a type</a></li><li><a href="#topic-4">Run your first Kotlin program</a></li><li><a href="#topic-5">Guided example — Main.kt</a></li></ol></details>
+<figure class=concept><figcaption>Read the updated status</figcaption><ol><li><code>var isCompleted = false</code></li><li><code>isCompleted = true</code></li><li><code>println(isCompleted) → true</code></li></ol></figure>
 <h3 class=prereq>Prerequisites</h3>
 <p class=lesson-text>You can break a task down into inputs, processing and output and follow pseudocode by hand. You need a browser with internet access to use Kotlin Playground or an existing Kotlin console environment. No previous Kotlin experience or Android Studio installation is required.</p>
-<h3 class=topic><span>01</span>From pseudocode to a program</h3>
+<h3 class=topic id=topic-1><span>01</span>From pseudocode to a program</h3>
 <p class=lesson-text>Recall the previous lesson. The inputs are the four pieces of information about a fictional task. Processing marks the task as completed. This time, the output shows the status both before and after processing.</p>
 <h4>Pseudocode</h4>
 <pre class=lesson-code><code>INPUT
@@ -120,13 +72,13 @@ SET isCompleted TO true
 OUTPUT AFTER PROCESSING
 DISPLAY isCompleted</code></pre>
 <p class=lesson-text>Pause here. Which instruction changes the task? Write down the value of <code>isCompleted</code> at each DISPLAY instruction that reads it. Which three pieces of information remain unchanged?</p>
-<h3 class=topic><span>02</span>Understand the basic vocabulary</h3>
+<h3 class=topic id=topic-2><span>02</span>Understand the basic vocabulary</h3>
 <p class=lesson-text>Kotlin is a programming language. A program is a sequence of instructions written according to the rules of that language.</p>
 <ul><li>The console is the area where the program displays its output.</li><li>A variable is a named piece of data that the program can read.</li><li>A type specifies which values a variable can hold.</li><li>A declaration introduces a variable. Initialization gives it its first value.</li><li>An assignment gives a value to a variable. Reassignment gives an already initialized variable another value.</li></ul>
 <p class=lesson-text>In Kotlin, <code>fun</code> introduces a function, a named block of instructions. In this program, execution starts in main(). The braces { and } enclose the instructions to run. An argument is a value supplied to a function when it is called.</p>
 <p class=lesson-text>The empty parentheses in main() indicate that this version receives no arguments.</p>
 <p class=lesson-text><code>println</code>(title) displays the current value of title and then moves to the next line. <code>println</code>() with empty parentheses produces a blank line. Text following // on a line is a comment for the reader. Kotlin ignores it during execution.</p>
-<h3 class=topic><span>03</span>Choose val, var and a type</h3>
+<h3 class=topic id=topic-3><span>03</span>Choose val, var and a type</h3>
 <p class=lesson-text>Read this declaration from left to right.</p>
 <pre class=lesson-code><code>val id: Long = 12L</code></pre>
 <p class=lesson-text><code>val</code> indicates that id cannot be reassigned after initialization. id is the name, <code>Long</code> is the type after the colon, and 12L is the initial value assigned using =.</p>
@@ -138,12 +90,12 @@ isCompleted = true</code></pre>
 <ul><li>id uses <code>Long</code>, an integer type that supports a wider range of values than <code>Int</code>. The uppercase L in 12L explicitly marks the number as a <code>Long</code>.</li><li>title uses <code>String</code> for text enclosed in double quotation marks.</li><li><code>isCompleted</code> uses <code>Boolean</code> for the logical values <code>true</code> and <code>false</code>, written without quotation marks. <code>false</code> means incomplete and <code>true</code> means completed.</li><li>description uses <code>String?</code> to accept text or <code>null</code>. The question mark allows an absent value. Write <code>null</code> without quotation marks. The text "<code>null</code>" contains four characters, and "" is an empty string. Both are present text values.</li></ul>
 <p class=lesson-text><code>Int</code> is another integer type. For example, <code>val</code> <code>daysRemaining</code>: <code>Int</code> = 3 represents three days remaining. This additional example prepares you for the next lesson. It is separate from the four pieces of task data in this exercise.</p>
 <p class=lesson-text>Before continuing, choose <code>val</code> or <code>var</code> for each of the four variables in the room booking scenario. Explain which choice depends on the planned change.</p>
-<h3 class=topic><span>04</span>Run your first Kotlin program</h3>
+<h3 class=topic id=topic-4><span>04</span>Run your first Kotlin program</h3>
 <p class=lesson-text>Open https://play.kotlinlang.org in a browser or open an existing Kotlin console project. The editor is the area where you enter code. <code>Main.kt</code> is the file name used for the Kotlin source code in this lesson.</p>
 <ul><li>In Kotlin Playground, replace the sample code in the editor with the complete guided program below. In a local console project, open or create <code>Main.kt</code> and enter the same program.</li><li>Keep just one <code>fun</code> main() in the editor. Run the guided example, starter program and completed program separately by replacing the previous code each time.</li><li>Select Run or the triangular run button. Read the output area from top to bottom.</li><li>If the environment reports a compilation error, Kotlin could not turn the code into a runnable program. Start with the first reported line. Check the spelling, capitalization, quotation marks, parentheses and braces, then try again.</li></ul>
 <p class=lesson-text>Kotlin already provides the features used in these programs. You do not need to add any code libraries or write any instructions to make these features available. Use only the fictional data supplied in the lesson.</p>
-<h3 class=topic><span>05</span>Guided example — Main.kt</h3>
-<pre class=lesson-code><code>fun main() {
+<h3 class=topic id=topic-5><span>05</span>Guided example — Main.kt</h3>
+<div class=worked-pair><div><pre class=lesson-code><code>fun main() {
     val id: Long = 12L
     val title: String = "Book room"
     val description: String? = null
@@ -153,14 +105,12 @@ isCompleted = true</code></pre>
     println(isCompleted)
     isCompleted = true
     println(isCompleted)
-}</code></pre>
-<p class=lesson-text>Predict the three output lines before running the program. Compare your prediction with the pseudocode. Then run the program and read the explanation below.</p>
-<h4>Expected output</h4>
+}</code></pre></div><div><p class=lesson-text>Predict the three output lines before running the program. Compare your prediction with the pseudocode. Then run the program and read the explanation below.</p><h4>Expected output</h4>
 <pre class=lesson-code><code>Book room
 false
-true</code></pre>
+true</code></pre></div></div>
 <h4>Guided explanation</h4>
-<ol><li>The four declarations supply the input values. The description is absent.</li><li><code>println</code>(title) displays Book room. The first <code>println</code>(<code>isCompleted</code>) displays <code>false</code>.</li><li><code>isCompleted</code> = <code>true</code> marks the task as completed. 4. The final <code>println</code>(<code>isCompleted</code>) displays <code>true</code>. The identifier and description exist even though this example leaves them out of the output. An editor may flag these two unused variables as warnings. They do not prevent this program from running under standard Kotlin settings.</li></ol>
+<ol><li>The four declarations supply the input values. The description is absent.</li><li><code>println</code>(title) displays Book room. The first <code>println</code>(<code>isCompleted</code>) displays <code>false</code>.</li><li><code>isCompleted</code> = <code>true</code> marks the task as completed.</li><li>The final <code>println</code>(<code>isCompleted</code>) displays <code>true</code>. The identifier and description exist even though this example leaves them out of the output. An editor may flag these two unused variables as warnings. They do not prevent this program from running under standard Kotlin settings.</li></ol>
 <p class=lesson-text>If your output differs, locate the first difference and trace the variable read at that point. Each attempt gives you information about what to check next.</p>
 <aside class=lesson-analogie><h3>An analogy</h3><p class=lesson-text>Imagine a tracking card on your desk. You write the number and title in pen because they stay the same throughout this exercise. You write the status in pencil so you can change it. The pen represents <code>val</code> and the pencil represents <code>var</code>.</p>
 <p class=lesson-text>The card also has an optional description area. Leaving it unfilled represents an absent description, expressed by <code>null</code> in Kotlin.</p></aside>
@@ -179,6 +129,7 @@ fun main() {
     println(title)
     println(isCompleted)
 }</code></pre></details>
+
 <div class=practice-plan><h3>Lesson plan</h3><span>6 steps · 60 min</span></div>
 <section class=practice-step>
 <h4><span class=step-index>1</span><span>Relate the task fields to the algorithm</span><span class=step-time>5 min</span></h4>
@@ -232,77 +183,33 @@ fun main() {
 
     isCompleted = true
     println(isCompleted)
-}
-
-/*
-RÉSOLUTION — FR
-1. Conserve les trois déclarations de départ. Ajoute val description: String? =
-"Check totals". La description reste identique pendant cette exécution et son type
-autorise aussi une absence.
-2. Insère println(description) après println(title). Les quatre premiers affichages
-présentent l’identifiant, le titre, la description et l’état initial false.
-3. Écris isCompleted = true après le premier affichage de l’état. Le mot-clé var de
-la déclaration initiale autorise cette nouvelle affectation.
-4. Ajoute println(isCompleted) pour lire le nouvel état. La cinquième ligne affiche
-true.
-
-SOLUTION — EN
-1. Keep the three original declarations. Add val description: String? = "Check
-totals". The description stays the same during this run and its type also permits
-an absent value.
-2. Insert println(description) after println(title). The first four print
-statements display the identifier, title, description and initial status false.
-3. Write isCompleted = true after printing the status for the first time. The var
-keyword in the original declaration allows this reassignment.
-4. Add println(isCompleted) to read the updated status. The fifth line displays
-true.
-
-SORTIE DU PROGRAMME DE DÉPART / STARTER PROGRAM OUTPUT
-101
+}</code></pre><ol><li>Keep the three original declarations. Add <code>val</code> description: <code>String?</code> = "Check totals". The description stays the same during this run and its type also permits an absent value.</li><li>Insert <code>println</code>(description) after <code>println</code>(title). The first four print statements display the identifier, title, description and initial status <code>false</code>.</li><li>Write <code>isCompleted</code> = <code>true</code> after printing the status for the first time. The <code>var</code> keyword in the original declaration allows this reassignment.</li><li>Add <code>println</code>(<code>isCompleted</code>) to read the updated status. The fifth line displays <code>true</code>.</li></ol><h4>Starter program output</h4><pre class=lesson-code><code>101
 Prepare report
-false
-
-RÉSULTAT ATTENDU / EXPECTED OUTPUT
-101
+false</code></pre><h4>Expected output</h4><pre class=lesson-code><code>101
 Prepare report
 Check totals
 false
-true
-
-TEST DE LA DESCRIPTION / DESCRIPTION TEST
-FR — Remplace temporairement "Check totals" par null sans guillemets. Seule la
-troisième ligne devient null. Le texte "null" produirait le même affichage, mais
-représenterait un texte présent. Rétablis "Check totals".
-EN — Temporarily replace "Check totals" with null without quotation marks. Only the
-third line changes to null. The string "null" would produce the same output but
-would represent present text. Restore "Check totals".
-
-DÉFI FACULTATIF / OPTIONAL CHALLENGE
-FR — Avec true comme état initial, les deux derniers affichages donnent true puis
-true. Attribuer true à une variable qui vaut déjà true conserve sa valeur. Rétablis
-false pour retrouver le scénario initial.
-EN — With true as the initial status, the last two print statements produce true
-followed by true. Assigning true to a variable that already holds true preserves
-its value. Restore false to return to the original scenario.
-*/</code></pre></details>
+true</code></pre><h4>Description test</h4><p class=lesson-text>Temporarily replace "Check totals" with <code>null</code> without quotation marks. Only the third line changes to <code>null</code>. The string "<code>null</code>" would produce the same output but would represent present text. Restore "Check totals".</p><h4>Optional challenge</h4><p class=lesson-text>With <code>true</code> as the initial status, the last two print statements produce <code>true</code> followed by <code>true</code>. Assigning <code>true</code> to a variable that already holds <code>true</code> preserves its value. Restore <code>false</code> to return to the original scenario.</p></details>
 <a class=lesson-next href="#tab-quiz">Take the quiz →</a>
 </div></section>
-<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz>
+<h2>Test your understanding</h2>
+<p>Choose one answer per question. You can try again after all three.</p><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>In Main.kt, which declaration allows the instruction isCompleted = true to change a Boolean status initially set to false?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>val isCompleted: Boolean = false</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>var isCompleted: String = "false"</span></button><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>B</span><span>var isCompleted: Boolean = false</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>var isCompleted: String = "false"</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>val isCompleted: String = "false"</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>B is correct. var allows reassignment and Boolean accepts false and true. The declarations
+<span class=quiz-option-letter>C</span><span>val isCompleted: Boolean = false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>val isCompleted: String = "false"</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>var allows reassignment and Boolean accepts false and true. The declarations
 using val prevent reassignment, and String holds text rather than Boolean values.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Which declaration represents an optional text description that is currently absent?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>val description: String = null</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>val description: String = "null"</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>C</span><span>val description: String? = null</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>val description: Boolean = false</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>C is correct. String? accepts text or null. Here, null indicates that the description is absent.
+<span class=quiz-option-letter>A</span><span>val description: Boolean = false</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>B</span><span>val description: String? = null</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>val description: String = "null"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>val description: String = null</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>String? accepts text or null. Here, null indicates that the description is absent.
 String alone excludes null, "null" is text and Boolean represents a logical value.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>What does this snippet print inside main()?<code class=quiz-snippet>var isCompleted: Boolean = false
 println(isCompleted)
@@ -310,19 +217,46 @@ isCompleted = true
 println(isCompleted)</code></span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>A</span><span>false followed by true</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>true followed by false</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>true followed by true</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>false followed by false</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>A is correct. The instructions run in order. The first call to println reads false. The
-assignment changes isCompleted to true, which the second call then displays.</p></div></div></div></section>
-<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Declaring val isCompleted: Boolean = false and then writing isCompleted = true.</h4>
-<p class=lesson-error__why>After initialization, a variable declared with val cannot be reassigned. Kotlin rejects the second assignment. Write var isCompleted: Boolean = false, then use isCompleted = true when the status changes.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Writing val description: String? = "null" to indicate an absent description.</h4>
-<p class=lesson-error__why>The quotation marks create a four-character string. The console displays the same characters for this string and for an absent value, even though the two values are different. Write val description: String? = null and check in the code that null appears without quotation marks.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Placing isCompleted = true before both calls to println(isCompleted).</h4>
-<p class=lesson-error__why>Both print statements then read the updated value and display true twice. The initial status is never displayed. Place the assignment between the two calls to println(isCompleted) and check that false appears before true.</p></div></div></section>
-<section id=tab-resume class="lesson-panel"><div class=lesson-resume>You translated pseudocode into a Kotlin program in Main.kt. You can use val for a variable you will not reassign, var for a variable you need to reassign and println(value) to observe the result. You represented a task using Long, String, Boolean and String?, distinguished Int from Long and checked the status before and after the change.</div><a class=lesson-next href="/lecon-0-1-3-us.html">Next lesson · 0.1.3 →</a></section>
+<span class=quiz-option-letter>B</span><span>false followed by false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>true followed by false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>true followed by true</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>The instructions run in order. The first call to println reads false. The
+assignment changes isCompleted to true, which the second call then displays.</p></div></div><div class=quiz-result>
+<strong role=status></strong><button type=button hidden>Try again</button></div>
+<a class=lesson-next href="#tab-errors">Review common errors →</a></div></section>
+<section id=tab-errors class="lesson-panel"><div class=study><h2>Spot the difference</h2><article class=lesson-error>
+<h3 class=lesson-error__title>Declaring val isCompleted: Boolean = false and then writing isCompleted = true.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>val isCompleted = false
+isCompleted = true</code></div>
+<div><strong>Correction</strong><code>var isCompleted = false
+isCompleted = true</code></div>
+</div><p class=lesson-error__why>After initialization, a variable declared with <code>val</code> cannot be reassigned. Kotlin rejects the second assignment. Write <code>var</code> <code>isCompleted</code>: <code>Boolean</code> = <code>false</code>, then use <code>isCompleted</code> = <code>true</code> when the status changes.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Writing val description: String? = "null" to indicate an absent description.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>val description: String? = &quot;null&quot;</code></div>
+<div><strong>Correction</strong><code>val description: String? = null</code></div>
+</div><p class=lesson-error__why>The quotation marks create a four-character string. The console displays the same characters for this string and for an absent value, even though the two values are different. Write <code>val</code> description: <code>String?</code> = <code>null</code> and check in the code that <code>null</code> appears without quotation marks.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Placing isCompleted = true before both calls to println(isCompleted).</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>isCompleted = true
+println(isCompleted)
+println(isCompleted)</code></div>
+<div><strong>Correction</strong><code>println(isCompleted)
+isCompleted = true
+println(isCompleted)</code></div>
+</div><p class=lesson-error__why>Both print statements then read the updated value and display <code>true</code> twice. The initial status is never displayed. Place the assignment between the two calls to <code>println</code>(<code>isCompleted</code>) and check that <code>false</code> appears before <code>true</code>.</p></article><a class=lesson-next href="#tab-resume">Review the summary →</a></div></section>
+<section id=tab-resume class="lesson-panel"><div class=study>
+<h2>Key takeaways</h2>
+<div class=lesson-resume><ul><li>You translated pseudocode into a Kotlin program in <code>Main.kt</code>.</li><li>You can use <code>val</code> for a variable you will not reassign, <code>var</code> for a variable you need to reassign and <code>println</code>(value) to observe the result.</li><li>You represented a task using <code>Long</code>, <code>String</code>, <code>Boolean</code> and <code>String?</code>, distinguished <code>Int</code> from <code>Long</code> and checked the status before and after the change.</li></ul></div>
+<h3>Quick check</h3>
+<p class=lesson-text>Does the console tell you whether <code>null</code> is a string or an absent value?</p>
+<details class=self-check><summary>Show the answer</summary><p class=lesson-text>Both look the same when printed. In the declaration, &quot;<code>null</code>&quot; is text and <code>null</code> indicates an absent value.</p></details>
+<fieldset class=checklist><legend>I can now</legend>
+<label><input type=checkbox><span>Choose a type for each field</span></label><label><input type=checkbox><span>Decide between <code>val</code> and <code>var</code></span></label><label><input type=checkbox><span>Compare the output of two <code>println</code> calls</span></label>
+<p role=status></p>
+<small>Tick all three skills to complete this lesson. Progress is saved in this browser.</small>
+</fieldset><a class=lesson-next href="/lecon-0-1-3-us.html">Next lesson · 0.1.3 — Comparisons, conditions and priorities →</a></div></section>
         </div>
       </div>
     </section>

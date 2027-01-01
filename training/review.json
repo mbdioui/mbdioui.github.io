@@ -1,0 +1,112 @@
+{
+  "0.1.1": {
+    "caption": ["Rename a task", "Renommer une tâche"],
+    "flow": ["READ Task", "SET Task.title TO newTitle", "Buy paper"],
+    "en": ["If the status is already true, what changes when you set it to true again?", "The record keeps the same values. The output still shows the title followed by true."],
+    "fr": ["Que se passe-t-il si tu attribues true à un état qui vaut déjà true ?", "La fiche conserve ses valeurs. Le programme affiche toujours le titre puis true."],
+    "examples": [
+      ["OUTPUT\n  READ Task", "INPUT\n  READ Task"],
+      ["DISPLAY true", "SET Task.isCompleted TO true\nDISPLAY Task.isCompleted"],
+      ["DISPLAY Task.isCompleted\nSET Task.isCompleted TO true", "SET Task.isCompleted TO true\nDISPLAY Task.isCompleted"]
+    ]
+  },
+  "0.1.2": {
+    "caption": ["Read the updated status", "Lire le nouvel état"],
+    "flow": ["var isCompleted = false", "isCompleted = true", "println(isCompleted) → true"],
+    "en": ["Does the console tell you whether null is a string or an absent value?", "Both look the same when printed. In the declaration, \"null\" is text and null indicates an absent value."],
+    "fr": ["La console permet-elle de distinguer le texte \"null\" d’une valeur absente ?", "Les deux affichages sont identiques. Dans la déclaration, \"null\" est du texte et null indique une valeur absente."],
+    "examples": [
+      ["val isCompleted = false\nisCompleted = true", "var isCompleted = false\nisCompleted = true"],
+      ["val description: String? = \"null\"", "val description: String? = null"],
+      ["isCompleted = true\nprintln(isCompleted)\nprintln(isCompleted)", "println(isCompleted)\nisCompleted = true\nprintln(isCompleted)"]
+    ]
+  },
+  "0.1.3": {
+    "caption": ["Guided example · An open task due today", "Exemple guidé · Une tâche à terminer aujourd’hui"],
+    "flow": ["isCompleted = false", "daysRemaining = 0", "NOW"],
+    "en": ["A task is overdue, urgent and already complete. Which priority wins in the workshop?", "DONE. The check for completion comes first, so later branches cannot overwrite the result."],
+    "fr": ["Une tâche urgente et en retard est déjà terminée. Quelle priorité l’atelier lui donne-t-il ?", "DONE. La première branche vérifie si la tâche est terminée. Les branches suivantes ne modifient donc plus le résultat."],
+    "examples": [
+      ["daysRemaining < 3", "daysRemaining <= 3"],
+      ["isUrgent && daysRemaining <= 0", "isUrgent || daysRemaining <= 0"],
+      ["if (isCompleted) priority = \"DONE\"\nif (isUrgent) priority = \"HIGH\"", "if (isCompleted) priority = \"DONE\"\nelse if (isUrgent) priority = \"HIGH\""]
+    ]
+  },
+  "0.2.1": {
+    "caption": ["Print every number in the range", "Afficher chaque nombre de l’intervalle"],
+    "flow": ["1..3", "println(taskNumber)", "1 → 2 → 3"],
+    "en": ["What gets printed if taskCount is zero?", "Only the separator. Both ranges are empty, and the separator is outside the loops."],
+    "fr": ["Qu’affiche le programme si taskCount vaut zéro ?", "Seulement le séparateur. Les deux intervalles sont vides et le séparateur se trouve en dehors des boucles."],
+    "examples": [
+      ["1..4", "1..5"],
+      ["5..1", "5 downTo 1"],
+      ["for (n in 1..5) {\n    println(n)\n    println(\"---\")\n}", "for (n in 1..5) {\n    println(n)\n}\nprintln(\"---\")"]
+    ]
+  },
+  "0.2.2": {
+    "caption": ["Calculate how many tasks remain", "Calculer le nombre de tâches restantes"],
+    "flow": ["remainingTasks(5, 2)", "return total - completed", "3"],
+    "en": ["Why do two completed tasks require two independent checks?", "Each true value should add one. An else if would skip the second check after the first succeeds."],
+    "fr": ["Pourquoi faut-il deux tests indépendants pour compter deux tâches terminées ?", "Chaque valeur true doit ajouter une unité. Avec else if, le second test serait ignoré dès que le premier réussit."],
+    "examples": [
+      ["remainingTasks(5, 2)\ntotal ← 2\ncompleted ← 5", "remainingTasks(5, 2)\ntotal ← 5\ncompleted ← 2"],
+      ["println(count)", "return count"],
+      ["if (firstCompleted) count = count + 1\nelse if (secondCompleted) count = count + 1", "if (firstCompleted) count = count + 1\nif (secondCompleted) count = count + 1"]
+    ]
+  },
+  "0.2.3": {
+    "caption": ["Follow the counter for three tasks", "Suivre le compteur pour trois tâches"],
+    "flow": ["true · false · true", "0 → 1 → 1 → 2", "2/3"],
+    "en": ["How many completed tasks does the function return for an empty list?", "Zero. The loop never runs, so the counter keeps its starting value."],
+    "fr": ["Combien de tâches terminées la fonction renvoie-t-elle pour une liste vide ?", "Zéro. La boucle ne s’exécute pas et le compteur garde sa valeur initiale."],
+    "examples": [
+      ["if (task.isCompleted) \"[ ]\" else \"[x]\"", "if (task.isCompleted) \"[x]\" else \"[ ]\""],
+      ["for (task in tasks) {\n    if (task.isCompleted) {\n        count = count + 1\n        return count\n    }\n}", "for (task in tasks) {\n    if (task.isCompleted) {\n        count = count + 1\n    }\n}\nreturn count"],
+      ["count = count + 1", "if (task.isCompleted) {\n    count = count + 1\n}"]
+    ]
+  },
+  "1.1.1": {
+    "caption": ["From project to emulator", "Du projet à l’émulateur"],
+    "flow": ["Android Studio", "Gradle", "Android Emulator"],
+    "en": ["How do you check that the activity displays your change?", "Run the app on the emulator, stop it and run it again. Check for Hello TaskFlow! on both launches."],
+    "fr": ["Comment vérifier que l’activité affiche bien ta modification ?", "Lance l’application sur l’émulateur, arrête-la puis relance-la. Vérifie que Hello TaskFlow! s’affiche les deux fois."],
+    "examples": [
+      ["API < 26", "API 35 ≥ minSdk 26"],
+      ["Gradle Sync ✗ → Run", "Gradle Sync ✓ → Run"],
+      ["@Preview → Hello TaskFlow!", "MainActivity → Hello TaskFlow!"]
+    ]
+  },
+  "1.1.2": {
+    "caption": ["Build a label with makeLabel", "Composer un libellé avec makeLabel"],
+    "flow": ["Task · 7L · Read", "makeLabel(sample)", "Read (#7)"],
+    "en": ["What does createTask use if the description argument is omitted?", "The default is null. The nullable String? parameter allows the description to be absent."],
+    "fr": ["Que vaut la description si tu omets cet argument dans createTask ?", "Par défaut, elle vaut null. Le type String? permet de représenter une description absente."],
+    "examples": [
+      ["println(task.title)", "return task.title"],
+      ["description: String = null", "description: String? = null"],
+      ["\"#task.id - task.title\"", "\"#${task.id} - ${task.title}\""]
+    ]
+  },
+  "1.1.3": {
+    "caption": ["How actionLabel handles a blank title", "Comment actionLabel traite un titre vide"],
+    "flow": ["title = \"   \"", "title.isBlank() → true", "ADD_TITLE"],
+    "en": ["In the workshop, what does taskStatus(\"   \", true) return?", "INVALID. The title contains only spaces, so the first branch wins before the completion check."],
+    "fr": ["Dans l’atelier, que renvoie taskStatus(\"   \", true) ?", "INVALID. Le titre ne contient que des espaces. La première branche l’emporte avant le test de l’état."],
+    "examples": [
+      ["val status = if (isCompleted) \"DONE\"", "val status = if (isCompleted) \"DONE\" else \"PENDING\""],
+      ["isCompleted -> \"DONE\"\ntitle.isBlank() -> \"INVALID\"", "title.isBlank() -> \"INVALID\"\nisCompleted -> \"DONE\""],
+      ["title == \"\"", "title.isBlank()"]
+    ]
+  },
+  "1.1.4": {
+    "caption": ["Copy a task and keep its identifier", "Copier une tâche en conservant son identifiant"],
+    "flow": ["7 · Write report", "draft.copy(title = \"Review report\")", "7 · Review report"],
+    "en": ["Does original == original.copy() evaluate to true?", "Yes. The new instance has the same values for all four primary constructor properties."],
+    "fr": ["L’expression original == original.copy() vaut-elle true ?", "Oui. La nouvelle instance conserve les valeurs des quatre propriétés du constructeur principal."],
+    "examples": [
+      ["title: String", "val title: String"],
+      ["original.isCompleted = true", "val completed = original.copy(isCompleted = true)"],
+      ["original.copy(title = \"Book room\")", "Task(id = 102L, title = \"Book room\")"]
+    ]
+  }
+}

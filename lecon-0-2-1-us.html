@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.1 · Loops and ranges</title><meta name=description content="By the end of these 55 minutes, you will be able to write a Kotlin for loop, traverse a range in both directions, and predict the values printed to the console."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.1 · Loops and ranges</title><meta name=description content="By the end of this lesson, you will be able to write a Kotlin for loop, traverse a range in both directions, and predict the values printed to the console."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
   <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
 
   <header class=navbar>
@@ -22,86 +22,38 @@
     </div>
   </header>
 
-  <main id=top>
-    <section class=hero aria-labelledby=lesson-hero-title>
-      <div class=hero__bg aria-hidden=true></div>
-      <div class=hero__grid aria-hidden=true></div>
-
-      <div class=hero__content>
-        <div class=hero__intro>
-          <span class=hero__eyebrow>
-            <i class="fa fa-graduation-cap" aria-hidden=true></i>
-            Lesson 0.2.1 · Module 0.2 · Free
-          </span>
-          <h1 id=lesson-hero-title class=hero__title>Loops and ranges</h1>
-          <p class=hero__desc>By the end of these 55 minutes, you will be able to write a Kotlin for loop, traverse a range in both directions, and predict the values printed to the console.</p>
-          <div class=hero__actions>
-            <a href=/formation-us.html class="btn btn--outline">
-              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
-            </a>
-            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
-          </div>
+  <main id=top data-lesson="0.2.1">
+    <section class=reader-head aria-labelledby=lesson-hero-title>
+      <div class=container>
+        <div class=reader-links>
+          <a class=back-program href="/formation-us.html#program">← Back to lessons</a>
+          <a class=language href="/lecon-0-2-1.html" lang=fr hreflang=fr>Français</a>
         </div>
-
-        <div class=hero__visual>
-          <div class=hero__card>
-            <div class=lesson-hero-meta>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-clock-o" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Duration</span>
-                  <span class=lesson-hero-meta__value>55 min</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-bookmark" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Module</span>
-                  <span class=lesson-hero-meta__value>0.2</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-unlock" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Access</span>
-                  <span class=lesson-hero-meta__value>Free</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-graduation-cap" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Number</span>
-                  <span class=lesson-hero-meta__value>0.2.1</span>
-                </div>
-              </div>
-            </div>
-            <span class="hero__badge hero__badge--1">
-              <i class="fa fa-code" aria-hidden=true></i>
-              TaskFlow
-            </span>
-            <span class="hero__badge hero__badge--2">
-              <i class="fa fa-android" aria-hidden=true></i>
-              Android
-            </span>
-          </div>
-        </div>
+        <h1 id=lesson-hero-title>Loops and ranges</h1>
+        <p class=reader-meta>
+          <strong>Lesson 0.2.1</strong>
+          <span>Module 0.2</span>
+          <span class=lesson-hero-meta__value>55 min</span>
+          <span>Free</span>
+        </p>
+        <p class=reader-goal>By the end of this lesson, you will be able to write a Kotlin for loop, traverse a range in both directions, and predict the values printed to the console.</p><a class=start-reading href="#tab-theory">Start lesson ↓</a>
       </div>
     </section>
-
-    <section class="lesson-content section-padding">
+    <section class=lesson-content>
       <div class=container>
-
-<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs aria-label="Lesson 0.2.1"><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
 <a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+          <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Predict which task numbers a loop will print before you run it.</h2>
+<details class=outline><summary>In this lesson</summary><ol><li><a href="#topic-1">Understand repetition</a></li><li><a href="#topic-2">Read a Kotlin loop</a></li><li><a href="#topic-3">Change direction</a></li><li><a href="#topic-4">Use a variable as an endpoint</a></li></ol></details>
+<figure class=concept><figcaption>Print every number in the range</figcaption><ol><li><code>1..3</code></li><li><code>println(taskNumber)</code></li><li><code>1 → 2 → 3</code></li></ol></figure>
 <h3 class=prereq>Prerequisites</h3>
 <p class=lesson-text>You can run a Kotlin console program, declare an integer with <code>val</code>, print a value with <code>println</code> and read a simple if condition. In the previous lesson, you worked with comparisons and operator precedence.</p>
-<h3 class=topic><span>01</span>Understand repetition</h3>
+<h3 class=topic id=topic-1><span>01</span>Understand repetition</h3>
 <p class=lesson-text>A loop repeats a block of instructions. Each pass through the block is called an iteration. A for loop processes successive values in order.</p>
 <p class=lesson-text>An integer range describes consecutive integers between two limits called endpoints. In Kotlin, 1..3 is an ascending range that includes both endpoints. It contains 1, 2 and 3.</p>
 <p class=lesson-text>Before reading further, write down the numbers you expect this pseudocode to print.</p>
@@ -109,7 +61,7 @@
 PRINT number
 END FOR</code></pre>
 <p class=lesson-text>The first iteration prints 1, the second prints 2 and the third prints 3. The loop then ends.</p>
-<h3 class=topic><span>02</span>Read a Kotlin loop</h3>
+<h3 class=topic id=topic-2><span>02</span>Read a Kotlin loop</h3>
 <p class=lesson-text>In for (taskNumber in 1..3), for introduces the loop. The keyword in associates taskNumber with each successive value of the range. Kotlin updates taskNumber automatically. The braces enclose the instructions that repeat.</p>
 <p class=lesson-text>The text --- serves as a separator between groups of output lines.</p>
 <h4>Worked example</h4>
@@ -127,11 +79,11 @@ END FOR</code></pre>
 3
 ---</code></pre>
 <p class=lesson-text>The first <code>println</code> runs three times. The second comes after the closing brace of the loop and runs once.</p>
-<h3 class=topic><span>03</span>Change direction</h3>
+<h3 class=topic id=topic-3><span>03</span>Change direction</h3>
 <p class=lesson-text>The expression 3 downTo 1 creates a descending sequence. It starts at 3 and decreases by 1 until it includes 1.</p>
 <p class=lesson-text>Replace 1..3 in the example with 3 downTo 1. The expected output is 3, 2, 1 and then ---, each on a separate line.</p>
 <p class=lesson-text>Now predict the result of replacing the expression with 3..1. The .. operator creates an ascending range. Starting at 3 and moving upward cannot reach 1, so the range is empty. The loop runs zero times and only --- appears.</p>
-<h3 class=topic><span>04</span>Use a variable as an endpoint</h3>
+<h3 class=topic id=topic-4><span>04</span>Use a variable as an endpoint</h3>
 <p class=lesson-text>With <code>val</code> <code>taskCount</code> = 3, the expression 1..taskCount visits 1, 2 and 3. The expression <code>taskCount</code> downTo 1 visits 3, 2 and 1.</p>
 <p class=lesson-text>Use the comparisons you already know to predict whether a sequence contains any values. The ascending range 1..taskCount is nonempty when 1 &lt;= <code>taskCount</code>. The descending sequence <code>taskCount</code> downTo 1 is nonempty when <code>taskCount</code> &gt;= 1.</p>
 <p class=lesson-text>For <code>taskCount</code> equal to 0, both comparisons are <code>false</code>. Neither loop prints a number. The instruction between the loops still runs once.</p>
@@ -148,6 +100,8 @@ fun main() {
     val taskCount = 5
     println(taskCount)
 }</code></pre></details>
+<div class=cases><table><caption>Check the loop direction</caption><thead><tr><th scope=col>Range</th><th scope=col>Output</th></tr></thead>
+<tbody><tr><td>1..5</td><td>1 2 3 4 5</td></tr><tr><td>5 downTo 1</td><td>5 4 3 2 1</td></tr><tr><td>5..1</td><td>No output</td></tr></tbody></table></div>
 <div class=practice-plan><h3>Lesson plan</h3><span>6 steps · 55 min</span></div>
 <section class=practice-step>
 <h4><span class=step-index>1</span><span>Predict the value of taskCount</span><span class=step-time>5 min</span></h4>
@@ -206,61 +160,85 @@ fun main() {
 fun main() {
     val taskCount = 5
 
-    // 1. Afficher les numéros de 1 à taskCount inclus.
     // 1. Print the numbers from 1 through taskCount inclusive.
     for (taskNumber in 1..taskCount) {
         println(taskNumber)
     }
 
-    // 2. Afficher le séparateur une seule fois, hors des boucles.
     // 2. Print the separator exactly once, outside both loops.
     println("---")
 
-    // 3. Afficher les numéros de taskCount à 1 inclus en reculant.
     // 3. Print the numbers from taskCount down to 1 inclusive.
     for (taskNumber in taskCount downTo 1) {
         println(taskNumber)
     }
 
-    // 4. Si taskCount vaut 0, 1..0 et 0 downTo 1 sont vides.
-    // Seul le séparateur est alors affiché.
     // 4. If taskCount is 0, 1..0 and 0 downTo 1 are empty.
     // Only the separator is printed in that case.
 }</code></pre></details>
 <a class=lesson-next href="#tab-quiz">Take the quiz →</a>
 </div></section>
-<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz>
+<h2>Test your understanding</h2>
+<p>Choose one answer per question. You can try again after all three.</p><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Which values does the loop for (n in 2..5) { println(n) } print?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>2, 3, 4</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>3, 4, 5</span></button><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>B</span><span>2, 3, 4, 5</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>1, 2, 3, 4, 5</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>3, 4, 5</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>The range 2..5 starts at 2 and includes 5. The loop runs four times and prints 2, 3, 4 and 5.</p></div></div><div class=quiz-question>
+<span class=quiz-option-letter>C</span><span>2, 3, 4</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>1, 2, 3, 4, 5</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>The range 2..5 starts at 2 and includes 5. The loop runs four times and prints 2, 3, 4 and 5.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Which expression visits exactly the values 4, 3, 2, 1 in that order?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>4..1</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>1..4</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>C</span><span>4 downTo 1</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>4 downTo 0</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>downTo decreases the value by 1 on each iteration. The final endpoint 1 is included. With
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>4 downTo 1</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>1..4</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>4..1</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>4 downTo 0</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>downTo decreases the value by 1 on each iteration. The final endpoint 1 is included. With
 4..1, the loop would run zero times.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>The program contains for (n in 1..3) { println(n) } followed by println("---") after the closing brace. How many times does the separator appear?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>A</span><span>Once</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>Three times</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>Four times</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>Zero times</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>Only println(n) belongs to the repeated block. The program reaches println("---") once after
-all three iterations are complete.</p></div></div></div></section>
-<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Writing 1..4 when the required numbers run from 1 through 5.</h4>
-<p class=lesson-error__why>The .. operator includes the upper endpoint of a nonempty integer range. With 1..4, the last number printed is 4, so 5 is missing. Write 1..5 and count the five included values before running the program.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Using 5..1 to count backward.</h4>
-<p class=lesson-error__why>The .. operator creates an ascending range. When the starting endpoint is greater than the ending endpoint, the range is empty. Write 5 downTo 1 and check that the first number printed is 5 and the last is 1.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Putting the separator inside the first loop.</h4>
-<p class=lesson-error__why>Every instruction inside the loop's braces repeats for each number. The separator then appears after every number and disappears entirely when the range is empty. Move println("---") after the closing brace of the first loop and before the second loop. Check that a single line separates the two sequences.</p></div></div></section>
-<section id=tab-resume class="lesson-panel"><div class=lesson-resume>A for loop repeats a block for each value in a sequence. The .. operator creates an ascending integer range, and downTo creates a descending sequence. Both endpoints are included when traversal is possible. An empty sequence produces zero iterations. In this program, the separator placed between the loops is printed exactly once, even when both sequences are empty.</div><a class=lesson-next href="/lecon-0-2-2-us.html">Next lesson · 0.2.2 →</a></section>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>Three times</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>Four times</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>Zero times</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>D</span><span>Once</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>Only println(n) belongs to the repeated block. The program reaches println("---") once after
+all three iterations are complete.</p></div></div><div class=quiz-result>
+<strong role=status></strong><button type=button hidden>Try again</button></div>
+<a class=lesson-next href="#tab-errors">Review common errors →</a></div></section>
+<section id=tab-errors class="lesson-panel"><div class=study><h2>Spot the difference</h2><article class=lesson-error>
+<h3 class=lesson-error__title>Writing 1..4 when the required numbers run from 1 through 5.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>1..4</code></div>
+<div><strong>Correction</strong><code>1..5</code></div>
+</div><p class=lesson-error__why>The .. operator includes the upper endpoint of a nonempty integer range. With 1..4, the last number printed is 4, so 5 is missing. Write 1..5 and count the five included values before running the program.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Using 5..1 to count backward.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>5..1</code></div>
+<div><strong>Correction</strong><code>5 downTo 1</code></div>
+</div><p class=lesson-error__why>The .. operator creates an ascending range. When the starting endpoint is greater than the ending endpoint, the range is empty. Write 5 downTo 1 and check that the first number printed is 5 and the last is 1.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Putting the separator inside the first loop.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>for (n in 1..5) {
+    println(n)
+    println(&quot;---&quot;)
+}</code></div>
+<div><strong>Correction</strong><code>for (n in 1..5) {
+    println(n)
+}
+println(&quot;---&quot;)</code></div>
+</div><p class=lesson-error__why>Every instruction inside the loop's braces repeats for each number. The separator then appears after every number and disappears entirely when the range is empty. Move <code>println</code>("---") after the closing brace of the first loop and before the second loop. Check that a single line separates the two sequences.</p></article><a class=lesson-next href="#tab-resume">Review the summary →</a></div></section>
+<section id=tab-resume class="lesson-panel"><div class=study>
+<h2>Key takeaways</h2>
+<div class=lesson-resume><ul><li>A for loop repeats a block for each value in a sequence.</li><li>The .. operator creates an ascending integer range, and downTo creates a descending sequence. Both endpoints are included when traversal is possible.</li><li>An empty sequence produces zero iterations. In this program, the separator placed between the loops is printed exactly once, even when both sequences are empty.</li></ul></div>
+<h3>Quick check</h3>
+<p class=lesson-text>What gets printed if <code>taskCount</code> is zero?</p>
+<details class=self-check><summary>Show the answer</summary><p class=lesson-text>Only the separator. Both ranges are empty, and the separator is outside the loops.</p></details>
+<fieldset class=checklist><legend>I can now</legend>
+<label><input type=checkbox><span>Set the bounds of a range</span></label><label><input type=checkbox><span>Traverse it with a for loop</span></label><label><input type=checkbox><span>Reverse the order with <code>downTo</code></span></label>
+<p role=status></p>
+<small>Tick all three skills to complete this lesson. Progress is saved in this browser.</small>
+</fieldset><a class=lesson-next href="/lecon-0-2-2-us.html">Next lesson · 0.2.2 — Functions, parameters and return values →</a></div></section>
         </div>
       </div>
     </section>

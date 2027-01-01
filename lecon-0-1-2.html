@@ -22,87 +22,39 @@
     </div>
   </header>
 
-  <main id=top>
-    <section class=hero aria-labelledby=lesson-hero-title>
-      <div class=hero__bg aria-hidden=true></div>
-      <div class=hero__grid aria-hidden=true></div>
-
-      <div class=hero__content>
-        <div class=hero__intro>
-          <span class=hero__eyebrow>
-            <i class="fa fa-graduation-cap" aria-hidden=true></i>
-            Leçon 0.1.2 · Module 0.1 · Offert
-          </span>
-          <h1 id=lesson-hero-title class=hero__title>Premier programme Kotlin, val, var et types</h1>
-          <p class=hero__desc>Tu sais déjà décomposer une tâche en entrées, traitement et sortie. À la fin de cette leçon, tu sauras traduire un algorithme simple en Kotlin, choisir entre val et var, déclarer les quatre données d’une tâche TaskFlow avec les types adaptés et vérifier leur affichage dans la console.</p>
-          <div class=hero__actions>
-            <a href=/formation.html class="btn btn--outline">
-              <i class="fa fa-arrow-left" aria-hidden=true></i> Retour aux leçons
-            </a>
-            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
-          </div>
+  <main id=top data-lesson="0.1.2">
+    <section class=reader-head aria-labelledby=lesson-hero-title>
+      <div class=container>
+        <div class=reader-links>
+          <a class=back-program href="/formation.html#program">← Retour aux leçons</a>
+          <a class=language href="/lecon-0-1-2-us.html" lang=en hreflang=en>English</a>
         </div>
-
-        <div class=hero__visual>
-          <div class=hero__card>
-            <div class=lesson-hero-meta>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-clock-o" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Durée</span>
-                  <span class=lesson-hero-meta__value>60 min</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-bookmark" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Module</span>
-                  <span class=lesson-hero-meta__value>0.1</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-unlock" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Accès</span>
-                  <span class=lesson-hero-meta__value>Offert</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-graduation-cap" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Numéro</span>
-                  <span class=lesson-hero-meta__value>0.1.2</span>
-                </div>
-              </div>
-            </div>
-            <span class="hero__badge hero__badge--1">
-              <i class="fa fa-code" aria-hidden=true></i>
-              TaskFlow
-            </span>
-            <span class="hero__badge hero__badge--2">
-              <i class="fa fa-android" aria-hidden=true></i>
-              Android
-            </span>
-          </div>
-        </div>
+        <h1 id=lesson-hero-title>Premier programme Kotlin, val, var et types</h1>
+        <p class=reader-meta>
+          <strong>Leçon 0.1.2</strong>
+          <span>Module 0.1</span>
+          <span class=lesson-hero-meta__value>60 min</span>
+          <span>Offert</span>
+        </p>
+        <p class=reader-goal>Tu sais déjà décomposer une tâche en entrées, traitement et sortie. À la fin de cette leçon, tu sauras traduire un algorithme simple en Kotlin, choisir entre val et var, déclarer les quatre données d’une tâche TaskFlow avec les types adaptés et vérifier leur affichage dans la console.</p><a class=start-reading href="#tab-theory">Commencer ↓</a>
       </div>
     </section>
-
-    <section class="lesson-content section-padding">
+    <section class=lesson-content>
       <div class=container>
-
-<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs aria-label="Leçon 0.1.2"><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
 <a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+          <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Passe d’un algorithme sur papier à un programme Kotlin exécutable dans la console.</h2>
+<details class=outline><summary>Dans cette leçon</summary><ol><li><a href="#topic-1">Du pseudocode au programme</a></li><li><a href="#topic-2">Comprendre le vocabulaire de base</a></li><li><a href="#topic-3">Choisir val, var et un type</a></li><li><a href="#topic-4">Exécuter ton premier programme Kotlin</a></li><li><a href="#topic-5">Exemple guidé — Main.kt</a></li></ol></details>
+<figure class=concept><figcaption>Lire le nouvel état</figcaption><ol><li><code>var isCompleted = false</code></li><li><code>isCompleted = true</code></li><li><code>println(isCompleted) → true</code></li></ol></figure>
 <h3 class=prereq>Prérequis</h3>
 <p class=lesson-text>Tu sais décomposer une tâche en entrées, traitement et sortie et dérouler un pseudocode à la main. Tu as besoin d’un navigateur avec accès à Internet pour utiliser Kotlin Playground ou d’un environnement Kotlin pour programmes console déjà opérationnel.</p>
 <p class=lesson-text>Aucune expérience préalable en Kotlin ni installation d’Android Studio n’est nécessaire.</p>
-<h3 class=topic><span>01</span>Du pseudocode au programme</h3>
+<h3 class=topic id=topic-1><span>01</span>Du pseudocode au programme</h3>
 <p class=lesson-text>Reprends la leçon précédente. Les entrées sont les quatre données d’une tâche fictive. Le traitement consiste à marquer cette tâche comme terminée. Cette fois, la sortie montre son état avant et après le traitement.</p>
 <h4>Pseudocode</h4>
 <pre class=lesson-code><code>INPUT
@@ -121,14 +73,14 @@ SET isCompleted TO true
 OUTPUT AFTER PROCESSING
 DISPLAY isCompleted</code></pre>
 <p class=lesson-text>Fais une pause ici. Quelle instruction modifie la tâche ? Note la valeur de <code>isCompleted</code> à chaque instruction DISPLAY qui la lit. Quelles sont les trois données qui restent identiques ?</p>
-<h3 class=topic><span>02</span>Comprendre le vocabulaire de base</h3>
+<h3 class=topic id=topic-2><span>02</span>Comprendre le vocabulaire de base</h3>
 <p class=lesson-text>Kotlin est un langage de programmation. Un programme est une suite d’instructions écrites selon les règles de ce langage.</p>
 <ul><li>La console est la zone où le programme affiche ses résultats.</li><li>Une variable est une donnée nommée que le programme peut lire.</li><li>Un type précise les valeurs qu’une variable peut contenir.</li><li>Une déclaration introduit une variable. L’initialisation lui donne sa première valeur.</li><li>Une affectation attribue une valeur à une variable. Une réaffectation attribue une autre valeur à une variable déjà initialisée.</li></ul>
 <p class=lesson-text>En Kotlin, <code>fun</code> introduit une fonction, un bloc d’instructions qui porte un nom. Dans ce programme, l’exécution commence dans main(). Les accolades { et } délimitent les instructions à exécuter. Un argument est une valeur fournie à une fonction lors de son appel.</p>
 <p class=lesson-text>Les parenthèses vides de main() indiquent que cette version ne reçoit aucun argument.</p>
 <p class=lesson-text><code>println</code>(title) affiche la valeur actuelle de title, puis passe à la ligne. <code>println</code>() avec des parenthèses vides produit une ligne vide. Le texte qui suit // sur une ligne est un commentaire destiné à la personne qui lit le code.</p>
 <p class=lesson-text>Kotlin l’ignore pendant l’exécution.</p>
-<h3 class=topic><span>03</span>Choisir val, var et un type</h3>
+<h3 class=topic id=topic-3><span>03</span>Choisir val, var et un type</h3>
 <p class=lesson-text>Lis cette déclaration de gauche à droite.</p>
 <pre class=lesson-code><code>val id: Long = 12L</code></pre>
 <p class=lesson-text><code>val</code> indique que id ne peut plus être réaffecté après son initialisation. id est le nom, <code>Long</code> est le type indiqué après les deux-points et 12L est la valeur initiale attribuée avec =.</p>
@@ -140,12 +92,12 @@ isCompleted = true</code></pre>
 <ul><li>id utilise <code>Long</code>, un type de nombre entier qui accepte une plage de valeurs plus étendue que <code>Int</code>. Le L majuscule de 12L indique explicitement que ce nombre est de type <code>Long</code>.</li><li>title utilise <code>String</code> pour du texte entre guillemets doubles.</li><li><code>isCompleted</code> utilise <code>Boolean</code> pour les valeurs logiques <code>true</code> et <code>false</code>, écrites sans guillemets. <code>false</code> signifie non terminée et <code>true</code> signifie terminée.</li><li>description utilise <code>String?</code> pour accepter du texte ou <code>null</code>. Le point d’interrogation autorise une absence de valeur. Écris <code>null</code> sans guillemets. Le texte "<code>null</code>" contient quatre caractères et "" est une chaîne vide. Dans les deux cas, une valeur textuelle est présente.</li></ul>
 <p class=lesson-text><code>Int</code> est un autre type de nombre entier. Par exemple, <code>val</code> <code>daysRemaining</code>: <code>Int</code> = 3 représente trois jours restants. Cet exemple supplémentaire prépare la prochaine leçon. Il est indépendant des quatre données de la tâche de cet exercice.</p>
 <p class=lesson-text>Avant de poursuivre, choisis <code>val</code> ou <code>var</code> pour chacune des quatre variables du scénario de réservation de salle. Explique quel choix dépend du changement prévu.</p>
-<h3 class=topic><span>04</span>Exécuter ton premier programme Kotlin</h3>
+<h3 class=topic id=topic-4><span>04</span>Exécuter ton premier programme Kotlin</h3>
 <p class=lesson-text>Ouvre https://play.kotlinlang.org dans un navigateur ou ouvre un projet Kotlin pour la console déjà opérationnel. L’éditeur est la zone où tu saisis le code. <code>Main.kt</code> est le nom du fichier de code source Kotlin utilisé dans cette leçon.</p>
 <ul><li>Dans Kotlin Playground, remplace le code proposé dans l’éditeur par le programme guidé complet ci-dessous. Dans un projet console local, ouvre ou crée <code>Main.kt</code> et saisis le même programme.</li><li>Garde un seul <code>fun</code> main() dans l’éditeur. Exécute séparément l’exemple guidé, le programme de départ et le programme complété en remplaçant le code précédent à chaque fois.</li><li>Sélectionne Run ou le bouton triangulaire d’exécution. Lis la zone de sortie de haut en bas.</li><li>Si l’environnement signale une erreur de compilation, Kotlin n’a pas pu transformer le code en programme exécutable. Commence par la première ligne signalée. Vérifie l’orthographe, les majuscules, les guillemets, les parenthèses et les accolades, puis réessaie.</li></ul>
 <p class=lesson-text>Kotlin fournit déjà les fonctionnalités utilisées dans ces programmes. Tu n’as besoin d’ajouter ni bibliothèque de code ni instruction pour accéder à ces fonctionnalités. Utilise uniquement les données fictives fournies dans la leçon.</p>
-<h3 class=topic><span>05</span>Exemple guidé — Main.kt</h3>
-<pre class=lesson-code><code>fun main() {
+<h3 class=topic id=topic-5><span>05</span>Exemple guidé — Main.kt</h3>
+<div class=worked-pair><div><pre class=lesson-code><code>fun main() {
     val id: Long = 12L
     val title: String = "Book room"
     val description: String? = null
@@ -155,14 +107,12 @@ isCompleted = true</code></pre>
     println(isCompleted)
     isCompleted = true
     println(isCompleted)
-}</code></pre>
-<p class=lesson-text>Prédis les trois lignes de sortie avant de lancer le programme. Compare ta prédiction au pseudocode. Exécute ensuite le programme et lis l’explication ci-dessous.</p>
-<h4>Résultat attendu</h4>
+}</code></pre></div><div><p class=lesson-text>Prédis les trois lignes de sortie avant de lancer le programme. Compare ta prédiction au pseudocode. Exécute ensuite le programme et lis l’explication ci-dessous.</p><h4>Résultat attendu</h4>
 <pre class=lesson-code><code>Book room
 false
-true</code></pre>
+true</code></pre></div></div>
 <h4>Explication guidée</h4>
-<ol><li>Les quatre déclarations fournissent les valeurs d’entrée. La description est absente.</li><li><code>println</code>(title) affiche Book room. Le premier <code>println</code>(<code>isCompleted</code>) affiche <code>false</code>.</li><li><code>isCompleted</code> = <code>true</code> marque la tâche comme terminée. 4. Le dernier <code>println</code>(<code>isCompleted</code>) affiche <code>true</code>. L’identifiant et la description existent même si cet exemple ne les affiche pas. L’éditeur peut signaler ces deux variables inutilisées par des avertissements. Avec les réglages Kotlin standard, ils n’empêchent pas l’exécution de ce programme.</li></ol>
+<ol><li>Les quatre déclarations fournissent les valeurs d’entrée. La description est absente.</li><li><code>println</code>(title) affiche Book room. Le premier <code>println</code>(<code>isCompleted</code>) affiche <code>false</code>.</li><li><code>isCompleted</code> = <code>true</code> marque la tâche comme terminée.</li><li>Le dernier <code>println</code>(<code>isCompleted</code>) affiche <code>true</code>. L’identifiant et la description existent même si cet exemple ne les affiche pas. L’éditeur peut signaler ces deux variables inutilisées par des avertissements. Avec les réglages Kotlin standard, ils n’empêchent pas l’exécution de ce programme.</li></ol>
 <p class=lesson-text>Si ta sortie diffère, repère le premier écart et retrace la valeur de la variable lue à cet endroit. Chaque essai te donne une indication sur le prochain point à vérifier.</p>
 <aside class=lesson-analogie><h3>Une image pour comprendre</h3><p class=lesson-text>Imagine une fiche de suivi sur ton bureau. Tu écris le numéro et le titre au stylo parce qu’ils restent identiques pendant cet exercice. Tu notes l’état au crayon pour pouvoir le modifier. Le stylo représente <code>val</code> et le crayon représente <code>var</code>.</p>
 <p class=lesson-text>La fiche comporte aussi une zone de description facultative. La laisser non renseignée représente une description absente, exprimée par <code>null</code> en Kotlin.</p></aside>
@@ -182,6 +132,7 @@ fun main() {
     println(title)
     println(isCompleted)
 }</code></pre></details>
+
 <div class=practice-plan><h3>Déroulé de la leçon</h3><span>6 étapes · 60 min</span></div>
 <section class=practice-step>
 <h4><span class=step-index>1</span><span>Relier les champs de la tâche à l’algorithme</span><span class=step-time>5 min</span></h4>
@@ -235,78 +186,34 @@ fun main() {
 
     isCompleted = true
     println(isCompleted)
-}
-
-/*
-RÉSOLUTION — FR
-1. Conserve les trois déclarations de départ. Ajoute val description: String? =
-"Check totals". La description reste identique pendant cette exécution et son type
-autorise aussi une absence.
-2. Insère println(description) après println(title). Les quatre premiers affichages
-présentent l’identifiant, le titre, la description et l’état initial false.
-3. Écris isCompleted = true après le premier affichage de l’état. Le mot-clé var de
-la déclaration initiale autorise cette nouvelle affectation.
-4. Ajoute println(isCompleted) pour lire le nouvel état. La cinquième ligne affiche
-true.
-
-SOLUTION — EN
-1. Keep the three original declarations. Add val description: String? = "Check
-totals". The description stays the same during this run and its type also permits
-an absent value.
-2. Insert println(description) after println(title). The first four print
-statements display the identifier, title, description and initial status false.
-3. Write isCompleted = true after printing the status for the first time. The var
-keyword in the original declaration allows this reassignment.
-4. Add println(isCompleted) to read the updated status. The fifth line displays
-true.
-
-SORTIE DU PROGRAMME DE DÉPART / STARTER PROGRAM OUTPUT
-101
+}</code></pre><ol><li>Conserve les trois déclarations de départ. Ajoute <code>val</code> description: <code>String?</code> = "Check totals". La description reste identique pendant cette exécution et son type autorise aussi une absence.</li><li>Insère <code>println</code>(description) après <code>println</code>(title). Les quatre premiers affichages présentent l’identifiant, le titre, la description et l’état initial <code>false</code>.</li><li>Écris <code>isCompleted</code> = <code>true</code> après le premier affichage de l’état. Le mot-clé <code>var</code> de la déclaration initiale autorise cette nouvelle affectation.</li><li>Ajoute <code>println</code>(<code>isCompleted</code>) pour lire le nouvel état. La cinquième ligne affiche <code>true</code>.</li></ol><h4>Sortie du programme de départ</h4><pre class=lesson-code><code>101
 Prepare report
-false
-
-RÉSULTAT ATTENDU / EXPECTED OUTPUT
-101
+false</code></pre><h4>Résultat attendu</h4><pre class=lesson-code><code>101
 Prepare report
 Check totals
 false
-true
-
-TEST DE LA DESCRIPTION / DESCRIPTION TEST
-FR — Remplace temporairement "Check totals" par null sans guillemets. Seule la
-troisième ligne devient null. Le texte "null" produirait le même affichage, mais
-représenterait un texte présent. Rétablis "Check totals".
-EN — Temporarily replace "Check totals" with null without quotation marks. Only the
-third line changes to null. The string "null" would produce the same output but
-would represent present text. Restore "Check totals".
-
-DÉFI FACULTATIF / OPTIONAL CHALLENGE
-FR — Avec true comme état initial, les deux derniers affichages donnent true puis
-true. Attribuer true à une variable qui vaut déjà true conserve sa valeur. Rétablis
-false pour retrouver le scénario initial.
-EN — With true as the initial status, the last two print statements produce true
-followed by true. Assigning true to a variable that already holds true preserves
-its value. Restore false to return to the original scenario.
-*/</code></pre></details>
+true</code></pre><h4>Test de la description</h4><p class=lesson-text>Remplace temporairement "Check totals" par <code>null</code> sans guillemets. Seule la troisième ligne devient <code>null</code>. Le texte "<code>null</code>" produirait le même affichage, mais représenterait un texte présent. Rétablis "Check totals".</p><h4>Défi facultatif</h4><p class=lesson-text>Avec <code>true</code> comme état initial, les deux derniers affichages donnent <code>true</code> puis <code>true</code>. Attribuer <code>true</code> à une variable qui vaut déjà <code>true</code> conserve sa valeur. Rétablis <code>false</code> pour retrouver le scénario initial.</p></details>
 <a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
 </div></section>
-<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz>
+<h2>Teste tes connaissances</h2>
+<p>Choisis une réponse par question. Tu pourras réessayer après les trois questions.</p><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Dans Main.kt, quelle déclaration permet à l’instruction isCompleted = true de modifier un état booléen initialement fixé à false ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>val isCompleted: Boolean = false</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>var isCompleted: String = "false"</span></button><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>B</span><span>var isCompleted: Boolean = false</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>var isCompleted: String = "false"</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>val isCompleted: String = "false"</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>La réponse B est correcte. var autorise une nouvelle affectation et Boolean accepte false et
+<span class=quiz-option-letter>C</span><span>val isCompleted: Boolean = false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>val isCompleted: String = "false"</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>var autorise une nouvelle affectation et Boolean accepte false et
 true. Les déclarations avec val empêchent la réaffectation, et String contient du texte plutôt
 que des valeurs booléennes.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Quelle déclaration représente une description textuelle facultative actuellement absente ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>val description: String = null</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>val description: String = "null"</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>C</span><span>val description: String? = null</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>val description: Boolean = false</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>La réponse C est correcte. String? accepte du texte ou null. Ici, null indique que la
+<span class=quiz-option-letter>A</span><span>val description: Boolean = false</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>B</span><span>val description: String? = null</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>val description: String = "null"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>val description: String = null</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>String? accepte du texte ou null. Ici, null indique que la
 description est absente. String seul exclut null, "null" est un texte et Boolean représente une
 valeur logique.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>Qu’affiche ce fragment placé dans main() ?<code class=quiz-snippet>var isCompleted: Boolean = false
@@ -315,20 +222,47 @@ isCompleted = true
 println(isCompleted)</code></span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>A</span><span>false puis true</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>true puis false</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>true puis true</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>false puis false</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>La réponse A est correcte. Les instructions s’exécutent dans l’ordre. Le premier appel à
+<span class=quiz-option-letter>B</span><span>false puis false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>true puis false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>true puis true</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>Les instructions s’exécutent dans l’ordre. Le premier appel à
 println lit false. L’affectation donne à isCompleted la valeur true, que le deuxième appel affiche
-ensuite.</p></div></div></div></section>
-<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Déclarer val isCompleted: Boolean = false, puis écrire isCompleted = true.</h4>
-<p class=lesson-error__why>Après son initialisation, une variable déclarée avec val ne peut plus recevoir une autre valeur. Kotlin refuse la deuxième affectation. Écris var isCompleted: Boolean = false, puis isCompleted = true au moment du changement.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Écrire val description: String? = "null" pour indiquer une description absente.</h4>
-<p class=lesson-error__why>Les guillemets créent un texte de quatre caractères. La console affiche les mêmes caractères pour ce texte et pour une valeur absente, même si les deux valeurs sont différentes. Écris val description: String? = null et vérifie dans le code que null apparaît sans guillemets.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Placer isCompleted = true avant les deux appels à println(isCompleted).</h4>
-<p class=lesson-error__why>Les deux affichages lisent alors la valeur déjà modifiée et produisent true deux fois. L’état initial n’est jamais affiché. Place l’affectation entre les deux appels à println(isCompleted) et vérifie que false apparaît avant true.</p></div></div></section>
-<section id=tab-resume class="lesson-panel"><div class=lesson-resume>Tu as traduit un pseudocode en programme Kotlin dans Main.kt. Tu sais utiliser val pour une variable que tu ne réaffectes pas, var pour une variable que tu dois réaffecter et println(valeur) pour observer le résultat. Tu as représenté une tâche avec Long, String, Boolean et String?, distingué Int de Long et vérifié l’état avant et après sa modification.</div><a class=lesson-next href="/lecon-0-1-3.html">Leçon suivante · 0.1.3 →</a></section>
+ensuite.</p></div></div><div class=quiz-result>
+<strong role=status></strong><button type=button hidden>Réessayer</button></div>
+<a class=lesson-next href="#tab-errors">Revoir les erreurs courantes →</a></div></section>
+<section id=tab-errors class="lesson-panel"><div class=study><h2>Repère la différence</h2><article class=lesson-error>
+<h3 class=lesson-error__title>Déclarer val isCompleted: Boolean = false, puis écrire isCompleted = true.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>val isCompleted = false
+isCompleted = true</code></div>
+<div><strong>Correction</strong><code>var isCompleted = false
+isCompleted = true</code></div>
+</div><p class=lesson-error__why>Après son initialisation, une variable déclarée avec <code>val</code> ne peut plus recevoir une autre valeur. Kotlin refuse la deuxième affectation. Écris <code>var</code> <code>isCompleted</code>: <code>Boolean</code> = <code>false</code>, puis <code>isCompleted</code> = <code>true</code> au moment du changement.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Écrire val description: String? = "null" pour indiquer une description absente.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>val description: String? = &quot;null&quot;</code></div>
+<div><strong>Correction</strong><code>val description: String? = null</code></div>
+</div><p class=lesson-error__why>Les guillemets créent un texte de quatre caractères. La console affiche les mêmes caractères pour ce texte et pour une valeur absente, même si les deux valeurs sont différentes. Écris <code>val</code> description: <code>String?</code> = <code>null</code> et vérifie dans le code que <code>null</code> apparaît sans guillemets.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Placer isCompleted = true avant les deux appels à println(isCompleted).</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>isCompleted = true
+println(isCompleted)
+println(isCompleted)</code></div>
+<div><strong>Correction</strong><code>println(isCompleted)
+isCompleted = true
+println(isCompleted)</code></div>
+</div><p class=lesson-error__why>Les deux affichages lisent alors la valeur déjà modifiée et produisent <code>true</code> deux fois. L’état initial n’est jamais affiché. Place l’affectation entre les deux appels à <code>println</code>(<code>isCompleted</code>) et vérifie que <code>false</code> apparaît avant <code>true</code>.</p></article><a class=lesson-next href="#tab-resume">Voir le résumé →</a></div></section>
+<section id=tab-resume class="lesson-panel"><div class=study>
+<h2>À retenir</h2>
+<div class=lesson-resume><ul><li>Tu as traduit un pseudocode en programme Kotlin dans <code>Main.kt</code>.</li><li>Tu sais utiliser <code>val</code> pour une variable que tu ne réaffectes pas, <code>var</code> pour une variable que tu dois réaffecter et <code>println</code>(valeur) pour observer le résultat.</li><li>Tu as représenté une tâche avec <code>Long</code>, <code>String</code>, <code>Boolean</code> et <code>String?</code>, distingué <code>Int</code> de <code>Long</code> et vérifié l’état avant et après sa modification.</li></ul></div>
+<h3>Vérifie tes connaissances</h3>
+<p class=lesson-text>La console permet-elle de distinguer le texte &quot;<code>null</code>&quot; d’une valeur absente ?</p>
+<details class=self-check><summary>Voir la réponse</summary><p class=lesson-text>Les deux affichages sont identiques. Dans la déclaration, &quot;<code>null</code>&quot; est du texte et <code>null</code> indique une valeur absente.</p></details>
+<fieldset class=checklist><legend>Je sais maintenant</legend>
+<label><input type=checkbox><span>Choisir un type pour chaque champ</span></label><label><input type=checkbox><span>Distinguer <code>val</code> et <code>var</code></span></label><label><input type=checkbox><span>Comparer les résultats de deux appels à <code>println</code></span></label>
+<p role=status></p>
+<small>Coche les trois compétences pour terminer cette leçon. Ta progression est enregistrée dans ce navigateur.</small>
+</fieldset><a class=lesson-next href="/lecon-0-1-3.html">Leçon suivante · 0.1.3 — Comparaisons, conditions et priorités →</a></div></section>
         </div>
       </div>
     </section>

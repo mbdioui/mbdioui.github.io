@@ -22,113 +22,65 @@
     </div>
   </header>
 
-  <main id=top>
-    <section class=hero aria-labelledby=lesson-hero-title>
-      <div class=hero__bg aria-hidden=true></div>
-      <div class=hero__grid aria-hidden=true></div>
-
-      <div class=hero__content>
-        <div class=hero__intro>
-          <span class=hero__eyebrow>
-            <i class="fa fa-graduation-cap" aria-hidden=true></i>
-            Leçon 1.1.2 · Module 1.1 · Offert
-          </span>
-          <h1 id=lesson-hero-title class=hero__title>Syntaxe Kotlin et fonctions appliquées</h1>
-          <p class=hero__desc>Dans le module Premiers pas Android, réutilise tes acquis en Kotlin pour écrire deux fonctions. createTask crée une tâche TaskFlow en mémoire et formatTask renvoie un libellé textuel réutilisable pour cette tâche. Dans main, affiche les libellés de deux tâches. Tu sauras déclarer des paramètres typés, utiliser une valeur par défaut et distinguer le retour d’un résultat de son affichage.</p>
-          <div class=hero__actions>
-            <a href=/formation.html class="btn btn--outline">
-              <i class="fa fa-arrow-left" aria-hidden=true></i> Retour aux leçons
-            </a>
-            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
-          </div>
+  <main id=top data-lesson="1.1.2">
+    <section class=reader-head aria-labelledby=lesson-hero-title>
+      <div class=container>
+        <div class=reader-links>
+          <a class=back-program href="/formation.html#program">← Retour aux leçons</a>
+          <a class=language href="/lecon-1-1-2-us.html" lang=en hreflang=en>English</a>
         </div>
-
-        <div class=hero__visual>
-          <div class=hero__card>
-            <div class=lesson-hero-meta>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-clock-o" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Durée</span>
-                  <span class=lesson-hero-meta__value>45 min</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-bookmark" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Module</span>
-                  <span class=lesson-hero-meta__value>1.1</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-unlock" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Accès</span>
-                  <span class=lesson-hero-meta__value>Offert</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-graduation-cap" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Numéro</span>
-                  <span class=lesson-hero-meta__value>1.1.2</span>
-                </div>
-              </div>
-            </div>
-            <span class="hero__badge hero__badge--1">
-              <i class="fa fa-code" aria-hidden=true></i>
-              TaskFlow
-            </span>
-            <span class="hero__badge hero__badge--2">
-              <i class="fa fa-android" aria-hidden=true></i>
-              Android
-            </span>
-          </div>
-        </div>
+        <h1 id=lesson-hero-title>Syntaxe Kotlin et fonctions appliquées</h1>
+        <p class=reader-meta>
+          <strong>Leçon 1.1.2</strong>
+          <span>Module 1.1</span>
+          <span class=lesson-hero-meta__value>45 min</span>
+          <span>Offert</span>
+        </p>
+        <p class=reader-goal>Dans le module Premiers pas Android, réutilise tes acquis en Kotlin pour écrire deux fonctions. createTask crée une tâche TaskFlow en mémoire et formatTask renvoie un libellé textuel réutilisable pour cette tâche. Dans main, affiche les libellés de deux tâches. Tu sauras déclarer des paramètres typés, utiliser une valeur par défaut et distinguer le retour d’un résultat de son affichage.</p><a class=start-reading href="#tab-theory">Commencer ↓</a>
       </div>
     </section>
-
-    <section class="lesson-content section-padding">
+    <section class=lesson-content>
       <div class=container>
-
-<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs aria-label="Leçon 1.1.2"><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
 <a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+          <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Sépare les données d’une tâche du texte qui la représente à l’écran.</h2>
+<details class=outline><summary>Dans cette leçon</summary><ol><li><a href="#topic-1">De l’application Android à la console Kotlin</a></li><li><a href="#topic-2">Déclarer des valeurs</a></li><li><a href="#topic-3">Lire le modèle fourni</a></li><li><a href="#topic-4">Déclarer une fonction</a></li><li><a href="#topic-5">Appeler une fonction</a></li><li><a href="#topic-6">Insérer des valeurs dans un texte</a></li></ol></details>
+<figure class=concept><figcaption>Composer un libellé avec makeLabel</figcaption><ol><li><code>Task · 7L · Read</code></li><li><code>makeLabel(sample)</code></li><li><code>Read (#7)</code></li></ol></figure>
 <h3 class=prereq>Prérequis</h3>
 <p class=lesson-text>Tu connais les variables, les types simples, les fonctions et l’affichage en console du cours 0. Tu as configuré Android Studio, le SDK et Gradle dans la leçon 1.1.1. Prépare l’environnement console Kotlin/JVM que tu as déjà utilisé avec succès au cours 0.</p>
-<h3 class=topic><span>01</span>De l’application Android à la console Kotlin</h3>
+<h3 class=topic id=topic-1><span>01</span>De l’application Android à la console Kotlin</h3>
 <p class=lesson-text>Dans la leçon 1.1.1, tu as modifié une valeur transmise à une fonction dans l’application Android. Ici, tu vas écrire des fonctions Kotlin réutilisables et examiner leurs résultats en console.</p>
 <p class=lesson-text>Utilise l’environnement console Kotlin/JVM du cours 0. JVM signifie machine virtuelle Java. Elle exécute le programme console. Selon la configuration d’Android Studio et de Gradle, le module Android app peut ne pas proposer l’exécution directe d’une fonction main en Kotlin.</p>
 <p class=lesson-text>L’exercice utilise donc un projet console séparé. Aucune dépendance Android, aucun émulateur ni aucun import supplémentaire ne sont nécessaires.</p>
 <p class=lesson-text>Un package regroupe des déclarations liées sous un nom commun. Les deux fichiers fournis appartiennent à com.example.taskflow, ce qui permet aux fonctions d’utiliser directement Task.</p>
-<h3 class=topic><span>02</span>Déclarer des valeurs</h3>
+<h3 class=topic id=topic-2><span>02</span>Déclarer des valeurs</h3>
 <pre class=lesson-code><code>val taskId: Long = 7L
 val taskTitle: String = "Read"
 val completed: Boolean = false</code></pre>
 <p class=lesson-text>Le suffixe L indique un entier de type <code>Long</code>. <code>String</code> représente du texte. <code>Boolean</code> accepte <code>true</code> ou <code>false</code>. Une variable déclarée avec <code>val</code> ne peut pas être réaffectée. Kotlin peut aussi déduire le type à partir de la valeur initiale, comme dans <code>val</code> taskTitle = "Read".</p>
-<h3 class=topic><span>03</span>Lire le modèle fourni</h3>
+<h3 class=topic id=topic-3><span>03</span>Lire le modèle fourni</h3>
 <p class=lesson-text>Le code de départ fournit un modèle provisoire Task dans <code>Task.kt</code>. Une classe de données, ou <code>data class</code>, regroupe des valeurs liées dans un objet. Chaque valeur nommée appartenant à cet objet est une propriété. Ici, id est de type <code>Long</code>, title de type <code>String</code>, <code>isCompleted</code> de type <code>Boolean</code> et description de type <code>String?</code>.</p>
 <p class=lesson-text>Le point d’interrogation autorise l’absence de texte, représentée par <code>null</code>. Dans description: <code>String?</code> = <code>null</code>, la partie = <code>null</code> fournit une valeur par défaut lorsque l’argument est omis. Le point d’interrogation seul ne rend pas un argument facultatif.</p>
 <p class=lesson-text>Un constructeur crée un objet à partir des valeurs reçues. L’appel Task(...) sollicite ce constructeur. Conserve la classe fournie telle quelle. Tu étudieras sa définition en 1.1.4 et la nullabilité en 1.2.1.</p>
-<h3 class=topic><span>04</span>Déclarer une fonction</h3>
+<h3 class=topic id=topic-4><span>04</span>Déclarer une fonction</h3>
 <p class=lesson-text>Une fonction regroupe une opération que tu peux réutiliser avec différentes données.</p>
 <pre class=lesson-code><code>fun taskTitle(task: Task): String {
     return task.title
 }</code></pre>
 <p class=lesson-text><code>fun</code> introduit la fonction. Un paramètre est une entrée nommée dans sa déclaration. Ici, task est le nom du paramètre et Task son type. Le point dans task.title donne accès à la propriété title. Après les parenthèses, <code>String</code> indique le type de retour. return transmet le résultat au code qui appelle la fonction.</p>
-<h3 class=topic><span>05</span>Appeler une fonction</h3>
+<h3 class=topic id=topic-5><span>05</span>Appeler une fonction</h3>
 <p class=lesson-text>Un argument est une valeur fournie lors de l’appel d’une fonction ou d’un constructeur. Un argument nommé indique le paramètre qui reçoit la valeur.</p>
 <pre class=lesson-code><code>val task = Task(id = 7L, title = "Read", isCompleted = false)
 val title = taskTitle(task)
 println(title)</code></pre>
 <p class=lesson-text>Le constructeur crée une tâche. La fonction taskTitle renvoie son titre, que <code>val</code> title conserve. <code>println</code> affiche Read. Quelle ligne pourrais-tu retirer tout en gardant le titre disponible pour un usage ultérieur ? Tu pourrais retirer <code>println</code>(title).</p>
 <p class=lesson-text>Dans un appel comme Task(id = id, title = title, <code>isCompleted</code> = <code>false</code>), la partie gauche de id = id nomme le paramètre du constructeur. La partie droite fournit la valeur d’une variable ou d’un paramètre de fonction existant.</p>
-<h3 class=topic><span>06</span>Insérer des valeurs dans un texte</h3>
+<h3 class=topic id=topic-6><span>06</span>Insérer des valeurs dans un texte</h3>
 <p class=lesson-text>L’interpolation de chaînes permet d’insérer une valeur dans du texte. Avec la tâche précédente, "Task ${task.id}" produit "Task 7". Les accolades délimitent l’expression dont Kotlin insère la valeur. Prédis le résultat de "Task ${task.title}" avant de le comparer au titre.</p>
 <p class=lesson-text>Les tâches existent uniquement en mémoire pendant l’exécution du programme console.</p>
 <aside class=lesson-analogie><h3>Une image pour comprendre</h3><p class=lesson-text>Imagine que tu prépares des fiches de travail. Le modèle Task définit les cases de chaque fiche. La fonction createTask remplit une fiche avec les informations reçues. La fonction formatTask prépare une étiquette à partir de cette fiche.</p>
@@ -149,7 +101,7 @@ println(label)</code></pre>
 <section id=tab-exercise class="lesson-panel"><div class=study>
 <h2>Créer deux tâches TaskFlow et produire leurs libellés</h2><p class=lesson-text>Imagine une équipe au Luxembourg qui prépare une application bilingue de suivi des tâches. Le même identifiant de tâche doit rester reconnaissable d’un écran à l’autre. Tu vas créer deux fonctions réutilisables avec des données fictives communes aux deux versions linguistiques.</p>
 <p class=lesson-text>Chaque nouvelle tâche doit conserver les informations reçues et commencer avec l’état non terminé. Son libellé doit contenir son identifiant et son titre. Seule la fonction main affiche les libellés.</p>
-<details class=starter open><summary>Point de départ</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
+<details class=starter open><summary>Point de départ</summary><p class=lesson-text>Garde <code>Task.kt</code> tel quel. Modifie <code>TaskFunctions.kt</code>.</p><pre class=lesson-code><code>// Task.kt
 package com.example.taskflow
 
 data class Task(
@@ -157,7 +109,7 @@ data class Task(
     val title: String,
     val isCompleted: Boolean,
     val description: String? = null
-)</code></pre><h4>TaskFunctions.kt</h4><pre class=lesson-code><code>// TaskFunctions.kt
+)</code></pre><pre class=lesson-code><code>// TaskFunctions.kt
 package com.example.taskflow
 
 fun createTask(id: Long, title: String, description: String? = null): Task {
@@ -174,6 +126,8 @@ fun main() {
     println(formatTask(firstTask))
     println(formatTask(secondTask))
 }</code></pre></details>
+<h4>Affichage à reproduire</h4><pre class=lesson-code><code>#1 - Read
+#2 - Walk</code></pre>
 <div class=practice-plan><h3>Déroulé de la leçon</h3><span>6 étapes · 45 min</span></div>
 <section class=practice-step>
 <h4><span class=step-index>1</span><span>Préparer les fichiers de la console Kotlin</span><span class=step-time>5 min</span></h4>
@@ -212,7 +166,7 @@ fun main() {
 <p class=lesson-text>Corrige la ligne concernée et relance main. Explique avec tes mots la différence entre renvoyer un texte et l’afficher.</p>
 </section>
 <h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Lis le type de retour de chaque fonction. createTask doit produire un objet Task et formatTask doit produire une chaîne <code>String</code>. Identifie les paramètres dont chacune dispose.</p></details><details><summary>Indice 2</summary><p class=lesson-text>Utilise des arguments nommés dans le constructeur de Task. Dans id = id, le nom de gauche désigne le paramètre du constructeur et celui de droite correspond au paramètre reçu par createTask. Applique le même principe à title et description.</p></details><details><summary>Indice 3</summary><p class=lesson-text>Dans createTask, utilise return Task(id = id, title = title, <code>isCompleted</code> = <code>false</code>, description = description). Dans formatTask, commence la chaîne par "#${task.id}" puis insère le séparateur et ${task.title} dans cette même chaîne. Pense à return.</p></details>
-<details class=solution><summary>Corrigé</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
+<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>// Task.kt
 package com.example.taskflow
 
 data class Task(
@@ -220,13 +174,11 @@ data class Task(
     val title: String,
     val isCompleted: Boolean,
     val description: String? = null
-)</code></pre><h4>TaskFunctions.kt</h4><pre class=lesson-code><code>// TaskFunctions.kt
+)</code></pre><pre class=lesson-code><code>// TaskFunctions.kt
 package com.example.taskflow
 
-// 1. FR — Transmettre les paramètres au constructeur et initialiser l’état à false.
-//    EN — Pass the parameters to the constructor and initialize the state to false.
-//    FR — Sans troisième argument, description vaut null.
-//    EN — Without a third argument, description defaults to null.
+// 1. Transmettre les paramètres au constructeur et initialiser l’état à false.
+// Sans troisième argument, description vaut null.
 fun createTask(id: Long, title: String, description: String? = null): Task {
     return Task(
         id = id,
@@ -236,14 +188,12 @@ fun createTask(id: Long, title: String, description: String? = null): Task {
     )
 }
 
-// 2. FR — Insérer l’identifiant et le titre dans le libellé, puis renvoyer le texte.
-//    EN — Insert the identifier and title into the label, then return the text.
+// 2. Insérer l’identifiant et le titre dans le libellé, puis renvoyer le texte.
 fun formatTask(task: Task): String {
     return "#${task.id} - ${task.title}"
 }
 
-// 3. FR — Créer les deux tâches et afficher chaque libellé renvoyé par formatTask.
-//    EN — Create both tasks and display each label returned by formatTask.
+// 3. Créer les deux tâches et afficher chaque libellé renvoyé par formatTask.
 fun main() {
     val firstTask = createTask(1L, "Read", "Chapter 1")
     val secondTask = createTask(2L, "Walk")
@@ -251,47 +201,70 @@ fun main() {
     println(formatTask(secondTask))
 }
 
-// Sortie attendue / Expected output
+// Sortie attendue
 // #1 - Read
 // #2 - Walk</code></pre></details>
 <a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
 </div></section>
-<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz>
+<h2>Teste tes connaissances</h2>
+<p>Choisis une réponse par question. Tu pourras réessayer après les trois questions.</p><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Quelle déclaration définit une fonction qui reçoit une tâche et renvoie son titre sous forme de texte ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>fun getTitle(task: Task): Long { return task.id }</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>B</span><span>fun getTitle(task: Task): String { return task.title }</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>fun getTitle(task: Task) { println(task.title) }</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>fun getTitle(title: String): String { return title }</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>La fonction reçoit un paramètre de type Task et renvoie sa propriété title, qui est de type
+<span class=quiz-option-letter>A</span><span>fun getTitle(task: Task): Long { return task.id }</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>fun getTitle(task: Task) { println(task.title) }</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>C</span><span>fun getTitle(task: Task): String { return task.title }</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>fun getTitle(title: String): String { return title }</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>La fonction reçoit un paramètre de type Task et renvoie sa propriété title, qui est de type
 String. Le code appelant peut conserver le résultat dans une variable. La version avec println se
 contente d’afficher le titre.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>La fonction fun createTask(id: Long, title: String, description: String? = null): Task transmet description sans modification au constructeur de Task. Quelle est la valeur de la description de la tâche obtenue après createTask(2L, "Walk") ?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>Une chaîne vide ""</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>Le texte "null"</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>C</span><span>La valeur null</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>Le texte "Walk"</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>Le troisième argument est omis. Kotlin utilise la valeur par défaut null pour description. La
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>La valeur null</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>Le texte "Walk"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>Une chaîne vide ""</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>Le texte "null"</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>Le troisième argument est omis. Kotlin utilise la valeur par défaut null pour description. La
 fonction transmet cette valeur au constructeur de Task. Une chaîne vide et le texte "null" sont
 tous deux des chaînes de caractères.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>Une variable task contient Task(id = 8L, title = "Read", isCompleted = false). Quelle expression produit exactement le texte #8 - Read ?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>A</span><span>"#${task.id} - ${task.title}"</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>"#${task.title} - ${task.id}"</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>"#task.id - task.title"</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>"#${task.id} - ${task.isCompleted}"</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>Chaque expression entre ${ et } est remplacée par la valeur de la propriété
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>"#${task.title} - ${task.id}"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>"#task.id - task.title"</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>C</span><span>"#${task.id} - ${task.title}"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>"#${task.id} - ${task.isCompleted}"</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>Chaque expression entre ${ et } est remplacée par la valeur de la propriété
 correspondante. L’identifiant 8 précède le titre Read. Le caractère #, les espaces et le tiret sont
-conservés.</p></div></div></div></section>
-<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Utiliser println(task.title) comme seule instruction dans une fonction qui doit renvoyer une chaîne.</h4>
-<p class=lesson-error__why>println écrit dans la console. Son type de retour est Unit, ce qui indique ici qu’elle ne fournit aucun texte réutilisable comme résultat. Une fonction déclarée avec un retour String doit fournir une chaîne. Déclare le type de retour String et écris return task.title. Utilise println dans main pour afficher le texte renvoyé.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Déclarer le paramètre description: String = null.</h4>
-<p class=lesson-error__why>Le type String exige une valeur textuelle. Kotlin refuse null pour ce type. Le point d’interrogation dans String? autorise null. Écris description: String? = null pour autoriser l’absence de texte et permettre d’omettre cet argument.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Écrire "#task.id - task.title" en pensant que Kotlin remplacera automatiquement les noms des propriétés.</h4>
-<p class=lesson-error__why>Sans marqueur d’interpolation, Kotlin conserve les noms des propriétés comme du texte littéral. Entoure chaque accès à une propriété avec ${ et }. Utilise "#${task.id} - ${task.title}" et vérifie le résultat avec deux tâches différentes.</p></div></div></section>
-<section id=tab-resume class="lesson-panel"><div class=lesson-resume>Tu as réutilisé val, Long, String et Boolean pour manipuler des tâches en mémoire. Tu sais lire le modèle Task fourni, accepter une description facultative avec String? = null, transmettre des arguments nommés et renvoyer une valeur avec return. Tu sais construire un libellé par interpolation et l’afficher séparément avec println dans main.</div><a class=lesson-next href="/lecon-1-1-3.html">Leçon suivante · 1.1.3 →</a></section>
+conservés.</p></div></div><div class=quiz-result>
+<strong role=status></strong><button type=button hidden>Réessayer</button></div>
+<a class=lesson-next href="#tab-errors">Revoir les erreurs courantes →</a></div></section>
+<section id=tab-errors class="lesson-panel"><div class=study><h2>Repère la différence</h2><article class=lesson-error>
+<h3 class=lesson-error__title>Utiliser println(task.title) comme seule instruction dans une fonction qui doit renvoyer une chaîne.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>println(task.title)</code></div>
+<div><strong>Correction</strong><code>return task.title</code></div>
+</div><p class=lesson-error__why><code>println</code> écrit dans la console. Son type de retour est Unit, ce qui indique ici qu’elle ne fournit aucun texte réutilisable comme résultat. Une fonction déclarée avec un retour <code>String</code> doit fournir une chaîne. Déclare le type de retour <code>String</code> et écris return task.title. Utilise <code>println</code> dans main pour afficher le texte renvoyé.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Déclarer le paramètre description: String = null.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>description: String = null</code></div>
+<div><strong>Correction</strong><code>description: String? = null</code></div>
+</div><p class=lesson-error__why>Le type <code>String</code> exige une valeur textuelle. Kotlin refuse <code>null</code> pour ce type. Le point d’interrogation dans <code>String?</code> autorise <code>null</code>. Écris description: <code>String?</code> = <code>null</code> pour autoriser l’absence de texte et permettre d’omettre cet argument.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Écrire "#task.id - task.title" en pensant que Kotlin remplacera automatiquement les noms des propriétés.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>&quot;#task.id - task.title&quot;</code></div>
+<div><strong>Correction</strong><code>&quot;#${task.id} - ${task.title}&quot;</code></div>
+</div><p class=lesson-error__why>Sans marqueur d’interpolation, Kotlin conserve les noms des propriétés comme du texte littéral. Entoure chaque accès à une propriété avec ${ et }. Utilise "#${task.id} - ${task.title}" et vérifie le résultat avec deux tâches différentes.</p></article><a class=lesson-next href="#tab-resume">Voir le résumé →</a></div></section>
+<section id=tab-resume class="lesson-panel"><div class=study>
+<h2>À retenir</h2>
+<div class=lesson-resume><ul><li>Tu as réutilisé <code>val</code>, <code>Long</code>, <code>String</code> et <code>Boolean</code> pour manipuler des tâches en mémoire.</li><li>Tu sais lire le modèle Task fourni, accepter une description facultative avec <code>String?</code> = <code>null</code>, transmettre des arguments nommés et renvoyer une valeur avec return.</li><li>Tu sais construire un libellé par interpolation et l’afficher séparément avec <code>println</code> dans main.</li></ul></div>
+<h3>Vérifie tes connaissances</h3>
+<p class=lesson-text>Que vaut la description si tu omets cet argument dans createTask ?</p>
+<details class=self-check><summary>Voir la réponse</summary><p class=lesson-text>Par défaut, elle vaut <code>null</code>. Le type <code>String?</code> permet de représenter une description absente.</p></details>
+<fieldset class=checklist><legend>Je sais maintenant</legend>
+<label><input type=checkbox><span>Créer une tâche en mémoire</span></label><label><input type=checkbox><span>Composer un libellé réutilisable</span></label><label><input type=checkbox><span>Appeler les deux fonctions depuis <code>main</code></span></label>
+<p role=status></p>
+<small>Coche les trois compétences pour terminer cette leçon. Ta progression est enregistrée dans ce navigateur.</small>
+</fieldset><a class=lesson-next href="/lecon-1-1-3.html">Leçon suivante · 1.1.3 — Expressions et contrôle de flux →</a></div></section>
         </div>
       </div>
     </section>

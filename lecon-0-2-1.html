@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=fr class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.1 · Boucles et intervalles</title><meta name=description content="À la fin de ces 55 minutes, tu sauras écrire une boucle for en Kotlin, parcourir un intervalle dans les deux sens et prévoir les valeurs affichées dans la console."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+<!DOCTYPE html><html lang=fr class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.1 · Boucles et intervalles</title><meta name=description content="À la fin de cette leçon, tu sauras écrire une boucle for en Kotlin, parcourir un intervalle dans les deux sens et prévoir les valeurs affichées dans la console."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
   <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
 
   <header class=navbar>
@@ -22,86 +22,38 @@
     </div>
   </header>
 
-  <main id=top>
-    <section class=hero aria-labelledby=lesson-hero-title>
-      <div class=hero__bg aria-hidden=true></div>
-      <div class=hero__grid aria-hidden=true></div>
-
-      <div class=hero__content>
-        <div class=hero__intro>
-          <span class=hero__eyebrow>
-            <i class="fa fa-graduation-cap" aria-hidden=true></i>
-            Leçon 0.2.1 · Module 0.2 · Offert
-          </span>
-          <h1 id=lesson-hero-title class=hero__title>Boucles et intervalles</h1>
-          <p class=hero__desc>À la fin de ces 55 minutes, tu sauras écrire une boucle for en Kotlin, parcourir un intervalle dans les deux sens et prévoir les valeurs affichées dans la console.</p>
-          <div class=hero__actions>
-            <a href=/formation.html class="btn btn--outline">
-              <i class="fa fa-arrow-left" aria-hidden=true></i> Retour aux leçons
-            </a>
-            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
-          </div>
+  <main id=top data-lesson="0.2.1">
+    <section class=reader-head aria-labelledby=lesson-hero-title>
+      <div class=container>
+        <div class=reader-links>
+          <a class=back-program href="/formation.html#program">← Retour aux leçons</a>
+          <a class=language href="/lecon-0-2-1-us.html" lang=en hreflang=en>English</a>
         </div>
-
-        <div class=hero__visual>
-          <div class=hero__card>
-            <div class=lesson-hero-meta>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-clock-o" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Durée</span>
-                  <span class=lesson-hero-meta__value>55 min</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-bookmark" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Module</span>
-                  <span class=lesson-hero-meta__value>0.2</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-unlock" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Accès</span>
-                  <span class=lesson-hero-meta__value>Offert</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-graduation-cap" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Numéro</span>
-                  <span class=lesson-hero-meta__value>0.2.1</span>
-                </div>
-              </div>
-            </div>
-            <span class="hero__badge hero__badge--1">
-              <i class="fa fa-code" aria-hidden=true></i>
-              TaskFlow
-            </span>
-            <span class="hero__badge hero__badge--2">
-              <i class="fa fa-android" aria-hidden=true></i>
-              Android
-            </span>
-          </div>
-        </div>
+        <h1 id=lesson-hero-title>Boucles et intervalles</h1>
+        <p class=reader-meta>
+          <strong>Leçon 0.2.1</strong>
+          <span>Module 0.2</span>
+          <span class=lesson-hero-meta__value>55 min</span>
+          <span>Offert</span>
+        </p>
+        <p class=reader-goal>À la fin de cette leçon, tu sauras écrire une boucle for en Kotlin, parcourir un intervalle dans les deux sens et prévoir les valeurs affichées dans la console.</p><a class=start-reading href="#tab-theory">Commencer ↓</a>
       </div>
     </section>
-
-    <section class="lesson-content section-padding">
+    <section class=lesson-content>
       <div class=container>
-
-<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs aria-label="Leçon 0.2.1"><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
 <a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+          <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Prévois les numéros de tâches que la boucle affichera avant de lancer le programme.</h2>
+<details class=outline><summary>Dans cette leçon</summary><ol><li><a href="#topic-1">Comprendre la répétition</a></li><li><a href="#topic-2">Lire une boucle Kotlin</a></li><li><a href="#topic-3">Changer de sens</a></li><li><a href="#topic-4">Utiliser une variable comme borne</a></li></ol></details>
+<figure class=concept><figcaption>Afficher chaque nombre de l’intervalle</figcaption><ol><li><code>1..3</code></li><li><code>println(taskNumber)</code></li><li><code>1 → 2 → 3</code></li></ol></figure>
 <h3 class=prereq>Prérequis</h3>
 <p class=lesson-text>Tu sais exécuter un programme Kotlin en console, déclarer un entier avec <code>val</code>, afficher une valeur avec <code>println</code> et lire une condition if simple. Dans la leçon précédente, tu as travaillé sur les comparaisons et les priorités des opérateurs.</p>
-<h3 class=topic><span>01</span>Comprendre la répétition</h3>
+<h3 class=topic id=topic-1><span>01</span>Comprendre la répétition</h3>
 <p class=lesson-text>Une boucle répète un bloc d’instructions. Chaque passage dans ce bloc s’appelle une itération. Une boucle for traite des valeurs successives dans l’ordre.</p>
 <p class=lesson-text>Un intervalle d’entiers décrit des entiers consécutifs entre deux limites appelées bornes. En Kotlin, 1..3 est un intervalle croissant qui inclut ses deux bornes. Il contient 1, 2 et 3.</p>
 <p class=lesson-text>Avant de poursuivre ta lecture, note les numéros que ce pseudocode devrait afficher.</p>
@@ -109,7 +61,7 @@
 AFFICHER numéro
 FIN POUR</code></pre>
 <p class=lesson-text>Le premier passage affiche 1, le deuxième affiche 2 et le troisième affiche 3. La boucle se termine ensuite.</p>
-<h3 class=topic><span>02</span>Lire une boucle Kotlin</h3>
+<h3 class=topic id=topic-2><span>02</span>Lire une boucle Kotlin</h3>
 <p class=lesson-text>Dans for (taskNumber in 1..3), for introduit la boucle. Le mot-clé in associe successivement à taskNumber chaque valeur de l’intervalle. Kotlin met automatiquement taskNumber à jour. Les accolades délimitent les instructions qui se répètent.</p>
 <p class=lesson-text>Le texte --- sert de séparateur entre des groupes de lignes affichées.</p>
 <h4>Exemple guidé</h4>
@@ -127,11 +79,11 @@ FIN POUR</code></pre>
 3
 ---</code></pre>
 <p class=lesson-text>Le premier <code>println</code> s’exécute trois fois. Le deuxième se trouve après l’accolade fermante de la boucle et s’exécute une seule fois.</p>
-<h3 class=topic><span>03</span>Changer de sens</h3>
+<h3 class=topic id=topic-3><span>03</span>Changer de sens</h3>
 <p class=lesson-text>L’expression 3 downTo 1 construit une suite décroissante. Elle commence à 3 et diminue de 1 jusqu’à inclure 1.</p>
 <p class=lesson-text>Remplace 1..3 dans l’exemple par 3 downTo 1. La sortie attendue est 3, 2, 1 puis ---, chaque élément sur une ligne séparée.</p>
 <p class=lesson-text>Prévois maintenant le résultat si tu remplaces l’expression par 3..1. L’opérateur .. construit un intervalle croissant. En partant de 3 et en avançant, tu ne peux pas atteindre 1. L’intervalle est donc vide. La boucle effectue zéro passage et seul --- apparaît.</p>
-<h3 class=topic><span>04</span>Utiliser une variable comme borne</h3>
+<h3 class=topic id=topic-4><span>04</span>Utiliser une variable comme borne</h3>
 <p class=lesson-text>Avec <code>val</code> <code>taskCount</code> = 3, l’expression 1..taskCount parcourt 1, 2 et 3. L’expression <code>taskCount</code> downTo 1 parcourt 3, 2 et 1.</p>
 <p class=lesson-text>Utilise les comparaisons que tu connais pour prévoir si un parcours contient des valeurs. L’intervalle croissant 1..taskCount est non vide lorsque 1 &lt;= <code>taskCount</code>. La suite décroissante <code>taskCount</code> downTo 1 est non vide lorsque <code>taskCount</code> &gt;= 1.</p>
 <p class=lesson-text>Pour <code>taskCount</code> égal à 0, les deux comparaisons sont fausses. Aucune des deux boucles n’affiche de numéro. L’instruction située entre les boucles s’exécute toujours une fois.</p>
@@ -148,6 +100,8 @@ fun main() {
     val taskCount = 5
     println(taskCount)
 }</code></pre></details>
+<div class=cases><table><caption>Vérifie le sens de la boucle</caption><thead><tr><th scope=col>Intervalle</th><th scope=col>Affichage</th></tr></thead>
+<tbody><tr><td>1..5</td><td>1 2 3 4 5</td></tr><tr><td>5 downTo 1</td><td>5 4 3 2 1</td></tr><tr><td>5..1</td><td>Aucun affichage</td></tr></tbody></table></div>
 <div class=practice-plan><h3>Déroulé de la leçon</h3><span>6 étapes · 55 min</span></div>
 <section class=practice-step>
 <h4><span class=step-index>1</span><span>Prévoir la valeur de taskCount</span><span class=step-time>5 min</span></h4>
@@ -207,61 +161,85 @@ fun main() {
     val taskCount = 5
 
     // 1. Afficher les numéros de 1 à taskCount inclus.
-    // 1. Print the numbers from 1 through taskCount inclusive.
     for (taskNumber in 1..taskCount) {
         println(taskNumber)
     }
 
     // 2. Afficher le séparateur une seule fois, hors des boucles.
-    // 2. Print the separator exactly once, outside both loops.
     println("---")
 
     // 3. Afficher les numéros de taskCount à 1 inclus en reculant.
-    // 3. Print the numbers from taskCount down to 1 inclusive.
     for (taskNumber in taskCount downTo 1) {
         println(taskNumber)
     }
 
     // 4. Si taskCount vaut 0, 1..0 et 0 downTo 1 sont vides.
     // Seul le séparateur est alors affiché.
-    // 4. If taskCount is 0, 1..0 and 0 downTo 1 are empty.
-    // Only the separator is printed in that case.
 }</code></pre></details>
 <a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
 </div></section>
-<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz>
+<h2>Teste tes connaissances</h2>
+<p>Choisis une réponse par question. Tu pourras réessayer après les trois questions.</p><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Quelles valeurs affiche la boucle for (n in 2..5) { println(n) } ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>2, 3, 4</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>3, 4, 5</span></button><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>B</span><span>2, 3, 4, 5</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>1, 2, 3, 4, 5</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>3, 4, 5</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>L’intervalle 2..5 commence à 2 et inclut 5. La boucle effectue quatre passages et affiche 2,
+<span class=quiz-option-letter>C</span><span>2, 3, 4</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>1, 2, 3, 4, 5</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>L’intervalle 2..5 commence à 2 et inclut 5. La boucle effectue quatre passages et affiche 2,
 3, 4 et 5.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Quelle expression permet de parcourir exactement les valeurs 4, 3, 2, 1 dans cet ordre ?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>4..1</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>1..4</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>C</span><span>4 downTo 1</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>4 downTo 0</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>downTo fait diminuer la valeur de 1 à chaque passage. La borne finale 1 est incluse. Avec
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>4 downTo 1</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>1..4</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>4..1</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>4 downTo 0</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>downTo fait diminuer la valeur de 1 à chaque passage. La borne finale 1 est incluse. Avec
 4..1, la boucle ne ferait aucun passage.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>Le programme contient for (n in 1..3) { println(n) } puis println("---") après l’accolade fermante. Combien de fois le séparateur apparaît-il ?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>A</span><span>Une fois</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>Trois fois</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>Quatre fois</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>Zéro fois</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>Seul println(n) appartient au bloc répété. Le programme atteint println("---") une seule fois
-après les trois passages.</p></div></div></div></section>
-<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Écrire 1..4 pour afficher les numéros de 1 à 5 inclus.</h4>
-<p class=lesson-error__why>L’opérateur .. inclut la borne supérieure d’un intervalle d’entiers non vide. Avec 1..4, le dernier numéro affiché est 4 et il manque donc 5. Écris 1..5 et compte les cinq valeurs incluses avant de lancer le programme.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Utiliser 5..1 pour compter à rebours.</h4>
-<p class=lesson-error__why>L’opérateur .. construit un intervalle croissant. Lorsque la borne de départ dépasse la borne de fin, cet intervalle est vide. Écris 5 downTo 1 et vérifie que le premier numéro affiché est 5 et le dernier 1.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Placer le séparateur dans la première boucle.</h4>
-<p class=lesson-error__why>Chaque instruction entre les accolades de la boucle est répétée pour chaque numéro. Le séparateur apparaît alors après chaque numéro et disparaît entièrement lorsque l’intervalle est vide. Déplace println("---") après l’accolade fermante de la première boucle et avant la deuxième boucle. Vérifie qu’une seule ligne sépare les deux parcours.</p></div></div></section>
-<section id=tab-resume class="lesson-panel"><div class=lesson-resume>Une boucle for répète un bloc pour chaque valeur d’une suite. L’opérateur .. construit un intervalle d’entiers croissant et downTo construit une suite décroissante. Les deux bornes sont incluses lorsque le parcours est possible. Une suite vide entraîne zéro passage. Dans ce programme, le séparateur placé entre les boucles s’affiche exactement une fois, même lorsque les deux parcours sont vides.</div><a class=lesson-next href="/lecon-0-2-2.html">Leçon suivante · 0.2.2 →</a></section>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>Trois fois</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>Quatre fois</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>Zéro fois</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>D</span><span>Une fois</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>Seul println(n) appartient au bloc répété. Le programme atteint println("---") une seule fois
+après les trois passages.</p></div></div><div class=quiz-result>
+<strong role=status></strong><button type=button hidden>Réessayer</button></div>
+<a class=lesson-next href="#tab-errors">Revoir les erreurs courantes →</a></div></section>
+<section id=tab-errors class="lesson-panel"><div class=study><h2>Repère la différence</h2><article class=lesson-error>
+<h3 class=lesson-error__title>Écrire 1..4 pour afficher les numéros de 1 à 5 inclus.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>1..4</code></div>
+<div><strong>Correction</strong><code>1..5</code></div>
+</div><p class=lesson-error__why>L’opérateur .. inclut la borne supérieure d’un intervalle d’entiers non vide. Avec 1..4, le dernier numéro affiché est 4 et il manque donc 5. Écris 1..5 et compte les cinq valeurs incluses avant de lancer le programme.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Utiliser 5..1 pour compter à rebours.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>5..1</code></div>
+<div><strong>Correction</strong><code>5 downTo 1</code></div>
+</div><p class=lesson-error__why>L’opérateur .. construit un intervalle croissant. Lorsque la borne de départ dépasse la borne de fin, cet intervalle est vide. Écris 5 downTo 1 et vérifie que le premier numéro affiché est 5 et le dernier 1.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Placer le séparateur dans la première boucle.</h3>
+<div class=comparison>
+<div><strong>Erreur</strong><code>for (n in 1..5) {
+    println(n)
+    println(&quot;---&quot;)
+}</code></div>
+<div><strong>Correction</strong><code>for (n in 1..5) {
+    println(n)
+}
+println(&quot;---&quot;)</code></div>
+</div><p class=lesson-error__why>Chaque instruction entre les accolades de la boucle est répétée pour chaque numéro. Le séparateur apparaît alors après chaque numéro et disparaît entièrement lorsque l’intervalle est vide. Déplace <code>println</code>("---") après l’accolade fermante de la première boucle et avant la deuxième boucle. Vérifie qu’une seule ligne sépare les deux parcours.</p></article><a class=lesson-next href="#tab-resume">Voir le résumé →</a></div></section>
+<section id=tab-resume class="lesson-panel"><div class=study>
+<h2>À retenir</h2>
+<div class=lesson-resume><ul><li>Une boucle for répète un bloc pour chaque valeur d’une suite.</li><li>L’opérateur .. construit un intervalle d’entiers croissant et downTo construit une suite décroissante. Les deux bornes sont incluses lorsque le parcours est possible.</li><li>Une suite vide entraîne zéro passage. Dans ce programme, le séparateur placé entre les boucles s’affiche exactement une fois, même lorsque les deux parcours sont vides.</li></ul></div>
+<h3>Vérifie tes connaissances</h3>
+<p class=lesson-text>Qu’affiche le programme si <code>taskCount</code> vaut zéro ?</p>
+<details class=self-check><summary>Voir la réponse</summary><p class=lesson-text>Seulement le séparateur. Les deux intervalles sont vides et le séparateur se trouve en dehors des boucles.</p></details>
+<fieldset class=checklist><legend>Je sais maintenant</legend>
+<label><input type=checkbox><span>Fixer les bornes d’un intervalle</span></label><label><input type=checkbox><span>Le parcourir avec une boucle for</span></label><label><input type=checkbox><span>Inverser le parcours avec <code>downTo</code></span></label>
+<p role=status></p>
+<small>Coche les trois compétences pour terminer cette leçon. Ta progression est enregistrée dans ce navigateur.</small>
+</fieldset><a class=lesson-next href="/lecon-0-2-2.html">Leçon suivante · 0.2.2 — Fonctions, paramètres et retours →</a></div></section>
         </div>
       </div>
     </section>

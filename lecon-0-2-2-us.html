@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.2 · Functions, parameters and return values</title><meta name=description content="In 55 minutes, you will be able to define a Kotlin function, pass it two values and retrieve its result to count completed tasks in TaskFlow."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.2 · Functions, parameters and return values</title><meta name=description content="By the end of this lesson, you will be able to define a Kotlin function, pass it two values and retrieve its result to count completed tasks in TaskFlow."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
   <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
 
   <header class=navbar>
@@ -22,86 +22,38 @@
     </div>
   </header>
 
-  <main id=top>
-    <section class=hero aria-labelledby=lesson-hero-title>
-      <div class=hero__bg aria-hidden=true></div>
-      <div class=hero__grid aria-hidden=true></div>
-
-      <div class=hero__content>
-        <div class=hero__intro>
-          <span class=hero__eyebrow>
-            <i class="fa fa-graduation-cap" aria-hidden=true></i>
-            Lesson 0.2.2 · Module 0.2 · Free
-          </span>
-          <h1 id=lesson-hero-title class=hero__title>Functions, parameters and return values</h1>
-          <p class=hero__desc>In 55 minutes, you will be able to define a Kotlin function, pass it two values and retrieve its result to count completed tasks in TaskFlow.</p>
-          <div class=hero__actions>
-            <a href=/formation-us.html class="btn btn--outline">
-              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
-            </a>
-            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
-          </div>
+  <main id=top data-lesson="0.2.2">
+    <section class=reader-head aria-labelledby=lesson-hero-title>
+      <div class=container>
+        <div class=reader-links>
+          <a class=back-program href="/formation-us.html#program">← Back to lessons</a>
+          <a class=language href="/lecon-0-2-2.html" lang=fr hreflang=fr>Français</a>
         </div>
-
-        <div class=hero__visual>
-          <div class=hero__card>
-            <div class=lesson-hero-meta>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-clock-o" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Duration</span>
-                  <span class=lesson-hero-meta__value>55 min</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-bookmark" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Module</span>
-                  <span class=lesson-hero-meta__value>0.2</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-unlock" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Access</span>
-                  <span class=lesson-hero-meta__value>Free</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-graduation-cap" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Number</span>
-                  <span class=lesson-hero-meta__value>0.2.2</span>
-                </div>
-              </div>
-            </div>
-            <span class="hero__badge hero__badge--1">
-              <i class="fa fa-code" aria-hidden=true></i>
-              TaskFlow
-            </span>
-            <span class="hero__badge hero__badge--2">
-              <i class="fa fa-android" aria-hidden=true></i>
-              Android
-            </span>
-          </div>
-        </div>
+        <h1 id=lesson-hero-title>Functions, parameters and return values</h1>
+        <p class=reader-meta>
+          <strong>Lesson 0.2.2</strong>
+          <span>Module 0.2</span>
+          <span class=lesson-hero-meta__value>55 min</span>
+          <span>Free</span>
+        </p>
+        <p class=reader-goal>By the end of this lesson, you will be able to define a Kotlin function, pass it two values and retrieve its result to count completed tasks in TaskFlow.</p><a class=start-reading href="#tab-theory">Start lesson ↓</a>
       </div>
     </section>
-
-    <section class="lesson-content section-padding">
+    <section class=lesson-content>
       <div class=container>
-
-<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs aria-label="Lesson 0.2.2"><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
 <a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+          <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Move a calculation out of main so you can reuse it with different task states.</h2>
+<details class=outline><summary>In this lesson</summary><ol><li><a href="#topic-1">Parameters and return values</a></li><li><a href="#topic-2">Declare a Kotlin function</a></li></ol></details>
+<figure class=concept><figcaption>Calculate how many tasks remain</figcaption><ol><li><code>remainingTasks(5, 2)</code></li><li><code>return total - completed</code></li><li><code>3</code></li></ol></figure>
 <h3 class=prereq>Prerequisites</h3>
 <p class=lesson-text>You can run a Kotlin console program, declare variables with <code>val</code> and <code>var</code>, use <code>Int</code>, <code>String</code> and <code>Boolean</code> values, write an if condition, loop over a range and display a value with <code>println</code>.</p>
-<h3 class=topic><span>01</span>Parameters and return values</h3>
+<h3 class=topic id=topic-1><span>01</span>Parameters and return values</h3>
 <p class=lesson-text>In the previous lesson, you used a loop to repeat instructions for successive task numbers. Now you will give a calculation a name so you can reuse it with different inputs.</p>
 <p class=lesson-text>A function groups instructions under a name. Calling a function means asking it to execute those instructions. A parameter is a named input in the function declaration. An argument is a value supplied when calling the function.</p>
 <p class=lesson-text>The return value is the result passed back to the calling code. The return keyword ends the current function call and sends that result back.</p>
@@ -115,7 +67,7 @@ remaining ← remainingTasks(5, 2)
 DISPLAY remaining</code></pre>
 <p class=lesson-text>Before reading further, identify the two arguments and predict the output.</p>
 <p class=lesson-text>The parameter total receives 5 and completed receives 2. The function returns 5 - 2, which is 3. The variable remaining receives 3, then the program displays it.</p>
-<h3 class=topic><span>02</span>Declare a Kotlin function</h3>
+<h3 class=topic id=topic-2><span>02</span>Declare a Kotlin function</h3>
 <p class=lesson-text>In Kotlin, <code>fun</code> introduces a function declaration. The declaration line gives the function name, its parameters and, here, its return type. Each parameter has a name followed by a colon and its type. The <code>Int</code> after the closing parenthesis indicates that the function returns an integer.</p>
 <p class=lesson-text>The braces enclose the instructions that form the function body.</p>
 <p class=lesson-text>Run this standalone example in <code>Example.kt</code> separately from the exercise.</p>
@@ -154,6 +106,8 @@ fun main() {
     println(secondTitle)
     println(countCompleted(firstCompleted, secondCompleted))
 }</code></pre></details>
+<details class=prediction><summary>Predict the four counts, then check</summary><div class=cases><table><caption>countCompleted</caption><thead><tr><th scope=col>First</th><th scope=col>Second</th><th scope=col>Count</th></tr></thead>
+<tbody><tr><td>false</td><td>false</td><td>0</td></tr><tr><td>false</td><td>true</td><td>1</td></tr><tr><td>true</td><td>false</td><td>1</td></tr><tr><td>true</td><td>true</td><td>2</td></tr></tbody></table></div></details>
 <div class=practice-plan><h3>Lesson plan</h3><span>6 steps · 55 min</span></div>
 <section class=practice-step>
 <h4><span class=step-index>1</span><span>Review variables and loop output</span><span class=step-time>5 min</span></h4>
@@ -191,22 +145,7 @@ Task 2
 <p class=lesson-text>An unexpected result helps you locate the instruction to revise.</p>
 </section>
 <h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>How many tasks have you counted before checking the first status? What should happen each time you encounter <code>true</code>?</p></details><details><summary>Hint 2</summary><p class=lesson-text>Declare <code>var</code> count = 0. Use two independent if blocks so that both tasks can contribute to the count.</p></details><details><summary>Hint 3</summary><p class=lesson-text>Write count = count + 1 inside if (firstCompleted) and again inside if (secondCompleted). Place return count after the closing brace of the second block.</p></details>
-<details class=solution><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
-/*
-FR — Pseudocode
-FONCTION countCompleted(firstCompleted, secondCompleted)
-    count ← 0
-    SI firstCompleted ALORS
-        count ← count + 1
-    FIN SI
-    SI secondCompleted ALORS
-        count ← count + 1
-    FIN SI
-    RENVOYER count
-FIN FONCTION
-
-EN — Pseudocode
-FUNCTION countCompleted(firstCompleted, secondCompleted)
+<details class=solution><summary>Solution</summary><h4>Pseudocode</h4><pre class=lesson-code><code>FUNCTION countCompleted(firstCompleted, secondCompleted)
     count ← 0
     IF firstCompleted THEN
         count ← count + 1
@@ -215,30 +154,23 @@ FUNCTION countCompleted(firstCompleted, secondCompleted)
         count ← count + 1
     END IF
     RETURN count
-END FUNCTION
-*/
-
-// FR — 1. Déclarer deux paramètres Boolean et un résultat Int.
-// EN — 1. Declare two Boolean parameters and an Int result.
+END FUNCTION</code></pre><pre class=lesson-code><code>// Main.kt
+// 1. Declare two Boolean parameters and an Int result.
 fun countCompleted(firstCompleted: Boolean, secondCompleted: Boolean): Int {
-    // FR — 2. Repartir de zéro à chaque appel. var permet de modifier le compteur.
-    // EN — 2. Start at zero on every call. var allows the counter to change.
+    // 2. Start at zero on every call. var allows the counter to change.
     var count = 0
 
-    // FR — 3. Ajouter une unité si la première tâche est terminée.
-    // EN — 3. Add one if the first task is complete.
+    // 3. Add one if the first task is complete.
     if (firstCompleted) {
         count = count + 1
     }
 
-    // FR — 4. Tester la deuxième tâche même si la première est terminée.
-    // EN — 4. Check the second task even if the first is complete.
+    // 4. Check the second task even if the first is complete.
     if (secondCompleted) {
         count = count + 1
     }
 
-    // FR — 5. Renvoyer le compteur après les deux tests.
-    // EN — 5. Return the counter after both checks.
+    // 5. Return the counter after both checks.
     return count
 }
 
@@ -248,62 +180,80 @@ fun main() {
     val firstCompleted = true
     val secondCompleted = false
 
-    // FR — 6. Afficher les titres, puis transmettre les deux états et afficher le résultat.
-    // EN — 6. Print the titles, then pass both statuses and print the result.
+    // 6. Print the titles, then pass both statuses and print the result.
     println(firstTitle)
     println(secondTitle)
     println(countCompleted(firstCompleted, secondCompleted))
-}
-
-/*
-FR — Sortie attendue avec les valeurs initiales
-EN — Expected output with the initial values
-Task 1
+}</code></pre><h4>Expected output with the initial values</h4><pre class=lesson-code><code>Task 1
 Task 2
-1
-
-FR — Résultats attendus pour les quatre combinaisons
-EN — Expected results for all four combinations
-(false, false) → 0
+1</code></pre><h4>Expected results for all four combinations</h4><pre class=lesson-code><code>(false, false) → 0
 (true, false)  → 1
 (false, true)  → 1
-(true, true)   → 2
-*/</code></pre></details>
+(true, true)   → 2</code></pre></details>
 <a class=lesson-next href="#tab-quiz">Take the quiz →</a>
 </div></section>
-<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz>
+<h2>Test your understanding</h2>
+<p>Choose one answer per question. You can try again after all three.</p><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>In fun remainingTasks(total: Int, completed: Int): Int, what does completed represent?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>A return value</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>B</span><span>A parameter of type Int</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>The function name</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>An output statement</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>The declaration completed: Int defines a parameter that receives an integer each time the
+<span class=quiz-option-letter>A</span><span>The function name</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>A return value</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>An output statement</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>D</span><span>A parameter of type Int</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>The declaration completed: Int defines a parameter that receives an integer each time the
 function is called.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>What does result contain after val result = remainingTasks(7, 4) if the function executes return total - completed?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>11</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>4</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>4</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>11</span></button><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>C</span><span>3</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>7</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>The first argument gives total the value 7 and the second gives completed the value 4. The
+<span class=quiz-option-letter>D</span><span>7</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>The first argument gives total the value 7 and the second gives completed the value 4. The
 function returns 7 - 4, so result contains 3.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>Which structure allows countCompleted(true, true) to return 2 with a counter initialized to 0?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>A</span><span>Two independent if conditions that each add 1 when their status is true</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>An if followed by an else if that each add 1 when their branch runs</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>A return statement that returns the counter immediately after the first increment</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>A single condition that adds 1 if at least one status is true</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>Both independent conditions are true, so both increments run. The counter goes from 0 to 1
-and then to 2 before the function returns it.</p></div></div></div></section>
-<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Confusing a parameter with an argument.</h4>
-<p class=lesson-error__why>The values 5 and 2 in remainingTasks(5, 2) are arguments supplied in the call. The names total and completed appear in the function declaration. Match each argument to its parameter in the order of the call. In remainingTasks(5, 2), total receives 5 and completed receives 2.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Replacing return count with println(count) in a function that must return an Int.</h4>
-<p class=lesson-error__why>println displays a value but does not return the integer required by the function declaration. Without return count, the function body lacks a valid return statement. Write return count in countCompleted and use println(countCompleted(firstCompleted, secondCompleted)) in main to display the result.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>Using else if to check the second task.</h4>
-<p class=lesson-error__why>When the first condition is true, Kotlin skips the else if branch. Two completed tasks then produce a count of 1. Write two separate if blocks and place return count after both blocks. Check that (true, true) produces 2.</p></div></div></section>
-<section id=tab-resume class="lesson-panel"><div class=lesson-resume>You can define a function with fun, declare typed parameters, supply arguments and retrieve a value with return. You can separate calculation from output and check all four combinations of two Boolean values.</div><a class=lesson-next href="/lecon-0-2-3-us.html">Next lesson · 0.2.3 →</a></section>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>An if followed by an else if that each add 1 when their branch runs</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>A return statement that returns the counter immediately after the first increment</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>A single condition that adds 1 if at least one status is true</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>D</span><span>Two independent if conditions that each add 1 when their status is true</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>Both independent conditions are true, so both increments run. The counter goes from 0 to 1
+and then to 2 before the function returns it.</p></div></div><div class=quiz-result>
+<strong role=status></strong><button type=button hidden>Try again</button></div>
+<a class=lesson-next href="#tab-errors">Review common errors →</a></div></section>
+<section id=tab-errors class="lesson-panel"><div class=study><h2>Spot the difference</h2><article class=lesson-error>
+<h3 class=lesson-error__title>Confusing a parameter with an argument.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>remainingTasks(5, 2)
+total ← 2
+completed ← 5</code></div>
+<div><strong>Correction</strong><code>remainingTasks(5, 2)
+total ← 5
+completed ← 2</code></div>
+</div><p class=lesson-error__why>The values 5 and 2 in remainingTasks(5, 2) are arguments supplied in the call. The names total and completed appear in the function declaration. Match each argument to its parameter in the order of the call. In remainingTasks(5, 2), total receives 5 and completed receives 2.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Replacing return count with println(count) in a function that must return an Int.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>println(count)</code></div>
+<div><strong>Correction</strong><code>return count</code></div>
+</div><p class=lesson-error__why><code>println</code> displays a value but does not return the integer required by the function declaration. Without return count, the function body lacks a valid return statement. Write return count in countCompleted and use <code>println</code>(countCompleted(firstCompleted, secondCompleted)) in main to display the result.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>Using else if to check the second task.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>if (firstCompleted) count = count + 1
+else if (secondCompleted) count = count + 1</code></div>
+<div><strong>Correction</strong><code>if (firstCompleted) count = count + 1
+if (secondCompleted) count = count + 1</code></div>
+</div><p class=lesson-error__why>When the first condition is <code>true</code>, Kotlin skips the else if branch. Two completed tasks then produce a count of 1. Write two separate if blocks and place return count after both blocks. Check that (<code>true</code>, <code>true</code>) produces 2.</p></article><a class=lesson-next href="#tab-resume">Review the summary →</a></div></section>
+<section id=tab-resume class="lesson-panel"><div class=study>
+<h2>Key takeaways</h2>
+<div class=lesson-resume><ul><li>You can define a function with <code>fun</code>, declare typed parameters, supply arguments and retrieve a value with return.</li><li>Keep calculation separate from display.</li><li>Test all four combinations of two <code>Boolean</code> values.</li></ul></div>
+<h3>Quick check</h3>
+<p class=lesson-text>Why do two completed tasks require two independent checks?</p>
+<details class=self-check><summary>Show the answer</summary><p class=lesson-text>Each <code>true</code> value should add one. An else if would skip the second check after the first succeeds.</p></details>
+<fieldset class=checklist><legend>I can now</legend>
+<label><input type=checkbox><span>Define typed parameters</span></label><label><input type=checkbox><span>Pass two arguments</span></label><label><input type=checkbox><span>Use the returned count</span></label>
+<p role=status></p>
+<small>Tick all three skills to complete this lesson. Progress is saved in this browser.</small>
+</fieldset><a class=lesson-next href="/lecon-0-2-3-us.html">Next lesson · 0.2.3 — Console task management challenge →</a></div></section>
         </div>
       </div>
     </section>

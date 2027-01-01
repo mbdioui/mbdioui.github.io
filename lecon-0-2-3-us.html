@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.3 · Console task management challenge</title><meta name=description content="In 70 minutes, combine functions, conditions and a loop to display TaskFlow tasks and calculate how many are complete."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.2.3 · Console task management challenge</title><meta name=description content="Combine functions, conditions and a loop to display TaskFlow tasks and calculate how many are complete."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
   <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
 
   <header class=navbar>
@@ -22,100 +22,52 @@
     </div>
   </header>
 
-  <main id=top>
-    <section class=hero aria-labelledby=lesson-hero-title>
-      <div class=hero__bg aria-hidden=true></div>
-      <div class=hero__grid aria-hidden=true></div>
-
-      <div class=hero__content>
-        <div class=hero__intro>
-          <span class=hero__eyebrow>
-            <i class="fa fa-graduation-cap" aria-hidden=true></i>
-            Lesson 0.2.3 · Module 0.2 · Free
-          </span>
-          <h1 id=lesson-hero-title class=hero__title>Console task management challenge</h1>
-          <p class=hero__desc>In 70 minutes, combine functions, conditions and a loop to display TaskFlow tasks and calculate how many are complete.</p>
-          <div class=hero__actions>
-            <a href=/formation-us.html class="btn btn--outline">
-              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
-            </a>
-            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
-          </div>
+  <main id=top data-lesson="0.2.3">
+    <section class=reader-head aria-labelledby=lesson-hero-title>
+      <div class=container>
+        <div class=reader-links>
+          <a class=back-program href="/formation-us.html#program">← Back to lessons</a>
+          <a class=language href="/lecon-0-2-3.html" lang=fr hreflang=fr>Français</a>
         </div>
-
-        <div class=hero__visual>
-          <div class=hero__card>
-            <div class=lesson-hero-meta>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-clock-o" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Duration</span>
-                  <span class=lesson-hero-meta__value>70 min</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-bookmark" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Module</span>
-                  <span class=lesson-hero-meta__value>0.2</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-unlock" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Access</span>
-                  <span class=lesson-hero-meta__value>Free</span>
-                </div>
-              </div>
-              <div class=lesson-hero-meta__item>
-                <i class="fa fa-graduation-cap" aria-hidden=true></i>
-                <div>
-                  <span class=lesson-hero-meta__label>Number</span>
-                  <span class=lesson-hero-meta__value>0.2.3</span>
-                </div>
-              </div>
-            </div>
-            <span class="hero__badge hero__badge--1">
-              <i class="fa fa-code" aria-hidden=true></i>
-              TaskFlow
-            </span>
-            <span class="hero__badge hero__badge--2">
-              <i class="fa fa-android" aria-hidden=true></i>
-              Android
-            </span>
-          </div>
-        </div>
+        <h1 id=lesson-hero-title>Console task management challenge</h1>
+        <p class=reader-meta>
+          <strong>Lesson 0.2.3</strong>
+          <span>Module 0.2</span>
+          <span class=lesson-hero-meta__value>70 min</span>
+          <span>Free</span>
+        </p>
+        <p class=reader-goal>Combine functions, conditions and a loop to display TaskFlow tasks and calculate how many are complete.</p><a class=start-reading href="#tab-theory">Start lesson ↓</a>
       </div>
     </section>
-
-    <section class="lesson-content section-padding">
+    <section class=lesson-content>
       <div class=container>
-
-<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs aria-label="Lesson 0.2.3"><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
 <a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+          <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Build a daily progress report using just the Kotlin console.</h2>
+<details class=outline><summary>In this lesson</summary><ol><li><a href="#topic-1">Understanding the supplied Kotlin code</a></li><li><a href="#topic-2">Moving from a range to a list</a></li><li><a href="#topic-3">Building text</a></li><li><a href="#topic-4">Prepare your algorithm</a></li><li><a href="#topic-5">Worked example</a></li></ol></details>
+<figure class=concept><figcaption>Follow the counter for three tasks</figcaption><ol><li><code>true · false · true</code></li><li><code>0 → 1 → 1 → 2</code></li><li><code>2/3</code></li></ol></figure>
 <h3 class=prereq>Prerequisites</h3>
 <p class=lesson-text>You can declare variables with <code>val</code> and <code>var</code>, use <code>Int</code>, <code>String</code> and <code>Boolean</code>, write an if condition, loop over a range and define a function with parameters and a return value. You can run a Kotlin console program.</p>
 <p class=lesson-text>In the previous lesson, you counted two completion statuses stored in separate variables. How could you apply the same rule to three tasks without writing a separate condition for each one? First, predict the completed count for <code>true</code>, <code>false</code>, <code>true</code>.</p>
-<h3 class=topic><span>01</span>Understanding the supplied Kotlin code</h3>
+<h3 class=topic id=topic-1><span>01</span>Understanding the supplied Kotlin code</h3>
 <p class=lesson-text>The declaration <code>data class</code> Task provides a model that groups the information for one task. You will study how to define this class in lesson 1.1.4. For now, keep its declaration unchanged.</p>
 <p class=lesson-text>Each named piece of information is called a property.</p>
 <ul><li>id is an identifier of type <code>Long</code>, an integer type. The L in 1L indicates a <code>Long</code>.</li><li>title is text of type <code>String</code>.</li><li><code>isCompleted</code> is a <code>Boolean</code> value. <code>true</code> means complete and <code>false</code> means pending.</li><li>description is optional text. <code>String?</code> allows text or <code>null</code>, which indicates an absent description. The default value is <code>null</code>, so you can omit the description when creating a task.</li></ul>
 <p class=lesson-text>The dot lets you read a property. For Task(4L, "Plan", <code>false</code>) stored in a variable named task, task.title gives "Plan" and task.isCompleted gives <code>false</code>.</p>
-<h3 class=topic><span>02</span>Moving from a range to a list</h3>
+<h3 class=topic id=topic-2><span>02</span>Moving from a range to a list</h3>
 <p class=lesson-text>A list is an ordered collection of elements. List&lt;Task&gt; means a list whose elements are tasks. The supplied listOf(...) call groups the three tasks in the order written. The expression tasks.size gives their total number.</p>
 <p class=lesson-text>The expression emptyList&lt;Task&gt;() creates an empty list of tasks whose size is zero. You will study collections in more detail in lesson 1.2.2.</p>
 <p class=lesson-text>In a loop such as for (number in 1..3), number takes the values 1, 2 and 3. In for (task in tasks), task takes each task in turn. Each pass through the loop is called an iteration. With the supplied data, the first iteration processes Read, the second Write and the third Review.</p>
 <p class=lesson-text>An empty list produces zero iterations.</p>
-<h3 class=topic><span>03</span>Building text</h3>
+<h3 class=topic id=topic-3><span>03</span>Building text</h3>
 <p class=lesson-text>In a Kotlin string, $ inserts the value of a variable and ${...} inserts the result of an expression. If marker contains "[ ]" and task.title contains "Plan", the string "$marker ${task.title}" produces "[ ] Plan". The space between the two inserted values is part of the text.</p>
 <p class=lesson-text>In "${countCompleted(tasks)}/${tasks.size}", the slash is a text character separating two values. No division takes place, so an empty list can produce 0/0.</p>
-<h3 class=topic><span>04</span>Prepare your algorithm</h3>
+<h3 class=topic id=topic-4><span>04</span>Prepare your algorithm</h3>
 <p class=lesson-text>Write your own steps before comparing them with this pseudocode.</p>
 <pre class=lesson-code><code>FUNCTION format(task)
 IF the task is complete THEN
@@ -135,7 +87,7 @@ END IF
 END FOR
 RETURN the counter
 END FUNCTION</code></pre>
-<h3 class=topic><span>05</span>Worked example</h3>
+<h3 class=topic id=topic-5><span>05</span>Worked example</h3>
 <p class=lesson-text>Consider Task(4L, "Plan", <code>false</code>). Predict the marker before reading the next line.</p>
 <pre class=lesson-code><code>val marker = if (task.isCompleted) "[x]" else "[ ]"</code></pre>
 <p class=lesson-text>Here, if produces a value that is stored in marker. The condition is <code>false</code>, so the selected marker is "[ ]". The statement return "$marker ${task.title}" returns "[ ] Plan".</p>
@@ -180,6 +132,10 @@ fun main() {
 
     println("${countCompleted(tasks)}/${tasks.size}")
 }</code></pre></details>
+<h4>Output to reproduce</h4><pre class=lesson-code><code>[x] Read
+[ ] Write
+[x] Review
+2/3</code></pre>
 <div class=practice-plan><h3>Lesson plan</h3><span>7 steps · 70 min</span></div>
 <section class=practice-step>
 <h4><span class=step-index>1</span><span>Prepare the console challenge</span><span class=step-time>5 min</span></h4>
@@ -262,39 +218,74 @@ fun main() {
 }</code></pre></details>
 <a class=lesson-next href="#tab-quiz">Take the quiz →</a>
 </div></section>
-<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz>
+<h2>Test your understanding</h2>
+<p>Choose one answer per question. You can try again after all three.</p><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>What should formatTask return for Task(8L, "Call", false)?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>[x] Call</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>B</span><span>[ ] Call</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>Call</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>[ ] 8</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>The false status indicates a pending task. The function selects the empty box and adds a
+<span class=quiz-option-letter>A</span><span>Call</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>[ ] 8</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>C</span><span>[ ] Call</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>[x] Call</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>The false status indicates a pending task. The function selects the empty box and adds a
 space followed by the title Call.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Where should you place return count so countCompleted examines the entire list and handles an empty list?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>A</span><span>Before the loop</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>Inside the condition that increments the counter</span></button><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>C</span><span>After the loop</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>At the end of the first loop iteration</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>A return statement immediately ends the function. After the loop, every task has been
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>After the loop</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>Inside the condition that increments the counter</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>At the end of the first loop iteration</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>Before the loop</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>A return statement immediately ends the function. After the loop, every task has been
 examined. If the list is empty, the loop runs zero times and the counter remains at zero.</p></div></div><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>A list contains four tasks with the statuses true, false, false and true. What summary should main display?</span></h4>
-<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
-<span class=quiz-option-letter>A</span><span>2/4</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>B</span><span>4/4</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>C</span><span>2/2</span></button><button class=quiz-option data-correct=false type=button>
-<span class=quiz-option-letter>D</span><span>1/4</span></button></div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>Two tasks have a true status and tasks.size is 4. The summary places the completed count
-before the slash and the total after it.</p></div></div></div></section>
-<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>You reverse the markers, so a completed task appears with an empty box.</h4>
-<p class=lesson-error__why>The first branch of if runs when isCompleted is true. Assigning the empty box to that branch reverses the intended meaning. Use "[x]" when the condition is true and "[ ]" in the else branch. Check the Read and Write lines.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>You return the counter as soon as you find a completed task.</h4>
-<p class=lesson-error__why>The return statement immediately ends the function at the first match, leaving the remaining tasks unexamined. Move return count after the loop. With the original data, the counter should progress through 1, 1 and 2.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>You increment the counter on every iteration, so the summary always shows all tasks as complete.</h4>
-<p class=lesson-error__why>An unconditional increment counts every element in the list regardless of its status. Place count = count + 1 inside if (task.isCompleted). Check that a pending task leaves the counter unchanged.</p></div></div></section>
-<section id=tab-resume class="lesson-panel"><div class=lesson-resume>You have divided a challenge into two Kotlin functions. You can produce a label from a Boolean value, loop through a supplied list, count tasks that meet a condition and check the result with an empty list. The main function brings the results together and displays them.</div><a class=lesson-next href="/lecon-1-1-1-us.html">Next lesson · 1.1.1 →</a></section>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>1/4</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>B</span><span>2/4</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>4/4</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>2/2</span></button></div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>Two tasks have a true status and tasks.size is 4. The summary places the completed count
+before the slash and the total after it.</p></div></div><div class=quiz-result>
+<strong role=status></strong><button type=button hidden>Try again</button></div>
+<a class=lesson-next href="#tab-errors">Review common errors →</a></div></section>
+<section id=tab-errors class="lesson-panel"><div class=study><h2>Spot the difference</h2><article class=lesson-error>
+<h3 class=lesson-error__title>You reverse the markers, so a completed task appears with an empty box.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>if (task.isCompleted) &quot;[ ]&quot; else &quot;[x]&quot;</code></div>
+<div><strong>Correction</strong><code>if (task.isCompleted) &quot;[x]&quot; else &quot;[ ]&quot;</code></div>
+</div><p class=lesson-error__why>The first branch of if runs when <code>isCompleted</code> is <code>true</code>. Assigning the empty box to that branch reverses the intended meaning. Use "[x]" when the condition is <code>true</code> and "[ ]" in the else branch. Check the Read and Write lines.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>You return the counter as soon as you find a completed task.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>for (task in tasks) {
+    if (task.isCompleted) {
+        count = count + 1
+        return count
+    }
+}</code></div>
+<div><strong>Correction</strong><code>for (task in tasks) {
+    if (task.isCompleted) {
+        count = count + 1
+    }
+}
+return count</code></div>
+</div><p class=lesson-error__why>The return statement immediately ends the function at the first match, leaving the remaining tasks unexamined. Move return count after the loop. With the original data, the counter should progress through 1, 1 and 2.</p></article><article class=lesson-error>
+<h3 class=lesson-error__title>You increment the counter on every iteration, so the summary always shows all tasks as complete.</h3>
+<div class=comparison>
+<div><strong>Mistake</strong><code>count = count + 1</code></div>
+<div><strong>Correction</strong><code>if (task.isCompleted) {
+    count = count + 1
+}</code></div>
+</div><p class=lesson-error__why>An unconditional increment counts every element in the list regardless of its status. Place count = count + 1 inside if (task.isCompleted). Check that a pending task leaves the counter unchanged.</p></article><a class=lesson-next href="#tab-resume">Review the summary →</a></div></section>
+<section id=tab-resume class="lesson-panel"><div class=study>
+<h2>Key takeaways</h2>
+<div class=lesson-resume><ul><li>You have divided a challenge into two Kotlin functions.</li><li>You can produce a label from a <code>Boolean</code> value, loop through a supplied list, count tasks that meet a condition and check the result with an empty list.</li><li>The main function brings the results together and displays them.</li></ul></div>
+<h3>Quick check</h3>
+<p class=lesson-text>How many completed tasks does the function return for an empty list?</p>
+<details class=self-check><summary>Show the answer</summary><p class=lesson-text>Zero. The loop never runs, so the counter keeps its starting value.</p></details>
+<fieldset class=checklist><legend>I can now</legend>
+<label><input type=checkbox><span>Loop through the day’s tasks</span></label><label><input type=checkbox><span>Check which tasks are complete</span></label><label><input type=checkbox><span>Combine function results in a summary</span></label>
+<p role=status></p>
+<small>Tick all three skills to complete this lesson. Progress is saved in this browser.</small>
+</fieldset><a class=lesson-next href="/lecon-1-1-1-us.html">Next lesson · 1.1.1 — Android Studio, the SDK, Gradle and the emulator →</a></div></section>
         </div>
       </div>
     </section>

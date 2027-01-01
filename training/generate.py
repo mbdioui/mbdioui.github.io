@@ -2,13 +2,16 @@
 Generated HTML is committed so hosting never needs the private source folder.
 """
 import csv
+import json
 import re
 import subprocess
 import xml.etree.ElementTree as ET
-from html import escape
+from html import escape, unescape
 from itertools import groupby
 from pathlib import Path
+from random import Random
 from string import Template
+from urllib.parse import quote
 
 source = Path('Supports')
 catalog = (source / 'Sommaire.html').read_text()
@@ -68,33 +71,161 @@ def joined(rows):
     return ' '.join(v.strip() for _, v, _ in rows)
 
 
-def code(rows):
+def source_lines(rows):
     lines = []
     for _, value, gap in rows:
         if lines and gap > 20:
             lines.append('')
         lines.append(value.rstrip())
-    return '<pre class=lesson-code><code>' + '\n'.join(lines) + '</code></pre>'
+    return '\n'.join(lines)
 
 
-def workshop_code(rows):
-    """Keep each Kotlin source file independently selectable."""
-    files = []
-    for size, line, gap in rows:
-        if re.fullmatch(r'// \w+\.kt', line.strip()):
-            files.append((line.strip()[3:], []))
-        if not files:
-            return code(rows)
-        body = files[-1][1]
-        # PDF wrapping split the last word of two French line comments.
-        if body and body[-1][1].lstrip().startswith('//') and line.strip() in {'résultat.', 'texte.'}:
-            font, previous, spacing = body[-1]
-            body[-1] = (font, previous.rstrip() + ' ' + line.strip(), spacing)
+def pre(text):
+    return '<pre class=lesson-code><code>' + text + '</code></pre>'
+
+
+def code(rows):
+    return pre(source_lines(rows))
+
+
+def paragraph(text):
+    return f'<p class=lesson-text>{inline(" ".join(text.split()))}</p>'
+
+
+def bilingual(text):
+    """Select one of two wrapped paragraphs in the instructor's notes."""
+    fr, en = text.removeprefix('FR — ').split('\nEN — ')
+    return paragraph(tr(en, fr))
+
+
+def walkthrough(text):
+    """The first two workshops append prose and checks to the source file."""
+    source, notes = re.split(r'\n(?:/\*\n)?(?:EXPLICATION|RÉSOLUTION) — FR\n', text)
+    fr, rest = re.split(r'\n(?:EXPLANATION|SOLUTION) — EN\n', notes)
+    en, *checks = rest.removesuffix('\n*/').split('\n\n')
+    steps = re.split(r'(?m)^\d+\. ', tr(en, fr).strip())[1:]
+    result = pre(source.rstrip()) + '<ol>' + ''.join(f'<li>{inline(" ".join(s.split()))}</li>' for s in steps) + '</ol>'
+    for check in checks:
+        title, body = check.split('\n', 1)
+        if title.startswith('TRACE '):
+            result += '<h4>Trace</h4><div class=trace tabindex=0><table>'
+            for i, line in enumerate(body.splitlines()):
+                tag = 'th' if i == 0 else 'td'
+                cells = ''.join(f'<{tag}>{value}</{tag}>' for value in line.split(' | '))
+                result += f'<tr>{cells}</tr>'
+            result += '</table></div>'
         else:
-            body.append((size, line, gap))
-    if len(files) == 1:
-        return code(files[0][1])
-    return ''.join(f'<h4>{name}</h4>{code(body)}' for name, body in files)
+            fr, en = title.split(' / ')
+            result += f'<h4>{tr(en,fr).capitalize()}</h4>'
+            result += bilingual(body) if body.startswith('FR —') else pre(body)
+    return result
+
+
+def android_guide(text):
+    """Present the Android Studio setup as instructions, settings and file lists."""
+    parts = text.split('\n\n')[1:]  # Skip the repeated lesson number.
+    result = ''
+    for block in parts:
+        if block.startswith(('FR / EN', '4. FR / EN')):
+            heading, body = block.split('\n', 1)
+            fr, en = heading.split(' — ')[1].split(' / ')
+            result += f'<h4>{tr(en,fr)}</h4>'
+            if fr == 'Associations des outils':
+                for line in body.splitlines():
+                    pair, tool = line.split(' → ')
+                    fr, en = pair.split(' / ')
+                    result += f'<p class=lesson-text>{tr(en,fr)} → <strong>{tool}</strong></p>'
+            elif fr == 'Rôle des fichiers':
+                for line in re.split(r'\n(?=\S+\.kts — )', body):
+                    file, pair = ' '.join(line.split()).split(' — ')
+                    fr, en = pair.split(' / ')
+                    result += f'<p class=lesson-text><code>{file}</code> · {tr(en,fr)}</p>'
+            elif fr in ('Paramètres communs','Fichiers à repérer','Résultat attendu'):
+                result += '<div class=setup-list>'
+                for item in body.splitlines():
+                    result += f'<label><input type=checkbox><span>{item}</span></label>'
+                result += '</div>'
+            else:
+                result += pre(body)
+        elif block.startswith(('FR — État initial','EN — Initial state')):
+            if block.startswith(lang):
+                result += paragraph(block.split('\n', 1)[1])
+        else:
+            intro, *settings = re.split(r'\n(?=Android Studio &gt;|minSdk =|Gradle Sync &gt;|Device Manager &gt;|app &gt;|text =)', block, maxsplit=1)
+            step = re.match(r'(\d+)\. ', intro)
+            if step:
+                # The instructor groups the SDK and Gradle checks differently.
+                title = {
+                    1: step_titles['1.1.1'][1],
+                    2: ('Check SDK versions and Material 3','Vérifier les versions du SDK et Material 3'),
+                    3: ('Sync Gradle','Synchroniser Gradle'),
+                    5: step_titles['1.1.1'][4],
+                    6: step_titles['1.1.1'][5],
+                    7: ('Customize the greeting','Personnaliser le message'),
+                    8: ('Check the message after relaunch','Vérifier le message après redémarrage'),
+                }[int(step[1])]
+                result += f'<h4>{escape(tr(*title))}</h4>'
+                intro = intro[step.end():]
+            result += bilingual(intro)
+            if settings:
+                lines = settings[0].replace('Android\nEmulator', 'Android Emulator').replace('&gt;\nStart', '&gt; Start')
+                if lines.startswith('text ='):
+                    result += pre(lines)
+                else:
+                    result += '<ul>' + ''.join(f'<li>{item}</li>' for item in lines.splitlines()) + '</ul>'
+    return result
+
+
+def localized_comments(text, num):
+    # Two line comments wrap onto a second PDF line without the // prefix.
+    text = re.sub(r'(?m)^( *// .+)\n\s*(résultat\.|texte\.)$', r'\1 \2', text)
+    if num == '0.2.1':
+        # Each numbered French comment is immediately followed by its English version.
+        pair = r'(?m)^(    // (\d+)\. .*(?:\n    // [^\d].*)?)\n(    // \2\. .*(?:\n    // [^\d].*)?)'
+        text, count = re.subn(pair, lambda m: tr(m[3], m[1]), text)
+        assert count == 4
+        return text
+    lines = []
+    number = ''
+    for line in text.splitlines():
+        marker = re.fullmatch(r'( *//)\s+(\d+\. )?(FR|EN) — (.*)', line)
+        if marker:
+            indent, prefix, language, comment = marker.groups()
+            if language == 'FR':
+                number = prefix or ''
+            if language != lang:
+                continue
+            line = f'{indent} {number}{comment}'
+        elif line.lstrip().startswith('//') and ' / ' in line:
+            prefix, fr, en = re.fullmatch(r'( *// (?:\d+\. )?)(.+) / (.+)', line).groups()
+            line = prefix + tr(en, fr)
+        lines.append(line)
+    return '\n'.join(lines)
+
+
+def workshop_code(rows, num, solution=False):
+    """Keep the text of each file independently selectable."""
+    text = source_lines(rows)
+    if num == '1.1.1':
+        return android_guide(text)
+    if solution and num in ('0.1.1','0.1.2'):
+        return walkthrough(text)
+    if solution and num == '0.2.2':
+        _, combined, output = text.split('/*')
+        pseudocode, body = combined.split('*/')
+        fr, en = pseudocode.strip().removeprefix('FR — Pseudocode\n').split('\n\nEN — Pseudocode\n')
+        result = '<h4>Pseudocode</h4>' + pre(tr(en,fr))
+        result += pre('// Main.kt\n' + localized_comments(body.strip(), num))
+        for section in output.removesuffix('*/').strip().split('\n\n'):
+            fr, en, values = section.split('\n', 2)
+            result += f'<h4>{tr(en,fr)[5:]}</h4>' + pre(values)
+        return result
+    if solution:
+        text = localized_comments(text, num)
+    files = re.split(r'(?m)(?=^// \w+\.kt$)', text.strip())[1:]
+    if len(files) < 2:
+        return pre(text)
+    return ''.join(pre(body.rstrip()) for body in files)
 
 
 # The course uses both numbered sections and unnumbered titles on their own lines.
@@ -198,7 +329,7 @@ def prose_blocks(rows):
             continue
         if body.startswith('• '):
             blocks.append(('ul', body[2:]))
-        elif re.match(r'^([a-f]|[1-3])\. ', body):
+        elif re.match(r'^([a-f]|[1-4])\. ', body):
             blocks.append(('letters' if body[0].isalpha() else 'ol', body[3:]))
         elif blocks and blocks[-1][0] in ('p', 'ul', 'ol', 'letters') and gap < 19:
             kind, previous = blocks[-1]
@@ -212,7 +343,7 @@ def prose_blocks(rows):
     return blocks
 
 
-def prose(rows, *, step=False):
+def prose(rows, *, step=False, topics=None):
     html = []
     number = 0
     for kind, group in groupby(prose_blocks(rows), lambda block: block[0]):
@@ -229,7 +360,11 @@ def prose(rows, *, step=False):
         elif kind == 'topic':
             for value in values:
                 number += 1
-                html.append(f'<h3 class=topic><span>{number:02}</span>{value}</h3>')
+                anchor = ''
+                if topics is not None:
+                    anchor = f' id=topic-{number}'
+                    topics.append(f'<li><a href="#topic-{number}">{value}</a></li>')
+                html.append(f'<h3 class=topic{anchor}><span>{number:02}</span>{value}</h3>')
         elif kind == 'prereq':
             html.extend(f'<h3 class=prereq>{v}</h3>' for v in values)
         elif kind == 'sub':
@@ -292,11 +427,15 @@ def hint_list(rows):
                    for i, hint in enumerate(hints, 1))
 
 
-def quiz(rows, answers):
+def quiz(num, rows, answers):
     keys = re.split(r'(?m)^[123] ([ABCD]) ', '\n'.join(r[1] for r in answers))[1:]
     questions = [list(run) for _, run in groupby(rows, lambda r: r[0])]
     assert len(keys) == len(questions) == 6
-    html = '<div class=lesson-quiz>'
+    # Keep both language editions in sync and builds reproducible.
+    order = Random(num)
+    html = f'''<div class=lesson-quiz>
+<h2>{tr("Test your understanding","Teste tes connaissances")}</h2>
+<p>{tr("Choose one answer per question. You can try again after all three.", "Choisis une réponse par question. Tu pourras réessayer après les trois questions.")}</p>'''
     for i in range(0, 6, 2):
         question = joined(questions[i]).split('. ', 1)[1]
         # Keep distinct statements and when branches on separate lines.
@@ -312,13 +451,102 @@ def quiz(rows, answers):
         html += f'''<div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>{i//2+1}</span><span>{question}</span></h4>
 <div class=quiz-question__options>'''
-        for letter, option in zip('ABCD', options):
-            correct = str(letter == keys[i]).lower()
+        for letter, original in zip('ABCD', order.sample('ABCD', 4)):
+            option = options['ABCD'.index(original)]
+            correct = str(original == keys[i]).lower()
             html += f'''<button class=quiz-option data-correct={correct} type=button>
 <span class=quiz-option-letter>{letter}</span><span>{option.strip()}</span></button>'''
-        html += f'''</div><div class=quiz-explanation aria-live=polite>
-<p class=quiz-explanation__text>{keys[i+1].strip()}</p></div></div>'''
-    return html + '</div>'
+        # The web feedback supplies the current answer letter, even after a retry.
+        explanation = re.sub(r'^(?:[A-D] is correct|La réponse [A-D] est correcte)\. ', '', keys[i+1].strip())
+        html += f'''</div><div class=quiz-explanation hidden tabindex="-1">
+<strong></strong><p class=quiz-explanation__text>{explanation}</p></div></div>'''
+    return html + f'''<div class=quiz-result>
+<strong role=status></strong><button type=button hidden>{tr("Try again","Réessayer")}</button></div>
+<a class=lesson-next href="#tab-errors">{tr("Review common errors","Revoir les erreurs courantes")} →</a></div>'''
+
+
+reviews = json.loads(Path('training/review.json').read_text())
+assert list(reviews) == public
+
+
+def comparison_table(caption, headings, rows):
+    head = ''.join(f'<th scope=col>{escape(title)}</th>' for title in headings)
+    body = []
+    for row in rows:
+        assert len(row) == len(headings)
+        cells = ''.join(f'<td>{escape(str(value))}</td>' for value in row)
+        body.append(f'<tr>{cells}</tr>')
+    return f'''<div class=cases><table><caption>{caption}</caption><thead><tr>{head}</tr></thead>
+<tbody>{"".join(body)}</tbody></table></div>'''
+
+
+def workshop_preview(num, steps):
+    """Show the workshop's boundary cases and expected output close to the starter."""
+    if num == '0.1.3':
+        return comparison_table(
+            tr('Which rule wins?', 'Quelle règle l’emporte ?'),
+            tr(['Done', 'Urgent', 'Days left', 'Priority'], ['Terminée', 'Urgente', 'Jours', 'Priorité']),
+            [('true','true',-2,'DONE'), ('false','true',2,'HIGH'),
+             ('false','false',3,'MEDIUM'), ('false','false',4,'NORMAL')])
+    if num == '0.2.1':
+        return comparison_table(
+            tr('Check the loop direction','Vérifie le sens de la boucle'),
+            tr(['Range','Output'],['Intervalle','Affichage']),
+            [('1..5','1 2 3 4 5'), ('5 downTo 1','5 4 3 2 1'), ('5..1',tr('No output','Aucun affichage'))])
+    if num == '0.2.2':
+        table = comparison_table('countCompleted', tr(['First','Second','Count'],['Première','Seconde','Total']),
+                                 [('false','false',0),('false','true',1),('true','false',1),('true','true',2)])
+        return f'''<details class=prediction><summary>{tr("Predict the four counts, then check","Prévois les quatre résultats, puis vérifie")}</summary>{table}</details>'''
+    if num in ('0.2.3', '1.1.2', '1.1.3', '1.1.4'):
+        output = re.search(r'<h5>[^<]+</h5>\s*<pre class=lesson-code><code>(.*?)</code>', steps, re.S)[1]
+        lines = output.splitlines()
+        if num == '1.1.3':
+            return comparison_table('taskStatus', tr(['Title','Done','Result'],['Titre','Terminée','Résultat']),
+                                    list(zip(['"Read notes"', '"Plan meeting"', '""', '"   "'],
+                                             ['true','false','false','true'], lines, strict=True)))
+        if num == '1.1.4':
+            rows = []
+            for name, line in zip(['original', 'completed'], lines[:2]):
+                fields = re.fullmatch(r'Task\(id=(\d+), title=.+?, isCompleted=(\w+), description=.+?\)', line)
+                rows.append((name, *fields.groups()))
+            return comparison_table('copy(isCompleted = true)', [tr('Task','Tâche'),'id','isCompleted'], rows)
+        return f'<h4>{tr("Output to reproduce","Affichage à reproduire")}</h4>{pre(output)}'
+    return ''
+
+
+def takeaways(num, points):
+    sentences = re.split(r'(?<=[.!?]) (?=[A-ZÀÉÈ])', points)
+    if num == '0.2.2':
+        sentences = [sentences[0],
+                     tr('Keep calculation separate from display.', 'Sépare le calcul de l’affichage.'),
+                     tr('Test all four combinations of two Boolean values.', 'Teste les quatre combinaisons de deux valeurs booléennes.')]
+    elif num == '1.1.1':
+        sentences = [sentences[0],
+                     tr('Distinguish the compilation platform from the virtual phone’s system image.',
+                        'Distingue la plateforme de compilation de l’image système du téléphone virtuel.'),
+                     tr('Customize the message and verify it after relaunch.', 'Personnalise le message et vérifie son affichage après la relance.')]
+    elif len(sentences) > 3:
+        first, second = {'0.1.3': (2,5), '0.2.1': (1,3), '1.1.3': (1,3)}[num]
+        sentences = [' '.join(part) for part in (sentences[:first],sentences[first:second],sentences[second:])]
+    assert len(sentences) == 3, num
+    return '<ul>' + ''.join(f'<li>{inline(point)}</li>' for point in sentences) + '</ul>'
+
+
+def recap(num, points, onward):
+    question, answer = reviews[num][lang.lower()]
+    outcomes = ''.join(f'<label><input type=checkbox><span>{key_point(cards_by_id[num][lang.lower()+str(i)])}</span></label>'
+                       for i in range(1, 4))
+    return f'''<div class=study>
+<h2>{tr("Key takeaways","À retenir")}</h2>
+<div class=lesson-resume>{takeaways(num, points)}</div>
+<h3>{tr("Quick check","Vérifie tes connaissances")}</h3>
+<p class=lesson-text>{inline(escape(question))}</p>
+<details class=self-check><summary>{tr("Show the answer","Voir la réponse")}</summary>{paragraph(escape(answer))}</details>
+<fieldset class=checklist><legend>{tr("I can now","Je sais maintenant")}</legend>
+{outcomes}
+<p role=status></p>
+<small>{tr("Tick all three skills to complete this lesson. Progress is saved in this browser.", "Coche les trois compétences pour terminer cette leçon. Ta progression est enregistrée dans ce navigateur.")}</small>
+</fieldset>{onward}</div>'''
 
 
 def full_lesson(num, theory, analogy, summary, onward, workshop_rows):
@@ -331,35 +559,57 @@ def full_lesson(num, theory, analogy, summary, onward, workshop_rows):
                      if text.startswith(('Worked example —', 'Exemple guidé —'))), len(analogy))
     example = prose(analogy[boundary:]).replace('<h4>', '<h3>').replace('</h4>', '</h3>')
     lead = escape(cards_by_id[num][lang.lower()])
+    topics = []
+    reading = prose(theory, topics=topics)
+    review = reviews[num]
+    flow = ''.join(f'<li><code>{escape(item)}</code></li>' for item in review['flow'])
+    if num == '0.1.2':
+        # The guide asks the learner to predict the output before reading it.
+        reading = re.sub(r'(<pre class=lesson-code><code>fun main.*?</code></pre>)\s*(<p class=lesson-text>.*?</p>)\s*(<h4>[^<]+</h4>\s*<pre class=lesson-code>.*?</pre>)',
+                         r'<div class=worked-pair><div>\1</div><div>\2\3</div></div>', reading, flags=re.S)
+        assert 'class=worked-pair' in reading
     theory_html = f'''<div class=study>
 <h2>{lead}</h2>
-{prose(theory)}
+<details class=outline><summary>{tr("In this lesson","Dans cette leçon")}</summary><ol>{''.join(topics)}</ol></details>
+<figure class=concept><figcaption>{escape(tr(*review["caption"]))}</figcaption><ol>{flow}</ol></figure>
+{reading}
 <aside class=lesson-analogie><h3>{tr("An analogy","Une image pour comprendre")}</h3>{prose(analogy[:boundary])}</aside>{example}
 <a class=lesson-next href="#tab-exercise">{tr("Start the exercise","Passer à l’exercice")} →</a>
 </div>'''
+    steps = workshop_steps(instructions, num)
+    starter = workshop_code(start, num)
+    if num == '1.1.2':
+        note = tr('Leave Task.kt unchanged. Edit TaskFunctions.kt.', 'Garde Task.kt tel quel. Modifie TaskFunctions.kt.')
+        starter = paragraph(note) + starter
     exercise = f'''<div class=study>
 <h2>{title}</h2>{context}
-<details class=starter open><summary>{tr("Starting point","Point de départ")}</summary>{workshop_code(start)}</details>
-{workshop_steps(instructions, num)}
+<details class=starter open><summary>{tr("Starting point","Point de départ")}</summary>{starter}</details>
+{workshop_preview(num, steps)}
+{steps}
 <h3>{tr("Hints","Indices")}</h3>{hint_list(hints)}
-<details class=solution><summary>{tr("Solution","Corrigé")}</summary>{workshop_code(solution)}</details>
+<details class=solution><summary>{tr("Solution","Corrigé")}</summary>{workshop_code(solution, num, solution=True)}</details>
 <a class=lesson-next href="#tab-quiz">{tr("Take the quiz","Passer au quiz")} →</a>
 </div>'''
-    errors = ''
+    errors = f'<div class=study><h2>{tr("Spot the difference","Repère la différence")}</h2>'
     blocks = [joined(run) for _, run in groupby(mistakes, lambda r: r[0])]
-    assert len(blocks) == 6
+    assert len(blocks) == 6 and len(review['examples']) == 3
     for i in range(0, 6, 2):
-        errors += f'''<div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
-<div class=lesson-error__body><h4 class=lesson-error__title>{blocks[i]}</h4>
-<p class=lesson-error__why>{blocks[i+1]}</p></div></div>'''
+        wrong, fix = map(escape, review['examples'][i//2])
+        errors += f'''<article class=lesson-error>
+<h3 class=lesson-error__title>{blocks[i]}</h3>
+<div class=comparison>
+<div><strong>{tr("Mistake","Erreur")}</strong><code>{wrong}</code></div>
+<div><strong>Correction</strong><code>{fix}</code></div>
+</div><p class=lesson-error__why>{inline(blocks[i+1])}</p></article>'''
+    errors += f'<a class=lesson-next href="#tab-resume">{tr("Review the summary","Voir le résumé")} →</a></div>'
     points = joined(summary)
     if num == '0.1.3':
         # The PDF generator treats | as a line break, including Kotlin's OR operator.
         assert '||' in joined(theory)
         pair = tr('&amp;&amp; and ', '&amp;&amp; et ')
         points = points.replace(pair, pair + '|| ') if '||' not in points else points
-    return [theory_html, exercise, quiz(questions, answers), errors,
-            f'<div class=lesson-resume>{points}</div>{onward}']
+    return [theory_html, exercise, quiz(num, questions, answers), errors,
+            recap(num, points, onward)]
 
 
 def tr(en, fr):
@@ -368,6 +618,12 @@ def tr(en, fr):
 
 def url(num):
     return f"/lecon-{num.replace('.', '-')}{suffix}.html"
+
+
+def language_link(page):
+    other, name = tr(('fr','Français'), ('en','English'))
+    path = page.removesuffix(suffix + '.html') + tr('', '-us') + '.html'
+    return f'<a class=language href="{path}" lang={other} hreflang={other}>{name}</a>'
 
 
 # The short bilingual summaries are edited separately from the full PDF objectives.
@@ -426,7 +682,7 @@ def lesson_card(num, group, heading, duration, workshop):
     lock = '' if free else symbol(symbols['3.5'])
     clock = symbol('M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M12 7v5l3 2')
     arrow = symbol('M4 12h16 M14 6l6 6-6 6')
-    return f'''<a href="{url(num)}" class=lesson-card data-module="{group}" data-stage="{num[0]}" aria-label="{verb} · {num} · {escape(heading)}">
+    return f'''<a href="{url(num)}" class=lesson-card data-lesson="{num}" data-module="{group}" data-stage="{num[0]}" aria-label="{verb} · {num} · {escape(heading)}">
   <div class=lesson-card__top>
     <span class=subject-icon>{symbol(symbols[group])}</span>
     <div><span class=lesson-card__num>{tr("Lesson","Leçon")} {num}</span><strong class=subject-name>{topic}</strong></div>
@@ -453,38 +709,47 @@ def render_lesson(index, num, duration):
     module = f'Module {group}'
     free = num in public
     access = tr('Free', 'Offert') if free else tr('Private', 'Privé')
-    lock = 'unlock' if free else 'lock'
+    language = language_link(url(num))
     workshop_rows = read_pdf('Atelier', num, lang)
     workshop = joined(r for r in workshop_rows if r[0] == 21)
     assert workshop, num
     card = lesson_card(num, group, heading, duration, workshop)
+    start_link = ''
     if free:
+        start_link = f'<a class=start-reading href="#tab-theory">{tr("Start lesson","Commencer")} ↓</a>'
+        # The duration is already visible in the metadata row.
+        goal = re.sub(r'By the end of these \d+ minutes(?: in the First Algorithms module)?|In \d+ minutes(?=, you)', 'By the end of this lesson', goal)
+        goal = re.sub(r'À la fin de ces \d+ minutes(?: du module « [^»]+ »)?|En \d+ minutes(?=, tu)', 'À la fin de cette leçon', goal)
+        goal = goal.replace('In 70 minutes, combine', 'Combine').replace('En 70 minutes, combine', 'Combine')
+        goal = goal.replace('in 40 minutes you will', 'you will').replace('tu vas, en 40 minutes,', 'tu vas')
         prereq = tr('Prerequisites', 'Prérequis') + ' — '
         if prereq in goal:
             goal, requirements = goal.split(prereq, 1)
             goal = goal.rstrip()
             theory.insert(0, (10, prereq + requirements, 22))
-        action = '<a href="#tab-quiz" class="btn btn--primary">Quiz</a>'
         labels = tr(['Theory','Exercise','Quiz','Common errors','Summary'],
                     ['Théorie','Exercice','Quiz','Erreurs courantes','Résumé'])
         links = [f'<a class="lesson-tabs__btn" href="#tab-{key}"><i class="fa fa-{icon}" aria-hidden=true></i> {name}</a>'
                  for key, icon, name in zip(tabs, icons, labels)]
-        nav = '<div class=study-nav><nav class=lesson-tabs>' + '\n'.join(links) + '</nav></div>'
+        nav = f'<div class=study-nav><nav class=lesson-tabs aria-label="{lesson} {num}">' + '\n'.join(links) + '</nav></div>'
         nxt = numbers[index+1]
-        onward = f'<a class=lesson-next href="{url(nxt)}">{tr("Next lesson","Leçon suivante")} · {nxt} →</a>'
+        next_title = joined(split(read_pdf('Cours', nxt, lang), {15})[0])
+        next_label = tr("Next lesson","Leçon suivante") if nxt in public else tr("Private lesson preview","Aperçu de la leçon privée")
+        onward = f'<a class=lesson-next href="{url(nxt)}">{next_label} · {next_title} →</a>'
         content = full_lesson(num, theory, analogy, summary, onward, workshop_rows)
         panels = '\n'.join(f'<section id=tab-{key} class="lesson-panel{" is-active" if key=="theory" else ""}">{body}</section>'
                            for key, body in zip(tabs, content))
     else:
         nav = ''
-        action = f'<a href="/index{suffix}.html#contact" class="btn btn--primary">{tr("Request access","Demander l’accès")}</a>'
+        subject = quote(tr('Access request','Demande d’accès') + f' · TaskFlow {num} · ' + unescape(heading))
+        action = f'''<a href="mailto:bdiouimedsalah@gmail.com?subject={subject}" class="btn btn--primary">{tr("Request access by email","Demander l’accès par e-mail")}</a>
+<a href="/index{suffix}.html#contact" class="btn btn--outline">Contact</a>'''
         panels = f'''<div class=formation-access><span class=formation-access__icon><i class="fa fa-lock"></i></span>
 <div class=formation-access__body><h3 class=formation-access__title>{tr("Private lesson","Leçon privée")}</h3>
 <p class=formation-access__text>{tr("Contact me for access to this lesson.","Contacte-moi pour accéder à cette leçon.")}</p>
 <div class=formation-access__actions>{action}</div></div></div>'''
     main = template.substitute(locals(), tabs=nav, suffix=suffix,
-        back=tr('Back to all lessons','Retour aux leçons'), duration_label=tr('Duration','Durée'),
-        access_label=tr('Access','Accès'), number_label=tr('Number','Numéro'))
+        back=tr('Back to lessons','Retour aux leçons'))
     Path(url(num)[1:]).write_text(layout.substitute(main=main, title=f'{num} · {heading}', goal=goal))
     return card
 
@@ -510,6 +775,7 @@ def program():
       <div class=hero__actions>
         <a href=#program class="btn btn--primary">{tr("See the program","Voir le programme")}</a>
         <a href="/index{suffix}.html#contact" class="btn btn--outline">{tr("Request access","Demander l’accès")}</a>
+        {language_link(f'/formation{suffix}.html')}
       </div>
     </div>
     <div class="hero__visual hero__visual--formation" aria-hidden=true>
@@ -520,13 +786,18 @@ def program():
 <section id=access class=formation-stats><div class=container><div class=formation-stats__grid>{figures}</div></div></section>
 <section id=program class="formation-program section-padding">
   <div class=container>
+    <div class=progress-panel hidden><span></span><a></a></div>
     <div class=catalog-heading>
     <h2 class=section-title>{tr("Program","Programme")}</h2>
+    <label class=search-lessons>{tr("Find a lesson","Trouver une leçon")}
+      <input id=search type=search placeholder="{tr("Topic or number","Sujet ou numéro")}">
+    </label>
     <div class=formation-filter>
       <label class=formation-filter__label for=module>{tr("Filter by module","Filtrer par module")}</label>
       <select id=module class=formation-filter__btn><option value="">{tr("All modules","Tous les modules")}</option>{options}</select>
     </div>
     </div>
+    <div class=filter-status><span role=status></span><button hidden type=button>{tr("Clear filters","Effacer les filtres")}</button></div>
     <div class=formation-grid id=formationGrid>{cards}</div>
   </div>
 </section>

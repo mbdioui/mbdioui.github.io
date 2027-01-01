@@ -8,10 +8,13 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 async function checkStudy(page, links, suffix) {
   let total = 0;
+  const keys = new Set();
   for (const {url} of links.filter(l => l.free)) {
     await page.goto('http://catalog.test' + url + '#tab-theory');
     const theory = page.locator('#tab-theory');
     assert.ok(await theory.locator('h3.topic').count() >= 2, url);
+    assert.equal(await theory.locator('.outline a').count(), await theory.locator('h3.topic').count());
+    assert.equal(await theory.locator('.concept li').count(), 3);
     assert.equal(await theory.locator('.prereq').count(), 1, url);
     const lessonDuration = parseInt(await page.locator('.lesson-hero-meta__value').first().textContent());
     const steps = page.locator('.practice-step');
@@ -27,12 +30,15 @@ async function checkStudy(page, links, suffix) {
         await theory.locator('.lesson-next').click();
         await page.waitForSelector('#tab-exercise:visible');
         const details = page.locator('#tab-exercise details');
-        assert.equal(await details.count(), 5);
+        const detailCount = url.includes('0-2-2') ? 6 : 5;
+        assert.equal(await details.count(), detailCount);
         assert.equal(await page.locator('details[open]').count(), 1);
-        for (const summary of await page.locator('details:not(.starter) summary').all()) {
+        for (const summary of await page.locator('#tab-exercise details:not(.starter) summary').all()) {
           await summary.click();
         }
-        assert.equal(await page.locator('details[open]').count(), 5);
+        assert.equal(await page.locator('details[open]').count(), detailCount);
+        if (url.includes('1-1-1')) assert.ok(await page.locator('.setup-list input').count() >= 15);
+        if (url.includes('0-2-2')) assert.equal(await page.locator('.prediction tbody tr').count(), 4);
       }
       for (const width of [320, 390, 1280]) {
         await page.setViewportSize({width, height: 900});
@@ -64,11 +70,21 @@ async function checkStudy(page, links, suffix) {
       assert.equal(await question.locator('.quiz-option.is-correct').count(), 1);
       assert.equal(await question.locator('.quiz-option.is-wrong').count(), shouldPass ? 0 : 1);
       assert.ok((await question.locator('.quiz-explanation.is-revealed').innerText()).trim());
+      if (!shouldPass) {
+        const letter = await question.locator('.is-correct .quiz-option-letter').innerText();
+        assert.ok((await question.locator('.quiz-explanation strong').innerText()).endsWith(letter+'.'));
+      }
     }
+    keys.add((await questions.locator('[data-correct=true] .quiz-option-letter').allTextContents()).join(''));
+    const score = page.locator('.quiz-result [role=status]');
+    assert.match(await score.innerText(), /2 \/ 3/);
     for (const tab of ['quiz', 'errors', 'resume']) {
       if (tab !== 'quiz') await page.click('.lesson-tabs a[href="#tab-'+tab+'"]');
       await page.waitForSelector('#tab-'+tab+':visible');
-      if (tab === 'errors') assert.equal(await page.locator('.lesson-error:visible').count(), 3);
+      if (tab === 'errors') {
+        assert.equal(await page.locator('.lesson-error:visible').count(), 3);
+        assert.equal(await page.locator('.comparison code:visible').count(), 6);
+      }
       assert.equal(await page.locator('.lesson-panel:visible').count(), 1);
       for (const width of [320, 1280]) {
         await page.setViewportSize({width, height: 900});
@@ -76,15 +92,79 @@ async function checkStudy(page, links, suffix) {
           [el,...el.querySelectorAll('h4,button,p,code')].some(node => node.scrollWidth > node.clientWidth+2));
         assert.ok(!overflow, url+' '+tab+' overflow at '+width);
       }
+      if (tab === 'quiz') {
+        const answers = await questions.locator('[data-correct=true] span:last-child').allTextContents();
+        await page.locator('.quiz-result button').click();
+        assert.equal(await questions.locator('button:disabled, .quiz-explanation:visible').count(), 0);
+        assert.deepEqual(await questions.locator('[data-correct=true] span:last-child').allTextContents(), answers);
+        for (const q of await questions.all()) {
+          assert.deepEqual(await q.locator('.quiz-option-letter').allTextContents(), ['A','B','C','D']);
+          await q.locator('[data-correct=true]').click();
+        }
+        assert.match(await score.innerText(), /3 \/ 3/);
+      }
     }
+    await page.locator('.self-check summary').click();
+    assert.ok(await page.locator('.self-check p').isVisible());
+    assert.equal(await page.locator('.checklist input').count(), 3);
     const summary = await page.locator('.lesson-resume').innerText();
+    assert.equal(await page.locator('.lesson-resume li').count(), 3);
     assert.ok(summary.trim());
     if (url.includes('0-1-3')) assert.ok(summary.includes('||'));
     const next = links[links.findIndex(l => l.url === url)+1];
     assert.equal(await page.locator('#tab-resume .lesson-next').getAttribute('href'), next.url);
   }
   assert.equal(total, 66);
+  assert.equal(keys.size, 10);
   console.log(suffix || 'fr', '10 lessons, 66 step timings, hints, code and layout passed');
+}
+
+async function checkLearningTools(page, links, suffix) {
+  const url = 'http://catalog.test/formation' + suffix + '.html';
+  await page.goto(url + '#program');
+  await page.fill('#search', 'no-such-lesson');
+  assert.equal(await page.locator('.lesson-card:visible').count(), 0);
+  await page.locator('.filter-status button').click();
+  await page.selectOption('#module', '1.1');
+  await page.fill('#search', '1.1.4');
+  const match = page.locator('.lesson-card:visible');
+  assert.equal(await match.count(), 1);
+  await match.click();
+  assert.equal(await page.locator('.language').evaluate(a => a.hash), '');
+  await page.locator('.outline summary').click();
+  await page.locator('.outline a').last().click();
+  await page.waitForSelector('h3.topic:target');
+  const top = await page.locator('h3.topic:target').evaluate(el => el.getBoundingClientRect().top);
+  assert.ok(top >= await page.locator('.lesson-tabs').evaluate(el => el.getBoundingClientRect().bottom));
+  await page.click('[href="#tab-exercise"].lesson-tabs__btn');
+  const code = page.locator('.starter pre code').first();
+  assert.ok(await code.locator('.keyword').count() > 0);
+  await page.locator('.starter .code-tools button').first().click();
+  assert.equal(await page.evaluate(() => window.copied), await code.textContent());
+  await page.click('[href="#tab-resume"].lesson-tabs__btn');
+  const checks = page.locator('.checklist input');
+  for (const box of await checks.all()) await box.check();
+  await page.click('.language');
+  await page.waitForSelector('#tab-resume:visible');
+  assert.equal(await page.locator('.checklist input:checked').count(), 3);
+  await page.click('.language');
+  await page.waitForSelector('#tab-resume:visible');
+  await page.click('.back-program');
+  await page.waitForSelector('.progress-panel:visible');
+  assert.equal(await match.count(), 1);
+  assert.equal(await page.inputValue('#module'), '1.1');
+  assert.equal(await page.inputValue('#search'), '1.1.4');
+  assert.match(await page.locator('.progress-panel span').innerText(), /1 \/ 10/);
+  await page.locator('.progress-panel a').click();
+  await page.waitForSelector('#tab-resume:visible');
+  assert.ok(page.url().endsWith(links[9].url+'#tab-resume'));
+  for (const box of await checks.all()) await box.uncheck();
+  await page.click('.back-program');
+  await page.waitForSelector('.progress-panel:visible');
+  assert.match(await page.locator('.progress-panel span').innerText(), /0 \/ 10/);
+  await page.locator('.filter-status button').click();
+  assert.equal(await match.count(), 62);
+  console.log(suffix || 'fr', 'search, outline, copy, language, progress and resume passed');
 }
 
 async function check(page, suffix) {
@@ -113,6 +193,7 @@ async function check(page, suffix) {
     if (!item.free) {
       assert.doesNotMatch(lesson, /class=(study|solution|starter|quiz-question|lesson-resume)|data-correct|Supports\//);
       assert.ok(lesson.includes('/index'+suffix+'.html#contact'));
+      assert.ok(decodeURIComponent(lesson.match(/mailto:[^"]+\?subject=([^"]+)/)[1]).includes(item.title));
     }
     assert.ok(lesson.includes(item.title.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')));
     assert.equal((lesson.match(/id=tab-/g) || []).length, i < 10 ? 5 : 0);
@@ -157,6 +238,7 @@ async function check(page, suffix) {
   await cards.nth(10).click();
   await page.waitForSelector('.formation-access:visible');
   await checkStudy(page, links, suffix);
+  await checkLearningTools(page, links, suffix);
   console.log(suffix || 'fr', '62 cards, 18 filters, 5 widths, public and private navigation passed');
 }
 
@@ -165,6 +247,9 @@ async function check(page, suffix) {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try {
     const page = await browser.newPage({reducedMotion:'reduce'});
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+      value: {writeText: async text => {window.copied = text;}}
+    }));
     page.setDefaultTimeout(5000);
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
