@@ -1,0 +1,8 @@
+/.*
+/dist/
+/Supports/
+/training/
+*.map
+/formation.faf8b8f2.js
+/formation.3490138c.js
+/lecon-*.js

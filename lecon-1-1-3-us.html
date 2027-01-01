@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 1.1.3 · Expressions and control flow</title><meta name=description content="In lesson 1.1.2, you wrote Kotlin functions that receive task data and return text. In the Android fundamentals module, you will now use if and when as expressions to determine a task’s status from its title and completion state. By the end of the lesson, you will be able to produce four expected console results and explain why the order of conditions affects the last result."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+  <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
+
+  <header class=navbar>
+    <div class=navbar__container>
+      <a href=/index-us.html#top class=navbar__brand aria-label="Back to home">MB<span>.</span></a>
+
+      <label for=menu-toggle class=navbar__toggle aria-label="Open/close menu" role=button tabindex=0>
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class=navbar__menu aria-label="Main navigation">
+        <a href=/index-us.html#about class=navbar__link>About</a>
+        <a href=/index-us.html#experience class=navbar__link>Experience</a>
+        <a href=/index-us.html#skills class=navbar__link>Skills</a>
+        <a href=/index-us.html#projects class=navbar__link>Projects</a>
+        <a href=/formation-us.html class=navbar__link>Training</a>
+        <a href=/index-us.html#contact class=navbar__link>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id=top>
+    <section class=hero aria-labelledby=lesson-hero-title>
+      <div class=hero__bg aria-hidden=true></div>
+      <div class=hero__grid aria-hidden=true></div>
+
+      <div class=hero__content>
+        <div class=hero__intro>
+          <span class=hero__eyebrow>
+            <i class="fa fa-graduation-cap" aria-hidden=true></i>
+            Lesson 1.1.3 · Module 1.1 · Free
+          </span>
+          <h1 id=lesson-hero-title class=hero__title>Expressions and control flow</h1>
+          <p class=hero__desc>In lesson 1.1.2, you wrote Kotlin functions that receive task data and return text. In the Android fundamentals module, you will now use if and when as expressions to determine a task’s status from its title and completion state. By the end of the lesson, you will be able to produce four expected console results and explain why the order of conditions affects the last result.</p>
+          <div class=hero__actions>
+            <a href=/formation-us.html class="btn btn--outline">
+              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
+            </a>
+            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
+          </div>
+        </div>
+
+        <div class=hero__visual>
+          <div class=hero__card>
+            <div class=lesson-hero-meta>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-clock-o" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Duration</span>
+                  <span class=lesson-hero-meta__value>45 min</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-bookmark" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Module</span>
+                  <span class=lesson-hero-meta__value>1.1</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-unlock" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Access</span>
+                  <span class=lesson-hero-meta__value>Free</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-graduation-cap" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Number</span>
+                  <span class=lesson-hero-meta__value>1.1.3</span>
+                </div>
+              </div>
+            </div>
+            <span class="hero__badge hero__badge--1">
+              <i class="fa fa-code" aria-hidden=true></i>
+              TaskFlow
+            </span>
+            <span class="hero__badge hero__badge--2">
+              <i class="fa fa-android" aria-hidden=true></i>
+              Android
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-content section-padding">
+      <div class=container>
+
+<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
+<a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
+<a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+        <div class=lesson-panels>
+      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prerequisites — You can declare a value with val, use String and Boolean, write a function with parameters, return a value and display a result with println. You practised these skills in lesson</p>
+<p class=lesson-text>1.1.2, Kotlin syntax and functions in practice. For this lesson, you need a Kotlin/JVM console project. The JVM is the Java virtual machine that runs the program. The JDK is the development kit used to build and run it.</p>
+<p class=lesson-text>1. Choosing a value with if</p>
+<p class=lesson-text>An expression produces a value. A condition is an expression whose result is a Boolean, either true or false. A branch is a part of the code selected according to a condition. Control flow describes the order in which the program executes its instructions.</p>
+<p class=lesson-text>Predict what this code will print. What would change if isCompleted were false?</p><pre class=lesson-code><code>val isCompleted = true
+val status = if (isCompleted) "DONE" else "PENDING"
+println(status)</code></pre><p class=lesson-text>With true, if selects "DONE". With false, else supplies "PENDING". When you use if to produce a value, you must include else to cover both outcomes.</p>
+<p class=lesson-text>2. Building a condition</p>
+<p class=lesson-text>The == operator checks equality. The ! operator reverses a Boolean value. The &amp;&amp; operator requires both conditions to be true. The || operator requires at least one condition to be true.</p>
+<p class=lesson-text>Whitespace characters include spaces, tabs and line breaks. Kotlin’s standard library provides isBlank(). The expression title.isBlank() returns true if the title is empty or contains only whitespace characters. A title such as " Read " contains letters, so the result is false.</p>
+<p class=lesson-text>3. Organizing several rules with when</p>
+<p class=lesson-text>A subjectless when starts with when { and tests conditions from top to bottom. Each arrow -&gt; separates a condition from the value supplied by its branch. The first true condition determines the result. Kotlin skips the remaining branches. The final else covers every remaining case and is required when this form of when produces a value.</p>
+<p class=lesson-text>TaskFlow uses INVALID for an invalid title, DONE for completed work and PENDING for work still to do. For this decision, you only need title and isCompleted from the Task model supplied in lesson 1.1.2.</p>
+<p class=lesson-text>4. Worked example in Example.kt
+This function chooses an action. ADD_TITLE means adding a title, REOPEN means reopening a completed task and COMPLETE means marking a task as completed.</p><pre class=lesson-code><code>fun actionLabel(title: String, isCompleted: Boolean): String {
+    return when {
+        title.isBlank() -&gt; "ADD_TITLE"
+        isCompleted -&gt; "REOPEN"
+        else -&gt; "COMPLETE"
+    }
+}
+
+fun main() {
+    println(actionLabel("Buy fruit", false))
+    println(actionLabel("Buy fruit", true))
+    println(actionLabel("   ", true))
+}</code></pre><p class=lesson-text>Before running the example, predict the last result. Which two conditions are true for that call? What would happen if you reversed their order?</p>
+<p class=lesson-text>Run the main in Example.kt separately from the one in Main.kt. The expected lines are COMPLETE, REOPEN and ADD_TITLE, in that order. The last title contains only spaces. Kotlin selects ADD_TITLE as soon as the first condition succeeds. If isCompleted came first, the same call would produce REOPEN. The order of the branches expresses the priority of the rules.</p><div class=lesson-analogie>
+<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine reviewing work cards. First, check whether the title contains anything other than whitespace. If the title is missing, request a correction. Otherwise, check whether the work is finished or still pending. Once you have made a decision, move on to the next card. The branches of when follow this same sequence of checks.</p></div></section>
+<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Determine the status of a TaskFlow task</h3><p class=lesson-text>A team in Luxembourg uses TaskFlow to prepare a shared work list. Before displaying each task, the application must determine its status. An empty or whitespace-only title makes a task invalid, even if it is marked as completed. INVALID, DONE and PENDING are technical codes shared across both languages. You will work in the Kotlin console using fictional data.</p>
+<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Review the prerequisites (5 min)
+Recall how the functions in lesson 1.1.2 received parameters and returned text. Explain the difference between return and println. Open a Kotlin/JVM console project with a configured JDK, separate from the Android app module. In its Kotlin source folder, create Example.kt and Main.kt in the same package. Keep any package declaration at the top of each file. Run each main separately using the run icon beside the function if available. Otherwise, in your Kotlin/JVM run configuration, select ExampleKt for Example.kt or MainKt for Main.kt as the main class. If the files declare a package, prefix the class name with the package name and a dot, for example com.example.taskflow.ExampleKt. The availability of a JVM run configuration in the previous Android module depends on the project setup.</p>
+<p class=lesson-text>2. Explore expressions and conditions (10 min)
+Read the theory through the section on when. Predict the value of status for true and false before reading the explanation. Write down the result of title.isBlank() for "", " " and "Read notes". Compare your answers with the definition. If helpful, draw two columns for the condition and its result.</p>
+<p class=lesson-text>3. Work through the example (7 min)
+Copy the actionLabel example from the theory into Example.kt. Before running it, predict the last line and identify the first true condition. Run the main in Example.kt. Explain what would change if you swapped the first two branches. Try the swap, then restore the original order. If working in pairs, take turns predicting a result and explaining the selected branch.</p>
+<p class=lesson-text>4. Implement taskStatus (13 min)
+Copy the starter code into Main.kt and run its main. Expect four TODO lines. Keep the function signature and all four calls. Replace return "TODO" with a when expression returned using return. Check the title first. Return "INVALID" for an empty or whitespace-only title. For a valid title, return "DONE" when isCompleted is true and "PENDING" otherwise.</p>
+<p class=lesson-text>Acceptance criteria</p>
+<p class=lesson-text>• The program compiles and finishes without errors.</p>
+<p class=lesson-text>• taskStatus returns the result of when and checks the title before the completion state.</p>
+<p class=lesson-text>• The console displays exactly four lines in this order.</p>
+<p class=lesson-text>DONE</p>
+<p class=lesson-text>PENDING</p>
+<p class=lesson-text>INVALID</p>
+<p class=lesson-text>INVALID</p>
+<p class=lesson-text>• Temporarily replace the last title with "Send report" while keeping true. The last line must change to DONE. Restore the original title and run the program again.</p>
+<p class=lesson-text>Optional challenge — If time permits, rewrite taskStatus using nested if expressions, placing one if inside the other’s else branch. Check that all four results stay the same, then restore the when version for submission.</p>
+<p class=lesson-text>5. Complete the quiz (5 min)
+Answer the three questions individually. For each answer, identify the condition or rule that justifies your choice.</p>
+<p class=lesson-text>6. Review and correct your work (5 min)
+Compare your answers with the explanations and your Main.kt file with the solution. First, return the value of when directly. Next, give title.isBlank() priority so that an invalid title always produces INVALID. Then check isCompleted to return DONE for a completed task with a valid title. Finally, else covers valid tasks that are still pending.</p>
+<p class=lesson-text>The first call produces DONE because the title is valid and the task is completed. The second produces PENDING because the title is valid and the task is incomplete. The third produces INVALID because the title is empty. The fourth also produces INVALID because the title contains only spaces, even though isCompleted is true.</p>
+<p class=lesson-text>Explain why swapping the first two branches would change the fourth result to DONE. If a prediction differs from the output, use that difference to locate the first unexpected branch. Check the arguments, adjust the condition or its position and run the program again.</p>
+<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>// Main.kt
+fun taskStatus(title: String, isCompleted: Boolean): String {
+    return "TODO"
+}
+
+fun main() {
+    println(taskStatus("Read notes", true))
+    println(taskStatus("Plan meeting", false))
+    println(taskStatus("", false))
+    println(taskStatus("   ", true))
+}</code></pre>
+<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Start with a valid title. Which two values could an if expression choose between depending on whether isCompleted is true or false?</p>
+<p class=lesson-text>2. Use title.isBlank() to recognize empty titles and titles containing only whitespace characters. This check must come before the isCompleted check.</p>
+<p class=lesson-text>3. Write return when { ... } with three branches in this order. Use title.isBlank() for the first, isCompleted for the second and else for the last. Place the corresponding status code after each -&gt; arrow.</p>
+<details><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
+fun taskStatus(title: String, isCompleted: Boolean): String {
+    // 1. Renvoyer la valeur de when / Return the value of when
+    return when {
+        // 2. Vérifier le titre en priorité / Check the title first
+        title.isBlank() -&gt; "INVALID"
+        // 3. Traiter les tâches terminées / Handle completed tasks
+        isCompleted -&gt; "DONE"
+        // 4. Couvrir les tâches restantes / Cover the remaining tasks
+        else -&gt; "PENDING"
+    }
+}
+
+fun main() {
+    println(taskStatus("Read notes", true))    // DONE
+    println(taskStatus("Plan meeting", false)) // PENDING
+    println(taskStatus("", false))             // INVALID
+    println(taskStatus("   ", true))           // INVALID
+}</code></pre></details></section>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>What value is assigned to status after this code runs? val isCompleted = false val status = if (isCompleted) "DONE" else "PENDING"</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>"DONE"</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>B</span><span>"PENDING"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>"INVALID"</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>The condition is false. The else branch provides the string "PENDING", which is assigned to
+status.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>What value does this expression produce when title is " " and isCompleted is true? when { title.isBlank() -&gt; "INVALID" isCompleted -&gt; "DONE" else -&gt; "PENDING" }</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>"DONE"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>"PENDING"</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>C</span><span>"INVALID"</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>"INVALID" followed by "DONE"</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>A title containing only spaces makes title.isBlank() true. Kotlin selects the first branch and
+returns "INVALID". It does not evaluate the next condition.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>Which condition detects both an empty title and a title containing only spaces?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>title.isBlank()</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>title == ""</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>!title.isBlank()</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>title == " "</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>isBlank() recognizes both an empty string and a string containing only whitespace
+characters. Each proposed equality check recognizes just one specific string. The ! operator
+reverses the result of isBlank().</p></div></div></div></section>
+<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Omitting else in an assignment such as val status = if (isCompleted) "DONE".</h4>
+<p class=lesson-error__why>When the condition is false, there is no value for status. Kotlin rejects this incomplete expression. Provide both outcomes with val status = if (isCompleted) "DONE" else "PENDING".</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Placing the isCompleted branch before the title check.</h4>
+<p class=lesson-error__why>A completed task with an empty or whitespace-only title would be classified as DONE before Kotlin examined the title. Place title.isBlank() first to give title validation priority. Check that taskStatus(" ", true) returns "INVALID".</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Using only title == "" to validate the title.</h4>
+<p class=lesson-error__why>A string containing several spaces contains characters. It is therefore different from an empty string. Use title.isBlank() and check the inputs "", " " and "Read notes" separately. The expected results are true, true and false.</p></div></div></section>
+<section id=tab-resume class="lesson-panel"><div class=lesson-resume>You can use if to choose between two values and when to apply multiple rules in priority order. A condition produces a Boolean. In a subjectless when, the first true condition determines the result. You can validate titles with isBlank(), explain why validation comes first and check your function using console examples.</div><a class=lesson-next href="/lecon-1-1-4-us.html">Next lesson · 1.1.4 →</a></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class=footer>
+    <div class=container>
+      <div class=footer__social aria-label="Social media">
+        <a href=https://buymeacoffee.com/mbdioui target=_blank rel=noreferrer aria-label="Buy me a coffee"><i class="fa fa-coffee" aria-hidden=true></i></a>
+        <a href=https://www.linkedin.com/in/medsalahbdioui/ target=_blank rel=noreferrer aria-label=LinkedIn><i class="fa fa-linkedin" aria-hidden=true></i></a>
+        <a href=mailto:bdiouimedsalah@gmail.com aria-label=Email><i class="fa fa-envelope" aria-hidden=true></i></a>
+        <a href=https://github.com/mbdioui target=_blank rel=noreferrer aria-label=GitHub><i class="fa fa-github" aria-hidden=true></i></a>
+      </div>
+      <p class=footer__text>
+        © 2026 — Built by <a href=https://github.com/mbdioui target=_blank rel=noreferrer>Salah BDIOUI</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type=module>if (window.ScrollReveal) import("/formation.67a45e1f.js")</script>
+  <script type=module src=/taskflow.js></script>
+</body></html>

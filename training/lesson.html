@@ -1,0 +1,76 @@
+<main id=top>
+    <section class=hero aria-labelledby=lesson-hero-title>
+      <div class=hero__bg aria-hidden=true></div>
+      <div class=hero__grid aria-hidden=true></div>
+
+      <div class=hero__content>
+        <div class=hero__intro>
+          <span class=hero__eyebrow>
+            <i class="fa fa-graduation-cap" aria-hidden=true></i>
+            $lesson $num · $module · $access
+          </span>
+          <h1 id=lesson-hero-title class=hero__title>$heading</h1>
+          <p class=hero__desc>$goal</p>
+          <div class=hero__actions>
+            <a href=/formation${suffix}.html class="btn btn--outline">
+              <i class="fa fa-arrow-left" aria-hidden=true></i> $back
+            </a>
+            $action
+          </div>
+        </div>
+
+        <div class=hero__visual>
+          <div class=hero__card>
+            <div class=lesson-hero-meta>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-clock-o" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>$duration_label</span>
+                  <span class=lesson-hero-meta__value>$duration</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-bookmark" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Module</span>
+                  <span class=lesson-hero-meta__value>$group</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-$lock" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>$access_label</span>
+                  <span class=lesson-hero-meta__value>$access</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-graduation-cap" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>$number_label</span>
+                  <span class=lesson-hero-meta__value>$num</span>
+                </div>
+              </div>
+            </div>
+            <span class="hero__badge hero__badge--1">
+              <i class="fa fa-code" aria-hidden=true></i>
+              TaskFlow
+            </span>
+            <span class="hero__badge hero__badge--2">
+              <i class="fa fa-android" aria-hidden=true></i>
+              Android
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-content section-padding">
+      <div class=container>
+
+$tabs
+        <div class=lesson-panels>
+      $panels
+        </div>
+      </div>
+    </section>
+  </main>

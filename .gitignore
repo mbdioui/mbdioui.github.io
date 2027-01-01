@@ -1,1 +1,4 @@
 dist/
+
+# Local TaskFlow source includes private lessons and trainer keys.
+/Supports/

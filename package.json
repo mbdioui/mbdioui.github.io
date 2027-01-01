@@ -4,7 +4,7 @@
   "description": "Personal website",
   "main": "index.html",
   "scripts": {
-    "build": "mkdir -p dist && rsync -a --exclude='/dist/' . dist/"
+    "build": "mkdir -p dist/site && rsync -a --exclude-from=training/site-excludes.txt . dist/site/"
   },
   "author": "",
   "license": "MIT"

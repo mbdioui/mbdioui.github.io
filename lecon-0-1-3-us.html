@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.1.3 · Comparisons, conditions and priorities</title><meta name=description content="You can already run a Kotlin program, declare values and print a task’s status. By the end of these 75 minutes in the First Algorithms module, you will be able to compare values, combine conditions and order decisions to assign a single priority to a TaskFlow task in the Kotlin console. You will check your Main.kt file against the expected outputs, including boundary cases. Prerequisites — You can use main and println, declare values with val and var, and recognize the Long, String and Boolean types. You have an environment that can run Main.kt."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+  <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
+
+  <header class=navbar>
+    <div class=navbar__container>
+      <a href=/index-us.html#top class=navbar__brand aria-label="Back to home">MB<span>.</span></a>
+
+      <label for=menu-toggle class=navbar__toggle aria-label="Open/close menu" role=button tabindex=0>
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class=navbar__menu aria-label="Main navigation">
+        <a href=/index-us.html#about class=navbar__link>About</a>
+        <a href=/index-us.html#experience class=navbar__link>Experience</a>
+        <a href=/index-us.html#skills class=navbar__link>Skills</a>
+        <a href=/index-us.html#projects class=navbar__link>Projects</a>
+        <a href=/formation-us.html class=navbar__link>Training</a>
+        <a href=/index-us.html#contact class=navbar__link>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id=top>
+    <section class=hero aria-labelledby=lesson-hero-title>
+      <div class=hero__bg aria-hidden=true></div>
+      <div class=hero__grid aria-hidden=true></div>
+
+      <div class=hero__content>
+        <div class=hero__intro>
+          <span class=hero__eyebrow>
+            <i class="fa fa-graduation-cap" aria-hidden=true></i>
+            Lesson 0.1.3 · Module 0.1 · Free
+          </span>
+          <h1 id=lesson-hero-title class=hero__title>Comparisons, conditions and priorities</h1>
+          <p class=hero__desc>You can already run a Kotlin program, declare values and print a task’s status. By the end of these 75 minutes in the First Algorithms module, you will be able to compare values, combine conditions and order decisions to assign a single priority to a TaskFlow task in the Kotlin console. You will check your Main.kt file against the expected outputs, including boundary cases. Prerequisites — You can use main and println, declare values with val and var, and recognize the Long, String and Boolean types. You have an environment that can run Main.kt.</p>
+          <div class=hero__actions>
+            <a href=/formation-us.html class="btn btn--outline">
+              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
+            </a>
+            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
+          </div>
+        </div>
+
+        <div class=hero__visual>
+          <div class=hero__card>
+            <div class=lesson-hero-meta>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-clock-o" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Duration</span>
+                  <span class=lesson-hero-meta__value>75 min</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-bookmark" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Module</span>
+                  <span class=lesson-hero-meta__value>0.1</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-unlock" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Access</span>
+                  <span class=lesson-hero-meta__value>Free</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-graduation-cap" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Number</span>
+                  <span class=lesson-hero-meta__value>0.1.3</span>
+                </div>
+              </div>
+            </div>
+            <span class="hero__badge hero__badge--1">
+              <i class="fa fa-code" aria-hidden=true></i>
+              TaskFlow
+            </span>
+            <span class="hero__badge hero__badge--2">
+              <i class="fa fa-android" aria-hidden=true></i>
+              Android
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-content section-padding">
+      <div class=container>
+
+<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
+<a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
+<a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+        <div class=lesson-panels>
+      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>1. Make decisions before writing code</p>
+<p class=lesson-text>In the previous lesson, you used isCompleted to represent the status of a task. A condition is an expression whose result is true or false. A branch is a block of instructions selected according to that result.</p>
+<p class=lesson-text>Read this simplified decision in pseudocode, a way to describe an algorithm in everyday language.</p>
+<p class=lesson-text>IF the task is completed THEN
+display "DONE"
+ELSE IF the number of days remaining is less than or equal to zero THEN
+display "NOW"</p>
+<p class=lesson-text>ELSE
+display "LATER"
+END IF</p>
+<p class=lesson-text>Predict the result for a completed task due today. Read the rules from top to bottom. As soon as a condition is true, execute its branch and leave this decision chain. If all conditions are false, execute the final ELSE.</p>
+<p class=lesson-text>2. Represent and compare values</p>
+<p class=lesson-text>The TaskFlow Task model includes id of type Long, title of type String, isCompleted of type Boolean and an optional description of type String?. For now, keep separate variables and leave out the description.</p>
+<p class=lesson-text>The exercise adds two fictional inputs. isUrgent is a Boolean indicating urgency. daysRemaining uses Int, a Kotlin type for whole numbers that can be negative, zero or positive. Write these small integer values without the L suffix used for Long. A negative number indicates an overdue task, zero means today and a positive number indicates a future deadline.
+A comparison produces a Boolean. With val daysRemaining: Int = 3, predict each result before checking the list.</p>
+<p class=lesson-text>• daysRemaining == 3 gives true (equal to).</p>
+<p class=lesson-text>• daysRemaining != 3 gives false (different from).</p>
+<p class=lesson-text>• daysRemaining &lt; 3 gives false (strictly less than).</p>
+<p class=lesson-text>• daysRemaining &lt;= 3 gives true (less than or equal to).</p>
+<p class=lesson-text>• daysRemaining &gt; 3 gives false (strictly greater than).</p>
+<p class=lesson-text>• daysRemaining &gt;= 3 gives true (greater than or equal to).</p>
+<p class=lesson-text>The = sign assigns a value. The == operator checks whether two values are equal. A boundary value is a value at which a rule can change its result. Compare 2, 3 and 4 to see the effect of including 3.</p>
+<p class=lesson-text>3. Combine conditions</p>
+<p class=lesson-text>• &amp;&amp; means “and”. Both conditions must be true.</p>
+<p class=lesson-text>• || means “or”. At least one condition must be true.</p>
+<p class=lesson-text>• ! means “not”. It reverses a Boolean value.</p>
+<p class=lesson-text>If isCompleted is false, !isCompleted is true. The expression !isCompleted &amp;&amp; daysRemaining &lt;= 3 checks that the task is open and that at most three days remain, including overdue deadlines.</p>
+<p class=lesson-text>Operator precedence determines how Kotlin groups parts of an expression. Among the operators covered here, precedence runs from highest to lowest in this order.</p>
+<p class=lesson-text>• !</p>
+<p class=lesson-text>• &lt;, &lt;=, &gt;, &gt;=</p>
+<p class=lesson-text>• ==, !=</p>
+<p class=lesson-text>• &amp;&amp;</p>
+<p class=lesson-text>• ||</p>
+<p class=lesson-text>Parentheses let you specify a different grouping. Kotlin can also skip part of a logical expression. This is called short-circuit evaluation. With &amp;&amp;, a false left-hand side is enough to determine the result. With ||, a true left-hand side is enough. In either case, Kotlin skips the right-hand side.</p>
+<p class=lesson-text>Predict the results of these two expressions with isCompleted = true, isUrgent = false and daysRemaining = 0.</p>
+<p class=lesson-text>!isCompleted &amp;&amp; isUrgent || daysRemaining &lt;= 0</p>
+<p class=lesson-text>Kotlin groups the expression as (!isCompleted &amp;&amp; isUrgent) || (daysRemaining &lt;= 0). The first group is false, so Kotlin checks 0 &lt;= 0. The final result is true.</p>
+<p class=lesson-text>!isCompleted &amp;&amp; (isUrgent || daysRemaining &lt;= 0)</p>
+<p class=lesson-text>Here, !isCompleted is false. Kotlin skips the entire group on the right of &amp;&amp;. The final result is false.</p>
+<p class=lesson-text>4. Choose a branch in Kotlin</p>
+<p class=lesson-text>if checks the first condition. else if checks another condition when the preceding ones are false. else covers all remaining cases. Braces enclose the instructions in each branch.</p>
+<p class=lesson-text>Worked example — Main.kt</p><pre class=lesson-code><code>fun main() {
+    val isCompleted: Boolean = false
+    val daysRemaining: Int = 0
+
+    if (isCompleted) {
+        println("DONE")
+    } else if (daysRemaining &lt;= 0) {
+        println("NOW")
+    } else {
+        println("LATER")
+    }
+}</code></pre><p class=lesson-text>Predict the output before running this example.</p>
+<p class=lesson-text>• isCompleted is false. The first branch is skipped.</p>
+<p class=lesson-text>• 0 &lt;= 0 is true. The second branch prints NOW.</p>
+<p class=lesson-text>• The final else is skipped.</p>
+<p class=lesson-text>Replace false with true. The program now prints DONE, even with zero days remaining. Restore false and set daysRemaining to 1. Both conditions are false, so else prints LATER.</p>
+<p class=lesson-text>The exercise extends this example to four priority codes. You will store the selected code in priority and print it once after the decision chain. No additional imports or external dependencies are needed.</p><div class=lesson-analogie>
+<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine sorting files at work. First, check whether a file is closed. If it is, put it away immediately. For an open file, check whether it is urgent or its deadline has arrived. Then consider the remaining deadlines. The order of these checks keeps a closed file out of the urgent pile.</p></div></section>
+<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Assign a priority to a TaskFlow task</h3><p class=lesson-text>You are preparing a console prototype of TaskFlow for a team tracking work deadlines in Luxembourg. Main.kt contains a fictional task. Your job is to assign it a single priority code using the rules of this exercise. daysRemaining represents the number of days until its deadline. A negative value means the task is overdue, zero means it is due today and a positive value means it is due in the future. The codes DONE, HIGH, MEDIUM and NORMAL are shared by both language versions.</p>
+<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Review previous knowledge (5 min)
+In Main.kt, replace the previous program with the starter program for this independent exercise. The task has the same title, but its identifier is 1L and its initial status is false. Use val for isCompleted because the status stays fixed during each run. Identify the inputs and the variable that will hold the result. Predict the three lines printed by the starter program, then run it to check your prediction.</p>
+<p class=lesson-text>2. Write the pseudocode (10 min)
+Write the following four rules in order using IF, ELSE IF and ELSE.</p>
+<p class=lesson-text>• A completed task receives DONE regardless of the other values.</p>
+<p class=lesson-text>• An open task receives HIGH if it is urgent or its deadline is today or has already passed.</p>
+<p class=lesson-text>• Among the remaining tasks, a task due within at most three days receives MEDIUM.</p>
+<p class=lesson-text>• All other tasks receive NORMAL.
+Compare your reasoning with a partner if possible, or trace the rules on paper for a completed and overdue task.</p>
+<p class=lesson-text>3. Explore comparisons and logic (10 min)
+Use the theory section to predict the results of &lt; 3 and &lt;= 3 with exactly three days remaining. Compare the two expressions with and without parentheses. Explain which part of each expression can be skipped.</p>
+<p class=lesson-text>4. Follow the worked example (10 min)
+Work on the example from the theory section separately from the starter program. With isCompleted set to false, predict the output, then run the example. Repeat with isCompleted set to true, predicting the output before running it. Identify the selected branch in each case.</p>
+<p class=lesson-text>5. Complete and test Main.kt (25 min)
+Return to the starter program. Between the declaration of priority and the println calls, add a single if / else if / else chain. Assign the corresponding code to priority inside each branch. Keep the three println calls and the original data types.</p>
+<p class=lesson-text>Run the program with the initial data. Then change only isCompleted, isUrgent and daysRemaining to check the cases below. Record the third line for each run.</p>
+<p class=lesson-text>Acceptance criteria</p>
+<p class=lesson-text>• Main.kt runs in the Kotlin console.</p>
+<p class=lesson-text>• With the initial data, the console prints exactly three lines in this order.
+1
+Prepare report</p>
+<p class=lesson-text>HIGH</p>
+<p class=lesson-text>• For each combination below, the third line matches the expected result. The values are listed in the order isCompleted, isUrgent, daysRemaining.</p>
+<p class=lesson-text>• true, true, -1 → DONE</p>
+<p class=lesson-text>• true, false, 5 → DONE</p>
+<p class=lesson-text>• false, true, 5 → HIGH</p>
+<p class=lesson-text>• false, false, -1 → HIGH</p>
+<p class=lesson-text>• false, false, 0 → HIGH</p>
+<p class=lesson-text>• false, false, 1 → MEDIUM</p>
+<p class=lesson-text>• false, false, 3 → MEDIUM</p>
+<p class=lesson-text>• false, false, 4 → NORMAL</p>
+<p class=lesson-text>• Each run prints exactly one priority. The first two lines remain unchanged.</p>
+<p class=lesson-text>Optional challenge if you finish early — Find a different combination from the one in the theory section that produces different results for the two expressions with and without parentheses. Explain both results.</p>
+<p class=lesson-text>6. Complete the quiz (5 min)
+Answer the three questions individually. Explain your choices before reading the explanations.</p>
+<p class=lesson-text>7. Review and correct the exercise (5 min)
+Compare your results with the expected outputs. A difference gives you a useful starting point for investigating the code. Identify the first true condition or check that all explicit conditions are false when else is selected. Correct any discrepancy and check 0, 3 and 4 days again for an open, nonurgent task.</p>
+<p class=lesson-text>Solution walkthrough</p>
+<p class=lesson-text>• First, isCompleted selects DONE and prevents any further rule from changing the result.</p>
+<p class=lesson-text>• Next, isUrgent or daysRemaining &lt;= 0 is sufficient to select HIGH for an open task.</p>
+<p class=lesson-text>• At this point, only open, nonurgent tasks with a positive number of days remaining can reach the next check. daysRemaining &lt;= 3 therefore selects MEDIUM for 1, 2 or 3 days.</p>
+<p class=lesson-text>• The final else selects NORMAL for 4 or more days.</p>
+<p class=lesson-text>• With the initial values false, true, 2, the first check fails and urgency selects HIGH. With false, false, 3, the first two checks fail and 3 &lt;= 3 selects MEDIUM.</p>
+<p class=lesson-text>8. Summarize and finalize your work (5 min)
+Restore the initial values false, true, 2. Check the three output lines and save Main.kt. Explain how operator precedence affects grouping and how branch order determines the selected priority.</p>
+<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>// Main.kt
+fun main() {
+    val id: Long = 1L
+    val title: String = "Prepare report"
+    val isCompleted: Boolean = false
+    val isUrgent: Boolean = true
+    val daysRemaining: Int = 2
+
+    var priority: String = "NORMAL"
+
+    println(id)
+    println(title)
+    println(priority)
+}</code></pre>
+<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Start with the rule that must always win. Which check lets you classify a completed task immediately, even when it is urgent?</p>
+<p class=lesson-text>2. In the second branch, urgency and reaching the deadline are two independent reasons to receive HIGH. Use || and remember to include zero in the comparison.</p>
+<p class=lesson-text>3. Build the chain in this order using if (isCompleted), then else if (isUrgent || daysRemaining &lt;= 0), then else if (daysRemaining &lt;= 3) and finally else. Assign DONE, HIGH, MEDIUM and NORMAL respectively to priority inside the four blocks.</p>
+<details><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
+fun main() {
+    val id: Long = 1L
+    val title: String = "Prepare report"
+    val isCompleted: Boolean = false
+    val isUrgent: Boolean = true
+    val daysRemaining: Int = 2
+
+    var priority: String = "NORMAL"
+
+    if (isCompleted) {
+        priority = "DONE"
+    } else if (isUrgent || daysRemaining &lt;= 0) {
+        priority = "HIGH"
+    } else if (daysRemaining &lt;= 3) {
+        priority = "MEDIUM"
+    } else {
+        priority = "NORMAL"
+    }
+
+    println(id)
+    println(title)
+    println(priority)
+}</code></pre></details></section>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>With val daysRemaining: Int = 3, which expression evaluates to true?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>daysRemaining &lt; 3</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>B</span><span>daysRemaining &lt;= 3</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>daysRemaining &gt; 3</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>daysRemaining != 3</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>The &lt;= operator includes equality. With exactly three days remaining, 3 &lt;= 3 is true. The
+other three comparisons are false.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>An open task must receive HIGH if it is urgent or its deadline has arrived. Which condition expresses these two possibilities?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>isUrgent &amp;&amp; daysRemaining &lt;= 0</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>!isUrgent &amp;&amp; daysRemaining &lt;= 0</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>C</span><span>isUrgent || daysRemaining &lt;= 0</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>isUrgent || daysRemaining &gt; 0</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>The || operator gives true when at least one of the two conditions is true. An open urgent
+task can therefore receive HIGH even when its deadline is five days away. An open nonurgent
+task that is due today also qualifies.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>The exercise checks isCompleted first, then isUrgent || daysRemaining &lt;= 0, then daysRemaining &lt;= 3. Which code does a task receive with isCompleted = true, isUrgent = true and daysRemaining = -2?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>DONE</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>HIGH</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>MEDIUM</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>NORMAL</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>The first condition is true. The chain selects DONE and skips all subsequent branches, even
+though their conditions would also be true.</p></div></div></div></section>
+<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Using &lt; 3 to include a deadline exactly three days away.</h4>
+<p class=lesson-error__why>The &lt; operator excludes the boundary value. An open, nonurgent task due in exactly three days would then receive NORMAL. Use daysRemaining &lt;= 3 and check the results for an open, nonurgent task with 2, 3 and 4 days remaining.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Using &amp;&amp; when either criterion is sufficient on its own.</h4>
+<p class=lesson-error__why>With &amp;&amp;, an open task would have to meet two conditions to receive HIGH. It would have to be urgent, and its deadline would have to be today or in the past. Write isUrgent || daysRemaining &lt;= 0. Check an open urgent task due in five days and an open nonurgent overdue task separately.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Writing several independent if blocks that all change priority.</h4>
+<p class=lesson-error__why>Several conditions can be true for the same task. A later assignment in an independent block can therefore overwrite DONE. Use a single if / else if / else chain and check isCompleted first. Verify that a completed, urgent and overdue task receives DONE.</p></div></div></section>
+<section id=tab-resume class="lesson-panel"><div class=lesson-resume>A comparison produces a Boolean. You can combine conditions with &amp;&amp; and and reverse a Boolean with !. Operator precedence determines how expressions are grouped. Parentheses make the intended grouping explicit. The operators &amp;&amp; and can skip their right-hand side. An if / else if / else chain selects the first matching branch or the final else when all checks are false. Testing boundary values helps you detect comparison errors.</div><a class=lesson-next href="/lecon-0-2-1-us.html">Next lesson · 0.2.1 →</a></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class=footer>
+    <div class=container>
+      <div class=footer__social aria-label="Social media">
+        <a href=https://buymeacoffee.com/mbdioui target=_blank rel=noreferrer aria-label="Buy me a coffee"><i class="fa fa-coffee" aria-hidden=true></i></a>
+        <a href=https://www.linkedin.com/in/medsalahbdioui/ target=_blank rel=noreferrer aria-label=LinkedIn><i class="fa fa-linkedin" aria-hidden=true></i></a>
+        <a href=mailto:bdiouimedsalah@gmail.com aria-label=Email><i class="fa fa-envelope" aria-hidden=true></i></a>
+        <a href=https://github.com/mbdioui target=_blank rel=noreferrer aria-label=GitHub><i class="fa fa-github" aria-hidden=true></i></a>
+      </div>
+      <p class=footer__text>
+        © 2026 — Built by <a href=https://github.com/mbdioui target=_blank rel=noreferrer>Salah BDIOUI</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type=module>if (window.ScrollReveal) import("/formation.67a45e1f.js")</script>
+  <script type=module src=/taskflow.js></script>
+</body></html>

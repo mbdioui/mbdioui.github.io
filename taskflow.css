@@ -1,0 +1,46 @@
+.formation-page .hero__intro,
+.formation-page .lesson-card,
+.formation-page .lesson-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.formation-page #lesson-hero-title {
+  font-size: clamp(3rem, 4vw, 5rem);
+}
+.formation-page .lesson-panels {
+  max-width: 88rem;
+  margin-inline: auto;
+}
+.formation-page .lesson-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.lesson-tabs__btn, #program {
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+.formation-page .lesson-panel summary {
+  cursor: pointer;
+  font-size: 1.7rem;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  margin: 2rem 0;
+}
+.formation-page .lesson-panel .lesson-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.formation-page .lesson-panel .lesson-code code {
+  color: inherit;
+  font: inherit;
+}
+.formation-page .lesson-panel .lesson-text {
+  white-space: pre-line;
+}
+.formation-page #module {
+  max-width: 100%;
+  padding-right: 2rem;
+}
+.formation-page .lesson-panel {
+  scroll-margin-top: calc(var(--header-height) + 10rem);
+}

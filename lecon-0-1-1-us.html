@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 0.1.1 · Breaking a task down into inputs, processing and output</title><meta name=description content="By the end of these 45 minutes, you will be able to identify the data an action requires, describe how it changes and specify the expected result. You will write your first TaskFlow algorithm in pseudocode and check it by hand."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+  <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
+
+  <header class=navbar>
+    <div class=navbar__container>
+      <a href=/index-us.html#top class=navbar__brand aria-label="Back to home">MB<span>.</span></a>
+
+      <label for=menu-toggle class=navbar__toggle aria-label="Open/close menu" role=button tabindex=0>
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class=navbar__menu aria-label="Main navigation">
+        <a href=/index-us.html#about class=navbar__link>About</a>
+        <a href=/index-us.html#experience class=navbar__link>Experience</a>
+        <a href=/index-us.html#skills class=navbar__link>Skills</a>
+        <a href=/index-us.html#projects class=navbar__link>Projects</a>
+        <a href=/formation-us.html class=navbar__link>Training</a>
+        <a href=/index-us.html#contact class=navbar__link>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id=top>
+    <section class=hero aria-labelledby=lesson-hero-title>
+      <div class=hero__bg aria-hidden=true></div>
+      <div class=hero__grid aria-hidden=true></div>
+
+      <div class=hero__content>
+        <div class=hero__intro>
+          <span class=hero__eyebrow>
+            <i class="fa fa-graduation-cap" aria-hidden=true></i>
+            Lesson 0.1.1 · Module 0.1 · Free
+          </span>
+          <h1 id=lesson-hero-title class=hero__title>Breaking a task down into inputs, processing and output</h1>
+          <p class=hero__desc>By the end of these 45 minutes, you will be able to identify the data an action requires, describe how it changes and specify the expected result. You will write your first TaskFlow algorithm in pseudocode and check it by hand.</p>
+          <div class=hero__actions>
+            <a href=/formation-us.html class="btn btn--outline">
+              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
+            </a>
+            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
+          </div>
+        </div>
+
+        <div class=hero__visual>
+          <div class=hero__card>
+            <div class=lesson-hero-meta>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-clock-o" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Duration</span>
+                  <span class=lesson-hero-meta__value>45 min</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-bookmark" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Module</span>
+                  <span class=lesson-hero-meta__value>0.1</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-unlock" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Access</span>
+                  <span class=lesson-hero-meta__value>Free</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-graduation-cap" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Number</span>
+                  <span class=lesson-hero-meta__value>0.1.1</span>
+                </div>
+              </div>
+            </div>
+            <span class="hero__badge hero__badge--1">
+              <i class="fa fa-code" aria-hidden=true></i>
+              TaskFlow
+            </span>
+            <span class="hero__badge hero__badge--2">
+              <i class="fa fa-android" aria-hidden=true></i>
+              Android
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-content section-padding">
+      <div class=container>
+
+<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
+<a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
+<a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+        <div class=lesson-panels>
+      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prerequisites — None. This is the first lesson in the course. You can draw on your experience of following everyday instructions. You need no programming experience or development software.</p>
+<p class=lesson-text>Think about a meeting you might organise. What information would you need before starting? What would you check to confirm that the preparations were complete?</p>
+<p class=lesson-text>An algorithm is a sequence of precise instructions arranged in an order that produces a result. Three questions help you describe it.</p>
+<p class=lesson-text>• Inputs (INPUT) — What information do you have at the start?</p>
+<p class=lesson-text>• Processing (PROCESS) — What action do you perform on that information?</p>
+<p class=lesson-text>• Output (OUTPUT) — What result do you want to present?</p>
+<p class=lesson-text>Pseudocode is a way to write instructions in simple words without learning the rules of a programming language. You can follow each instruction by hand.</p>
+<p class=lesson-text>Understanding a TaskFlow record</p>
+<p class=lesson-text>Task represents a task record. Each named piece of information in the record is called a field.</p>
+<p class=lesson-text>• id is a whole number that identifies the task.</p>
+<p class=lesson-text>• title is the text that names the task.</p>
+<p class=lesson-text>• isCompleted indicates whether the task is completed. true means completed and false means incomplete.</p>
+<p class=lesson-text>• description is optional additional text. It may be absent.</p>
+<p class=lesson-text>A dot selects a field in a record. Task.title refers to the title and Task.isCompleted refers to the status. In the starting data, the equals sign links a field to its value. Quotation marks identify text and disappear when the text is displayed.</p>
+<p class=lesson-text>Reading pseudocode</p>
+<p class=lesson-text>• READ reads supplied information.</p>
+<p class=lesson-text>• SET … TO assigns a value to a field.</p>
+<p class=lesson-text>• DISPLAY shows the current value on a new line.</p>
+<p class=lesson-text>Reading or displaying a field leaves its value unchanged. To check what happens, write down the field values after each instruction. This sequence of notes is called a trace. Keep the displayed lines separate so you can compare what the record contains with what the user sees. Before continuing, choose a field and describe what you would need to do to change it. Which instruction would let you check its new value?</p>
+<p class=lesson-text>Guided example — Rename a task</p>
+<p class=lesson-text>Task 102 has the title “Buy supplies”. Its status is false and its description is absent. A separate input called newTitle contains the text “Buy paper”. The goal is to replace the current title and display the new one.</p>
+<p class=lesson-text>RenameTask.txt</p>
+<p class=lesson-text>INPUT
+READ Task
+READ newTitle</p>
+<p class=lesson-text>PROCESS
+SET Task.title TO newTitle</p>
+<p class=lesson-text>OUTPUT
+DISPLAY Task.title</p>
+<p class=lesson-text>Pause here. Write down your prediction before reading the guided solution.</p>
+<p class=lesson-text>Guided solution</p>
+<p class=lesson-text>1. READ Task gives you the record with the title “Buy supplies”. READ newTitle gives you the replacement text “Buy paper”.</p>
+<p class=lesson-text>2. SET Task.title TO newTitle replaces the current title with the supplied text.</p>
+<p class=lesson-text>3. DISPLAY Task.title reads the updated field and displays one line.</p>
+<p class=lesson-text>Expected output</p>
+<p class=lesson-text>Buy paper</p>
+<p class=lesson-text>The identifier remains 102, the status remains false and the description remains absent. If your prediction differs, find the first instruction where your trace and the explanation diverge. This gives you a specific step to revisit.</p><div class=lesson-analogie>
+<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine making filter coffee. The water and ground coffee are the inputs. Heating the water and passing it through the grounds make up the processing stage. The coffee in the cup is the output. You can describe these three stages before choosing a coffee maker.</p></div></section>
+<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Mark a task as completed</h3><p class=lesson-text>In this fictional scenario, a multilingual team in Luxembourg uses TaskFlow to coordinate meeting preparations. The task “Prepare meeting” has just been completed. The team wants to see its title followed by confirmation of its updated status. The supplied record contains all the information you need. Both language versions use the same English text values.</p>
+<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Explore the request (5 min)
+Read the meeting scenario and the starting record. In your own words, describe what you know at the start, what needs to change and what the team wants to see.</p>
+<p class=lesson-text>2. Identify the three stages (10 min)
+Read the theory up to the heading “Guided example — Rename a task”. Stop at that heading. Read the coffee analogy and identify the inputs, processing and output of another familiar activity. Then explain the role of each of the four fields in the starting record.</p>
+<p class=lesson-text>3. Predict and check a result (8 min)
+Read the guided example scenario and the RenameTask.txt pseudocode. Stop before “Guided solution”. Write down the title you expect to see. Follow the instructions by hand and record the title before and after processing. Identify the three fields that stay the same. Now read the guided solution and compare it with your prediction.</p>
+<p class=lesson-text>4. Write your algorithm (12 min)
+Copy TaskFlow_Start.txt onto paper or into a text editor. Replace each question mark with one or more instructions. Read the supplied record under INPUT. Mark the task as completed under PROCESS. Under OUTPUT, display its title and then its updated status on a separate line. Follow the instructions by hand. Record all four field values after each instruction and write down the output separately. Use the three hints in order if needed.
+Optional challenge — Start again with isCompleted already set to true. Predict the output and check it without adding any instructions. Then try the original scenario with no description.</p>
+<p class=lesson-text>5. Take the quiz (5 min)
+Answer the three questions individually. For each answer, identify the field or instruction that supports your choice.</p>
+<p class=lesson-text>6. Review and correct your work (5 min)
+Compare your pseudocode, trace and output with TaskFlow_Solution.txt. Work independently or with a partner. In pairs, take turns reading an instruction and explaining its effect on the record. If you find a difference, return to the first instruction where it appears, make a correction and try again. You can revise your work as often as needed.</p>
+<p class=lesson-text>Deliverable and acceptance criteria</p>
+<p class=lesson-text>• Present your completed pseudocode, a trace of the four fields and the two output lines.</p>
+<p class=lesson-text>• INPUT, PROCESS and OUTPUT appear in that order.</p>
+<p class=lesson-text>• READ Task reads the supplied record with id 101.</p>
+<p class=lesson-text>• In the original scenario, only isCompleted changes from false to true.</p>
+<p class=lesson-text>• The identifier remains 101, the title remains “Prepare meeting” and the description remains “Print agenda”.</p>
+<p class=lesson-text>• Both DISPLAY instructions read fields from the record.</p>
+<p class=lesson-text>• The output contains exactly these two lines in order</p>
+<p class=lesson-text>Prepare meeting
+true</p>
+<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>TaskFlow_Start.txt
+
+Task
+  id = 101
+  title = "Prepare meeting"
+  isCompleted = false
+  description = "Print agenda"
+
+INPUT
+  ?
+
+PROCESS
+  ?
+
+OUTPUT
+  ?</code></pre>
+<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Look at the four fields in the starting record. Which one tells you whether the task is completed? Which three should stay the same?</p>
+<p class=lesson-text>2. Start with READ Task under INPUT. Under PROCESS, use SET … TO to change Task.isCompleted. Which value means completed?</p>
+<p class=lesson-text>3. Write SET Task.isCompleted TO true under PROCESS. Under OUTPUT, write DISPLAY Task.title followed by DISPLAY Task.isCompleted on the next line.</p>
+<details><summary>Solution</summary><pre class=lesson-code><code>TaskFlow_Solution.txt
+
+Task
+  id = 101
+  title = "Prepare meeting"
+  isCompleted = false
+  description = "Print agenda"
+
+INPUT
+  READ Task
+
+PROCESS
+  SET Task.isCompleted TO true
+
+OUTPUT
+  DISPLAY Task.title
+  DISPLAY Task.isCompleted
+
+EXPLICATION — FR
+1. READ Task lit les quatre champs de la fiche 101. L’état initial vaut false.
+2. SET Task.isCompleted TO true marque la tâche comme terminée. Les trois autres
+champs conservent leur valeur.
+3. DISPLAY Task.title affiche le titre actuel. DISPLAY Task.isCompleted affiche
+ensuite le nouvel état. Les deux affichages laissent la fiche inchangée.
+
+EXPLANATION — EN
+1. READ Task reads the four fields of record 101. The initial status is false.
+2. SET Task.isCompleted TO true marks the task as completed. The other three fields
+keep their values.
+3. DISPLAY Task.title shows the current title. DISPLAY Task.isCompleted then shows
+the updated status. Both display instructions leave the record unchanged.
+
+TRACE — FR / EN
+Instruction | id | title | isCompleted | description
+READ Task | 101 | "Prepare meeting" | false | "Print agenda"
+SET Task.isCompleted TO true | 101 | "Prepare meeting" | true | "Print agenda"
+DISPLAY Task.title | 101 | "Prepare meeting" | true | "Print agenda"
+DISPLAY Task.isCompleted | 101 | "Prepare meeting" | true | "Print agenda"
+
+RÉSULTAT ATTENDU / EXPECTED OUTPUT
+Prepare meeting
+true
+
+DÉFI FACULTATIF / OPTIONAL CHALLENGE
+FR — Si isCompleted vaut déjà true, lui attribuer true conserve cette valeur. Les
+deux lignes de sortie restent identiques. Dans le scénario initial sans description,
+ le champ description reste absent et la sortie reste identique, car aucune
+instruction ne modifie ni n’affiche ce champ.
+EN — If isCompleted is already true, assigning true keeps that value. Both output
+lines stay the same. In the original scenario without a description, the
+description field remains absent and the output stays the same because no
+instruction changes or displays that field.</code></pre></details></section>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>What is the input to the algorithm in the meeting exercise?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>The action of marking the task as completed</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>B</span><span>The record for task 101 in its initial state</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>The title displayed after processing</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>The confirmation displayed at the end</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>The initial record supplies the four pieces of information available before processing.
+Marking the task as completed is the processing step. The values displayed at the end form the
+output.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Which instruction changes the task’s status to completed?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>READ Task</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>DISPLAY Task.isCompleted</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>C</span><span>SET Task.isCompleted TO true</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>SET Task.title TO "Completed"</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>SET Task.isCompleted TO true assigns the completed status to the appropriate field. READ
+reads the record, DISPLAY shows a value and SET Task.title TO "Completed" changes only the
+title.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>After correctly processing task 101, which two lines appear in the requested order?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>Prepare meeting followed by true</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>Prepare meeting followed by false</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>true followed by Prepare meeting</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>101 followed by true</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>The processing step leaves the title unchanged and sets isCompleted to true. The first
+DISPLAY instruction shows the title. The second shows the updated status on a new line.</p></div></div></div></section>
+<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Placing READ Task under OUTPUT.</h4>
+<p class=lesson-error__why>The algorithm needs the starting information before it can update the record. Reading the record and displaying the result serve different purposes. Write READ Task under INPUT. Keep OUTPUT for the two instructions that display the requested values.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Writing DISPLAY true instead of updating the task record.</h4>
+<p class=lesson-error__why>Displaying a fixed value leaves the record unchanged. The output can show true while the actual field still contains false. Write SET Task.isCompleted TO true under PROCESS. Then use DISPLAY Task.isCompleted to show the value stored in the record. Check your trace to confirm that the field changed.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Displaying Task.isCompleted before changing its value.</h4>
+<p class=lesson-error__why>Each DISPLAY instruction reads the value available at that point. Before the update, the status is still false. Move SET Task.isCompleted TO true before the two DISPLAY instructions. Follow the instructions again and check that the second output line reads true.</p></div></div></section>
+<section id=tab-resume class="lesson-panel"><div class=lesson-resume>An algorithm is an ordered sequence of precise instructions. Inputs provide the starting information, processing acts on that information and output presents the requested result. In TaskFlow, you can use pseudocode to describe a status change and a trace to check both the record and the displayed values.</div><a class=lesson-next href="/lecon-0-1-2-us.html">Next lesson · 0.1.2 →</a></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class=footer>
+    <div class=container>
+      <div class=footer__social aria-label="Social media">
+        <a href=https://buymeacoffee.com/mbdioui target=_blank rel=noreferrer aria-label="Buy me a coffee"><i class="fa fa-coffee" aria-hidden=true></i></a>
+        <a href=https://www.linkedin.com/in/medsalahbdioui/ target=_blank rel=noreferrer aria-label=LinkedIn><i class="fa fa-linkedin" aria-hidden=true></i></a>
+        <a href=mailto:bdiouimedsalah@gmail.com aria-label=Email><i class="fa fa-envelope" aria-hidden=true></i></a>
+        <a href=https://github.com/mbdioui target=_blank rel=noreferrer aria-label=GitHub><i class="fa fa-github" aria-hidden=true></i></a>
+      </div>
+      <p class=footer__text>
+        © 2026 — Built by <a href=https://github.com/mbdioui target=_blank rel=noreferrer>Salah BDIOUI</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type=module>if (window.ScrollReveal) import("/formation.67a45e1f.js")</script>
+  <script type=module src=/taskflow.js></script>
+</body></html>

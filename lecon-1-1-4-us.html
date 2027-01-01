@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang=en class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 1.1.4 · The Task class, constructor, data class and copy</title><meta name=description content="Building on the title and completion state used in lesson 1.1.3, you will define the TaskFlow Task model, create tasks with a constructor and produce a completed version of a task while preserving the original."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+  <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
+
+  <header class=navbar>
+    <div class=navbar__container>
+      <a href=/index-us.html#top class=navbar__brand aria-label="Back to home">MB<span>.</span></a>
+
+      <label for=menu-toggle class=navbar__toggle aria-label="Open/close menu" role=button tabindex=0>
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class=navbar__menu aria-label="Main navigation">
+        <a href=/index-us.html#about class=navbar__link>About</a>
+        <a href=/index-us.html#experience class=navbar__link>Experience</a>
+        <a href=/index-us.html#skills class=navbar__link>Skills</a>
+        <a href=/index-us.html#projects class=navbar__link>Projects</a>
+        <a href=/formation-us.html class=navbar__link>Training</a>
+        <a href=/index-us.html#contact class=navbar__link>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id=top>
+    <section class=hero aria-labelledby=lesson-hero-title>
+      <div class=hero__bg aria-hidden=true></div>
+      <div class=hero__grid aria-hidden=true></div>
+
+      <div class=hero__content>
+        <div class=hero__intro>
+          <span class=hero__eyebrow>
+            <i class="fa fa-graduation-cap" aria-hidden=true></i>
+            Lesson 1.1.4 · Module 1.1 · Free
+          </span>
+          <h1 id=lesson-hero-title class=hero__title>The Task class, constructor, data class and copy</h1>
+          <p class=hero__desc>Building on the title and completion state used in lesson 1.1.3, you will define the TaskFlow Task model, create tasks with a constructor and produce a completed version of a task while preserving the original.</p>
+          <div class=hero__actions>
+            <a href=/formation-us.html class="btn btn--outline">
+              <i class="fa fa-arrow-left" aria-hidden=true></i> Back to all lessons
+            </a>
+            <a href="#tab-quiz" class="btn btn--primary">Quiz</a>
+          </div>
+        </div>
+
+        <div class=hero__visual>
+          <div class=hero__card>
+            <div class=lesson-hero-meta>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-clock-o" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Duration</span>
+                  <span class=lesson-hero-meta__value>50 min</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-bookmark" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Module</span>
+                  <span class=lesson-hero-meta__value>1.1</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-unlock" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Access</span>
+                  <span class=lesson-hero-meta__value>Free</span>
+                </div>
+              </div>
+              <div class=lesson-hero-meta__item>
+                <i class="fa fa-graduation-cap" aria-hidden=true></i>
+                <div>
+                  <span class=lesson-hero-meta__label>Number</span>
+                  <span class=lesson-hero-meta__value>1.1.4</span>
+                </div>
+              </div>
+            </div>
+            <span class="hero__badge hero__badge--1">
+              <i class="fa fa-code" aria-hidden=true></i>
+              TaskFlow
+            </span>
+            <span class="hero__badge hero__badge--2">
+              <i class="fa fa-android" aria-hidden=true></i>
+              Android
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-content section-padding">
+      <div class=container>
+
+<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
+<a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
+<a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+        <div class=lesson-panels>
+      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prerequisites — You can declare values with val, use String and Boolean, read a conditional expression and display a result with println(). In lesson 1.1.3, you used a title and a completion state to determine a task’s status. You will now group those values in a single object.</p>
+<p class=lesson-text>1. From a class to an object</p>
+<p class=lesson-text>A class describes the structure shared by a set of objects. A property is a named value belonging to an object. An object created from a class is called an instance of that class.</p>
+<p class=lesson-text>In TaskFlow, the Task class groups four properties.</p>
+<p class=lesson-text>• id is an identifier of type Long, an integer type.</p>
+<p class=lesson-text>• title is a title of type String, which represents text.</p>
+<p class=lesson-text>• isCompleted is a completion state of type Boolean, either true or false.</p>
+<p class=lesson-text>• description is optional. The type String? accepts text or null, which represents an absent value. An empty string, written "", is still text. You will explore this distinction further in the next lesson.</p>
+<p class=lesson-text>Which two properties did you already use in the previous lesson? Find them in the starter code.</p>
+<p class=lesson-text>2. Creating a task with the constructor</p>
+<p class=lesson-text>The constructor creates and initializes an object. The primary constructor parameters appear inside the parentheses following the class name. Each parameter preceded by val becomes a readable property that cannot be reassigned after construction.</p>
+<p class=lesson-text>A parameter names a value expected by the constructor. An argument is the value supplied when calling it. Named arguments indicate which parameter receives each value.</p><pre class=lesson-code><code>val task = Task(id = 101L, title = "Prepare meeting")
+println(task.title)
+println(task.isCompleted)</code></pre><p class=lesson-text>The L suffix indicates a Long integer. The dot gives access to a property of the object. The two lines display Prepare meeting and false.</p>
+<p class=lesson-text>A default value is used when an argument is omitted. In the starter model, isCompleted defaults to false and description defaults to null. The question mark in String? allows null. The declaration = null allows the argument to be omitted. These are separate rules.</p>
+<p class=lesson-text>3. Generating useful functions with data class</p>
+<p class=lesson-text>Adding data before class asks Kotlin to generate functions based on the primary constructor properties. In this model, println(task) displays all four properties, and == compares their values. Two tasks with the same identifier and different completion states therefore compare as unequal.</p>
+<p class=lesson-text>The generated copy() function creates a new instance. It uses the original property values for every argument you omit and applies the changes you specify. The original object remains unchanged. In particular, copy() retains the identifier unless you supply a different id.</p>
+<p class=lesson-text>Before reading the example, predict what will happen to the identifier and description if you change only the title.</p>
+<p class=lesson-text>4. Worked example</p>
+<p class=lesson-text>Temporarily change class Task to data class Task in the starter Task.kt. Replace the main function in Main.kt with the following code.</p><pre class=lesson-code><code>fun main() {
+    val draft = Task(id = 7L, title = "Write report")
+    val revised = draft.copy(title = "Review report")
+    println(draft.title)
+    println(revised.title)
+    println(revised.id)
+    println(draft == revised)
+}</code></pre><p class=lesson-text>Predict the four lines before running the example. The expected output is</p>
+<p class=lesson-text>Write report
+Review report
+7
+false</p>
+<p class=lesson-text>The original title remains intact. The copy retains the identifier and the absent description. The different titles make the comparison false.</p>
+<p class=lesson-text>Restore both starter files before beginning the practical exercise. Task.kt must begin with class Task again, and Main.kt must contain the original two print statements.</p>
+<p class=lesson-text>This Kotlin/JVM console program isolates the data model that the TaskFlow Android application will use. It requires no additional imports or external dependencies.</p><div class=lesson-analogie>
+<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine a work form with four fields. The class defines the fields and the constructor fills them in. Some fields have default values. With copy(), you obtain a new form with the requested changes while keeping the original form intact.</p></div></section>
+<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Complete a task while preserving its initial state</h3><p class=lesson-text>You are preparing the TaskFlow data model for a fictional team organizing a meeting in Luxembourg. You need to preserve the initial state of the meeting preparation task, create its completed version and add an independent room booking task. You will deliver two Kotlin files and compare the console output with the expected results.</p>
+<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Review the prerequisites (5 min)
+Recall how the previous lesson used title and isCompleted to determine a task’s status. Identify their types and explain what false means for a valid task. Create a separate Kotlin/JVM console project to preserve the files from lessons 1.1.2 and 1.1.3. Place the supplied starter code in Task.kt and Main.kt at the root of the Kotlin source folder, with no package declaration in either file. Compared with the temporary model in lesson 1.1.2, isCompleted now defaults to false. The comments mark the beginning of each file.</p>
+<p class=lesson-text>2. Explore the class and constructor (10 min)
+Read the first two sections of the theory. Identify the four properties in Task.kt. Match each argument of original to its parameter. Predict the value of the omitted argument, then run Main.kt. The expected output is Prepare meeting followed by false on separate lines.</p>
+<p class=lesson-text>3. Understand data class and copy() (8 min)
+Read the third section of the theory. Predict which properties a copy will retain if you change only the title. Explain whether two tasks with the same identifier and different titles will compare as equal. Compare your reasoning with a partner if available, or write down your prediction.</p>
+<p class=lesson-text>4. Follow the worked example (7 min)
+Temporarily replace class Task with data class Task and replace the starter main with the worked example from the theory. Predict the four lines, run the program and compare the results. Restore both starter files exactly as supplied before continuing. Run Main.kt again to check that the two initial lines have returned.</p>
+<p class=lesson-text>5. Complete the practical exercise (12 min)</p>
+<p class=lesson-text>• In Task.kt, turn Task into a data class. Keep all four val properties, their types, their order and their default values.</p>
+<p class=lesson-text>• In Main.kt, keep original and create completed using copy(). Change only isCompleted to true.</p>
+<p class=lesson-text>• Create another with the constructor, using only the identifier 102L and the title "Book room".</p>
+<p class=lesson-text>• Replace the two initial print statements with five calls to println(). Display original, completed, another, then original == completed and original == original.copy().</p>
+<p class=lesson-text>• Predict the last two lines before running the program. Compare your predictions with the output.</p>
+<p class=lesson-text>Acceptance criteria
+The program compiles and displays exactly these five lines in order.</p>
+<p class=lesson-text>Task(id=101, title=Prepare meeting, isCompleted=false, description=Draft agenda) Task(id=101, title=Prepare meeting, isCompleted=true, description=Draft agenda) Task(id=102, title=Book room, isCompleted=false, description=null)
+false
+true</p>
+<p class=lesson-text>Check that completed comes from original.copy(), that all four properties use val and that the constructor call for another has only two arguments.</p>
+<p class=lesson-text>Optional challenge if time permits during practice — Create val renamed = original.copy(title = "Review agenda"). Predict and check renamed.id, renamed.description and original == renamed. Expect 101, Draft agenda and false. Remove the additional lines to restore the required output.</p>
+<p class=lesson-text>6. Answer the quiz (5 min)
+Answer the three questions individually. Justify each choice using the constructor defaults, the behavior of copy() or the comparison of property values.</p>
+<p class=lesson-text>7. Review and correct your work (3 min)
+Compare your files with the solution and read its numbered comments. Check each output line. If a result differs, locate the first property that differs, review the corresponding constructor or copy() argument and try again. Explain why the original remains incomplete and why the final comparison returns true. A prediction that differs from the result is an opportunity to identify which rule to revisit.</p>
+<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>// Task.kt
+class Task(
+    val id: Long,
+    val title: String,
+    val isCompleted: Boolean = false,
+    val description: String? = null
+)
+
+// Main.kt
+fun main() {
+    val original = Task(
+        id = 101L,
+        title = "Prepare meeting",
+        description = "Draft agenda"
+    )
+
+    println(original.title)
+    println(original.isCompleted)
+}</code></pre>
+<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Compare the first two expected lines. Which property changes? Which three properties should retain their original values?</p>
+<p class=lesson-text>2. Add data before class in Task.kt. In Main.kt, call copy() on original with a named argument for the completion state. Use the constructor for the independent task.</p>
+<p class=lesson-text>3. Write val completed = original.copy(isCompleted = true), followed by val another = Task(id = 102L, title = "Book room"). For the final comparison, use println(original == original.copy()).</p>
+<details><summary>Solution</summary><pre class=lesson-code><code>// Task.kt
+// 1. FR — data génère copy() et la comparaison par valeurs.
+//    EN — data generates copy() and value-based equality.
+data class Task(
+    val id: Long,
+    val title: String,
+    val isCompleted: Boolean = false,
+    val description: String? = null
+)
+
+// Main.kt
+fun main() {
+    // 2. FR — L’état initial prend la valeur par défaut false.
+    //    EN — The initial state uses the default value false.
+    val original = Task(
+        id = 101L,
+        title = "Prepare meeting",
+        description = "Draft agenda"
+    )
+
+    // 3. FR — Seul l’état change dans la copie. L’original reste intact.
+    //    EN — Only the state changes in the copy. The original stays intact.
+    val completed = original.copy(isCompleted = true)
+
+    // 4. FR — Le constructeur crée une tâche distincte avec false et null.
+    //    EN — The constructor creates a separate task with false and null.
+    val another = Task(id = 102L, title = "Book room")
+
+    println(original)
+    println(completed)
+    println(another)
+
+    // 5. FR — Les états diffèrent, donc la comparaison vaut false.
+    //    EN — The states differ, so the comparison returns false.
+    println(original == completed)
+
+    // 6. FR — Sans argument, la copie conserve les quatre valeurs, donc true.
+    //    EN — With no arguments, the copy retains all four values, giving true.
+    println(original == original.copy())
+}</code></pre></details></section>
+<section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>With the model from this lesson, what does Task(id = 5L, title = "Send notes") create?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>A completed task with an empty description</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>B</span><span>An incomplete task with a null description</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>An incomplete task with its title as its description</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>A compilation error because two arguments are missing</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>The constructor supplies false for isCompleted and null for description when you omit both
+arguments. An empty string and null are different values.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>original.isCompleted is false. After val completed = original.copy(isCompleted = true), what are the values of original.isCompleted and completed.isCompleted, in that order?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>A</span><span>true and true</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>false and false</span></button><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>C</span><span>false and true</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>true and false</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>copy() creates a new instance with the requested completion state. The original instance
+retains its value of false.</p></div></div><div class=quiz-question>
+<h4 class=quiz-question__title><span class=quiz-question__num>3</span><span>With the Task data class from this lesson, what does original == original.copy() evaluate to?</span></h4>
+<div class=quiz-question__options><button class=quiz-option data-correct=true type=button>
+<span class=quiz-option-letter>A</span><span>true, because all primary constructor properties have the same values</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>B</span><span>false, because copy() creates a new instance</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>C</span><span>false, because copy() automatically assigns a new identifier</span></button><button class=quiz-option data-correct=false type=button>
+<span class=quiz-option-letter>D</span><span>The comparison fails to compile with a data class</span></button></div><div class=quiz-explanation aria-live=polite>
+<p class=quiz-explanation__text>For this data class, == compares the values of all four primary constructor properties. A
+copy made without arguments retains them all, even though it is a new instance.</p></div></div></div></section>
+<section id=tab-errors class="lesson-panel"><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Omitting val before title in the primary constructor of the data class.</h4>
+<p class=lesson-error__why>Every primary constructor parameter of a data class must declare a property with val or var. Without either keyword, the declaration fails to compile. Write val title: String in the primary constructor and keep val for the other three properties.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Writing original.isCompleted = true to complete the task.</h4>
+<p class=lesson-error__why>The isCompleted property is declared with val. Kotlin prevents you from assigning it a new value after construction. Create a new version with val completed = original.copy(isCompleted = true). Display both completion states to check that the original remains unchanged.</p></div></div><div class=lesson-error><div class=lesson-error__icon><i class="fa fa-exclamation-triangle"></i></div>
+<div class=lesson-error__body><h4 class=lesson-error__title>Using original.copy(title = "Book room") to create an independent task and assuming it will receive a new identifier.</h4>
+<p class=lesson-error__why>copy() retains the original identifier unless you replace it. Both tasks would therefore have the same id, and the copy would also retain the original description. Create the independent task with Task(id = 102L, title = "Book room"). Check that its identifier is 102 and its description is null.</p></div></div></section>
+<section id=tab-resume class="lesson-panel"><div class=lesson-resume>You can define a Task data class, use its primary constructor and default values, read its properties and create a new version with copy(). You can distinguish successive states of the same task from an independent task. You can also explain why == compares the values of all four primary constructor properties in this model.</div><a class=lesson-next href="/lecon-1-2-1-us.html">Next lesson · 1.2.1 →</a></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class=footer>
+    <div class=container>
+      <div class=footer__social aria-label="Social media">
+        <a href=https://buymeacoffee.com/mbdioui target=_blank rel=noreferrer aria-label="Buy me a coffee"><i class="fa fa-coffee" aria-hidden=true></i></a>
+        <a href=https://www.linkedin.com/in/medsalahbdioui/ target=_blank rel=noreferrer aria-label=LinkedIn><i class="fa fa-linkedin" aria-hidden=true></i></a>
+        <a href=mailto:bdiouimedsalah@gmail.com aria-label=Email><i class="fa fa-envelope" aria-hidden=true></i></a>
+        <a href=https://github.com/mbdioui target=_blank rel=noreferrer aria-label=GitHub><i class="fa fa-github" aria-hidden=true></i></a>
+      </div>
+      <p class=footer__text>
+        © 2026 — Built by <a href=https://github.com/mbdioui target=_blank rel=noreferrer>Salah BDIOUI</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type=module>if (window.ScrollReveal) import("/formation.67a45e1f.js")</script>
+  <script type=module src=/taskflow.js></script>
+</body></html>

@@ -1,5 +1,5 @@
 # Netlify settings for the gh-pages (prebuilt) branch.
-# We run a build script that copies files to dist/ and publish from there.
+# We run a build script that copies files to dist/site/ and publish from there.
 [build]
   command = "npm run build"
-  publish = "dist"
+  publish = "dist/site"
