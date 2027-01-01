@@ -1,6 +1,7 @@
 """Run from the repository root with Python 3 and Poppler after changing Supports.
 Generated HTML is committed so hosting never needs the private source folder.
 """
+import csv
 import re
 import subprocess
 import xml.etree.ElementTree as ET
@@ -121,8 +122,8 @@ def quiz(rows, answers):
     return html + '</div>'
 
 
-def full_lesson(num, theory, analogy, summary, onward):
-    intro, instructions, start, hints, questions = split(read_pdf('Atelier', num, lang), {15, 22})
+def full_lesson(num, theory, analogy, summary, onward, workshop_rows):
+    intro, instructions, start, hints, questions = split(workshop_rows, {15, 22})
     _, _, solution, answers, mistakes, _ = split(read_pdf('Formateur', num, lang), {15, 22})
     title = joined([r for r in intro if r[0] == 21])
     context = prose([r for r in intro if r[0] != 21])
@@ -153,6 +154,79 @@ def url(num):
     return f"/lecon-{num.replace('.', '-')}{suffix}.html"
 
 
+# The short bilingual summaries are edited separately from the full PDF objectives.
+with Path('training/cards.psv').open(encoding='utf-8') as file:
+    rows = list(csv.DictReader(file, delimiter='|'))
+cards_by_id = {row['id']: row for row in rows}
+assert len(rows) == len(cards_by_id) and set(cards_by_id) == set(numbers)
+module_names = dict(zip(groups, english, strict=True))
+symbols = {
+    '0.1': 'M3 3h7v5H3z M14 16h7v5h-7z M6 8v5h12v3 M15 10l3 3-3 3',
+    '0.2': 'M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6 M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6',
+    '1.1': 'M6 2h12v20H6z M10 18h4 M9 6h6',
+    '1.2': 'M3 5h18v14H3z M3 10h18 M3 15h18 M9 5v14',
+    '1.5': 'M8 5l-6 7 6 7 M16 5l6 7-6 7 M14 3l-4 18',
+    '1.6': 'M6 3v12 M6 15a3 3 0 1 0 .1 0 M18 4a3 3 0 1 0 .1 0 M18 10q0 7-9 7',
+    '1.3': 'M3 3h18v6H3z M3 13h7v8H3z M14 13h7v8h-7z',
+    '1.4': 'M6 5l5 16 3-7 7-3z M6 1v1 M1 5h2 M11 3l2-2 M3 10l-2 2',
+    '2.1': 'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
+    '2.2': 'M2 12h5l3-9 4 18 3-9h5',
+    '2.3': 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6 M4 12a8 3 0 0 0 16 0',
+    '2.4': 'M21 12a9 9 0 1 1-6-8 M8 11l4 4 10-11',
+    '2.5': 'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z M19 2v4 M17 4h4',
+    '3.1': 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0h18 M12 3q-8 9 0 18 8-9 0-18',
+    '3.2': 'M9 2h6v6H9z M2 16h6v6H2z M16 16h6v6h-6z M12 8v4 M5 16v-4h14v4',
+    '3.3': 'M4 5h16 M4 12h16 M4 19h16 M8 3v4 M16 10v4 M11 17v4',
+    '3.4': 'M4 14v7h16v-7 M12 16V3 M6 9l6-6 6 6',
+    '3.5': 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+}
+
+
+def symbol(path):
+    return f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{path}"/></svg>'
+
+
+# Emphasize API names in context instead of repeating them in a tag row.
+terms = re.compile(
+    r'(?<!\w)(?:collectAsStateWithLifecycle\(\)|copy\(\)|@Singleton|String\?|'
+    r'println|val|var|downTo|main|when|UiState|StateFlow|Flow|LazyColumn|'
+    r'Modifier|LaunchedEffect|DisposableEffect|derivedStateOf|rememberSaveable|'
+    r'remember|ViewModel|DataStore|WorkManager|Task\.kt)(?!\w)'
+)
+
+
+def key_point(text):
+    return terms.sub(r'<code>\g<0></code>', escape(text))
+
+
+def lesson_card(num, group, heading, duration, workshop):
+    row = cards_by_id[num]
+    key = lang.lower()
+    points = ''.join(f'<li><span>{key_point(row[key+str(i)])}</span></li>' for i in range(1, 4))
+    topic = escape(tr(module_names[group], groups[group]))
+    free = num in public
+    access = tr('Free', 'Accès libre') if free else tr('Private', 'Privé')
+    verb = tr('Open lesson', 'Commencer la leçon') if free else tr('View preview', 'Voir l’aperçu')
+    lock = '' if free else symbol(symbols['3.5'])
+    clock = symbol('M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M12 7v5l3 2')
+    arrow = symbol('M4 12h16 M14 6l6 6-6 6')
+    return f'''<a href="{url(num)}" class=lesson-card data-module="{group}" data-stage="{num[0]}" aria-label="{verb} · {num} · {escape(heading)}">
+  <div class=lesson-card__top>
+    <span class=subject-icon>{symbol(symbols[group])}</span>
+    <div><span class=lesson-card__num>{tr("Lesson","Leçon")} {num}</span><strong class=subject-name>{topic}</strong></div>
+    <span class=lesson-card__duration>{clock}{duration}</span>
+  </div>
+  <h3 class=lesson-card__title>{heading}</h3>
+  <p class=lesson-card__objectif>{escape(row[key])}</p>
+  <div class=outcomes><strong>{tr("What you’ll learn","Au programme")}</strong><ul>{points}</ul></div>
+  <div class=workshop><strong>{tr("Workshop","Atelier pratique")}</strong>{workshop}</div>
+  <div class=lesson-card__footer>
+    <span class="lesson-card__badge lesson-card__badge--{'free' if free else 'locked'}">{lock}{access}</span>
+    <span class=card-action>{verb}{arrow}</span>
+  </div>
+</a>'''
+
+
 def render_lesson(index, num, duration):
     title, objective, theory, analogy, summary = split(read_pdf('Cours', num, lang), {15})
     heading = joined(title).removeprefix(num + ' — ')
@@ -164,15 +238,10 @@ def render_lesson(index, num, duration):
     free = num in public
     access = tr('Free', 'Offert') if free else tr('Private', 'Privé')
     lock = 'unlock' if free else 'lock'
-    label = tr('Open lesson','Ouvrir la leçon') if free else tr('Preview','Aperçu')
-    card = f'''<a href="{url(num)}" class=lesson-card data-module="{group}">
-  <div class=lesson-card__top><span class=lesson-card__num>{lesson} {num}</span>
-    <span class=lesson-card__duration><i class="fa fa-clock-o"></i>{duration}</span></div>
-  <span class="lesson-card__badge lesson-card__badge--{'free' if free else 'locked'}"><i class="fa fa-{lock}"></i>{access}</span>
-  <h3 class=lesson-card__title>{heading}</h3>
-  <p class=lesson-card__objectif>{goal}</p>
-  <div class=lesson-card__footer><span>{label} →</span><span class=lesson-card__module-tag>{module}</span></div>
-</a>'''
+    workshop_rows = read_pdf('Atelier', num, lang)
+    workshop = joined(r for r in workshop_rows if r[0] == 21)
+    assert workshop, num
+    card = lesson_card(num, group, heading, duration, workshop)
     if free:
         action = '<a href="#tab-quiz" class="btn btn--primary">Quiz</a>'
         labels = tr(['Theory','Exercise','Quiz','Common errors','Summary'],
@@ -182,7 +251,7 @@ def render_lesson(index, num, duration):
         nav = '<nav class=lesson-tabs>' + '\n'.join(links) + '</nav>'
         nxt = numbers[index+1]
         onward = f'<a class=lesson-next href="{url(nxt)}">{tr("Next lesson","Leçon suivante")} · {nxt} →</a>'
-        content = full_lesson(num, theory, analogy, summary, onward)
+        content = full_lesson(num, theory, analogy, summary, onward, workshop_rows)
         panels = '\n'.join(f'<section id=tab-{key} class="lesson-panel{" is-active" if key=="theory" else ""}">{body}</section>'
                            for key, body in zip(tabs, content))
     else:
@@ -230,10 +299,12 @@ def program():
 <section id=access class=formation-stats><div class=container><div class=formation-stats__grid>{figures}</div></div></section>
 <section id=program class="formation-program section-padding">
   <div class=container>
+    <div class=catalog-heading>
     <h2 class=section-title>{tr("Program","Programme")}</h2>
     <div class=formation-filter>
       <label class=formation-filter__label for=module>{tr("Filter by module","Filtrer par module")}</label>
       <select id=module class=formation-filter__btn><option value="">{tr("All modules","Tous les modules")}</option>{options}</select>
+    </div>
     </div>
     <div class=formation-grid id=formationGrid>{cards}</div>
   </div>

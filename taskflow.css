@@ -44,3 +44,129 @@
 .formation-page .lesson-panel {
   scroll-margin-top: calc(var(--header-height) + 10rem);
 }
+
+/* TaskFlow catalog */
+#program {
+  background: #f5f7fb;
+  padding-block: clamp(4rem, 6vw, 8rem);
+  scroll-margin-top: var(--header-height);
+}
+.catalog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  margin-bottom: 3rem;
+}
+#program .section-title, #program .formation-filter { margin: 0; }
+#program .formation-filter { justify-content: start; max-width: 100%; gap: 1rem; }
+#program #module {
+  background: white;
+  border: 1px solid #aebaca;
+  color: #162b44;
+  border-radius: 1rem;
+  font-size: 1.5rem;
+  min-height: 4.5rem;
+}
+#program .lesson-card {
+  --ink: #6042b3;
+  --wash: #f3efff;
+  background: white;
+  padding: clamp(2rem, 2.5vw, 3.2rem);
+  border: 1px solid #dce3ed;
+  box-shadow: 0 4px 12px #20315208;
+  gap: 0;
+  line-height: 1.5;
+}
+#program [data-stage="1"] { --ink: #006c56; --wash: #e7f8f2; }
+#program [data-stage="2"] { --ink: #145ca6; --wash: #ebf4ff; }
+#program [data-stage="3"] { --ink: #984413; --wash: #fff2e4; }
+#program .lesson-card::before { content: none; }
+#program .lesson-card:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px #20315210;
+}
+#program :focus-visible { outline: 3px solid #1856a3; outline-offset: 3px; }
+#program .lesson-card__top { justify-content: start; gap: 1.2rem; }
+.lesson-card svg { width: 1.7rem; height: 1.7rem; flex-shrink: 0; }
+.subject-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.8rem;
+  height: 4.8rem;
+  color: var(--ink);
+  background: var(--wash);
+  border-radius: 1.4rem;
+}
+.subject-icon svg { width: 2.6rem; height: 2.6rem; }
+.subject-name { display: block; font-size: 1.45rem; color: #34445a; }
+#program .lesson-card__num {
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1.3rem;
+}
+#program .lesson-card__duration { margin-left: auto; white-space: nowrap; font-size: 1.35rem; }
+#program .lesson-card__title {
+  margin: 2rem 0 .8rem;
+  font-size: clamp(2.1rem, 2vw, 2.6rem);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#program .lesson-card__objectif { flex: none; font-size: 1.6rem; line-height: 1.55; }
+.outcomes, .workshop { color: #33465c; font-size: 1.5rem; }
+.outcomes { margin: 1.8rem 0 2.2rem; }
+.outcomes strong { color: #162b44; }
+.outcomes ul { margin: 0; padding: 0; list-style: none; }
+.outcomes li { display: flex; gap: 1.2rem; margin-top: .55rem; }
+.outcomes li::before {
+  content: "";
+  flex: none;
+  margin: .55rem .3rem 0;
+  width: .65rem;
+  height: 1.1rem;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.workshop {
+  margin-top: auto;
+  padding: 1.2rem 1.6rem;
+  background: var(--wash);
+  border-radius: 1rem;
+}
+.workshop strong { display: block; color: var(--ink); font-size: 1.4rem; margin-bottom: .2rem; }
+#program .lesson-card__footer { padding-top: 2rem; border: 0; gap: 1rem; }
+#program .lesson-card__badge {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1.3rem;
+  color: #095c47;
+  padding: .3rem .9rem;
+  align-self: center;
+}
+#program .lesson-card__badge--locked { color: #44546a; }
+.card-action { display: inline-flex; gap: .6rem; align-items: center; font-size: 1.5rem; color: var(--ink); }
+@media (max-width: 800px) {
+  #program .formation-grid { grid-template-columns: minmax(0, 1fr); }
+  #program .lesson-card__footer { flex-wrap: wrap; }
+  #program .lesson-card__top { gap: .8rem; }
+  #program .subject-icon { width: 4rem; height: 4rem; }
+  #program .subject-name, #program .lesson-card__duration { font-size: 1.25rem; }
+  #program .card-action { font-size: 1.4rem; }
+}
+.outcomes li span { min-width: 0; }
+.outcomes code {
+  color: var(--ink);
+  background: var(--wash);
+  border-radius: .4rem;
+  padding: .1em .3em;
+  font: 600 .9em ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  #program .formation-filter, #program #module { width: 100%; }
+}
