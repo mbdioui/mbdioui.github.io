@@ -220,7 +220,8 @@ fun main() {
 <a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
 </div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
-<h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Quelle valeur est affectée à status après l’exécution de ce code ? val isCompleted = false val status = if (isCompleted) "DONE" else "PENDING"</span></h4>
+<h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Quelle valeur est affectée à status après l’exécution de ce code ?<code class=quiz-snippet>val isCompleted = false
+val status = if (isCompleted) "DONE" else "PENDING"</code></span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
 <span class=quiz-option-letter>A</span><span>"DONE"</span></button><button class=quiz-option data-correct=true type=button>
 <span class=quiz-option-letter>B</span><span>"PENDING"</span></button><button class=quiz-option data-correct=false type=button>
@@ -228,7 +229,11 @@ fun main() {
 <span class=quiz-option-letter>D</span><span>"INVALID"</span></button></div><div class=quiz-explanation aria-live=polite>
 <p class=quiz-explanation__text>La condition vaut false. La branche else fournit donc la chaîne "PENDING", qui est affectée à
 status.</p></div></div><div class=quiz-question>
-<h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Quelle valeur produit cette expression lorsque title vaut " " et isCompleted vaut true ? when { title.isBlank() -&gt; "INVALID" isCompleted -&gt; "DONE" else -&gt; "PENDING" }</span></h4>
+<h4 class=quiz-question__title><span class=quiz-question__num>2</span><span>Quelle valeur produit cette expression lorsque title vaut " " et isCompleted vaut true ?<code class=quiz-snippet>when {
+    title.isBlank() -&gt; "INVALID"
+    isCompleted -&gt; "DONE"
+    else -&gt; "PENDING"
+}</code></span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
 <span class=quiz-option-letter>A</span><span>"DONE"</span></button><button class=quiz-option data-correct=false type=button>
 <span class=quiz-option-letter>B</span><span>"PENDING"</span></button><button class=quiz-option data-correct=true type=button>

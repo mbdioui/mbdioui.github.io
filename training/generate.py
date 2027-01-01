@@ -77,6 +77,26 @@ def code(rows):
     return '<pre class=lesson-code><code>' + '\n'.join(lines) + '</code></pre>'
 
 
+def workshop_code(rows):
+    """Keep each Kotlin source file independently selectable."""
+    files = []
+    for size, line, gap in rows:
+        if re.fullmatch(r'// \w+\.kt', line.strip()):
+            files.append((line.strip()[3:], []))
+        if not files:
+            return code(rows)
+        body = files[-1][1]
+        # PDF wrapping split the last word of two French line comments.
+        if body and body[-1][1].lstrip().startswith('//') and line.strip() in {'résultat.', 'texte.'}:
+            font, previous, spacing = body[-1]
+            body[-1] = (font, previous.rstrip() + ' ' + line.strip(), spacing)
+        else:
+            body.append((size, line, gap))
+    if len(files) == 1:
+        return code(files[0][1])
+    return ''.join(f'<h4>{name}</h4>{code(body)}' for name, body in files)
+
+
 # The course uses both numbered sections and unnumbered titles on their own lines.
 # Match whole lines so an instruction referring to a heading stays intact.
 TOPICS = {
@@ -279,6 +299,14 @@ def quiz(rows, answers):
     html = '<div class=lesson-quiz>'
     for i in range(0, 6, 2):
         question = joined(questions[i]).split('. ', 1)[1]
+        # Keep distinct statements and when branches on separate lines.
+        prompt, sep, snippet = question.partition('? ')
+        if sep and snippet.startswith(('var isCompleted:', 'val isCompleted =', 'when {')):
+            snippet = re.sub(r' (?=println\(|isCompleted = true|val status =)', '\n', snippet)
+            if snippet.startswith('when {'):
+                snippet = re.sub(r' (?=title\.isBlank|isCompleted -|else -)', '\n    ', snippet)
+                snippet = snippet.replace(' }', '\n}')
+            question = prompt + '?<code class=quiz-snippet>' + snippet + '</code>'
         options = re.split(r'(?m)^[ABCD] ', '\n'.join(r[1] for r in questions[i+1]))[1:]
         assert len(options) == 4
         html += f'''<div class=quiz-question>
@@ -311,10 +339,10 @@ def full_lesson(num, theory, analogy, summary, onward, workshop_rows):
 </div>'''
     exercise = f'''<div class=study>
 <h2>{title}</h2>{context}
-<details class=starter open><summary>{tr("Starting point","Point de départ")}</summary>{code(start)}</details>
+<details class=starter open><summary>{tr("Starting point","Point de départ")}</summary>{workshop_code(start)}</details>
 {workshop_steps(instructions, num)}
 <h3>{tr("Hints","Indices")}</h3>{hint_list(hints)}
-<details class=solution><summary>{tr("Solution","Corrigé")}</summary>{code(solution)}</details>
+<details class=solution><summary>{tr("Solution","Corrigé")}</summary>{workshop_code(solution)}</details>
 <a class=lesson-next href="#tab-quiz">{tr("Take the quiz","Passer au quiz")} →</a>
 </div>'''
     errors = ''
@@ -325,6 +353,11 @@ def full_lesson(num, theory, analogy, summary, onward, workshop_rows):
 <div class=lesson-error__body><h4 class=lesson-error__title>{blocks[i]}</h4>
 <p class=lesson-error__why>{blocks[i+1]}</p></div></div>'''
     points = joined(summary)
+    if num == '0.1.3':
+        # The PDF generator treats | as a line break, including Kotlin's OR operator.
+        assert '||' in joined(theory)
+        pair = tr('&amp;&amp; and ', '&amp;&amp; et ')
+        points = points.replace(pair, pair + '|| ') if '||' not in points else points
     return [theory_html, exercise, quiz(questions, answers), errors,
             f'<div class=lesson-resume>{points}</div>{onward}']
 
@@ -426,6 +459,11 @@ def render_lesson(index, num, duration):
     assert workshop, num
     card = lesson_card(num, group, heading, duration, workshop)
     if free:
+        prereq = tr('Prerequisites', 'Prérequis') + ' — '
+        if prereq in goal:
+            goal, requirements = goal.split(prereq, 1)
+            goal = goal.rstrip()
+            theory.insert(0, (10, prereq + requirements, 22))
         action = '<a href="#tab-quiz" class="btn btn--primary">Quiz</a>'
         labels = tr(['Theory','Exercise','Quiz','Common errors','Summary'],
                     ['Théorie','Exercice','Quiz','Erreurs courantes','Résumé'])

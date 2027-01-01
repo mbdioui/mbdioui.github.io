@@ -12,6 +12,7 @@ async function checkStudy(page, links, suffix) {
     await page.goto('http://catalog.test' + url + '#tab-theory');
     const theory = page.locator('#tab-theory');
     assert.ok(await theory.locator('h3.topic').count() >= 2, url);
+    assert.equal(await theory.locator('.prereq').count(), 1, url);
     const lessonDuration = parseInt(await page.locator('.lesson-hero-meta__value').first().textContent());
     const steps = page.locator('.practice-step');
     const durations = await steps.locator('.step-time').allTextContents();
@@ -52,6 +53,35 @@ async function checkStudy(page, links, suffix) {
     }
     await page.locator('#tab-exercise .lesson-next').click();
     await page.waitForSelector('#tab-quiz:visible');
+    const questions = page.locator('#tab-quiz .quiz-question');
+    assert.equal(await questions.count(), 3);
+    for (const [i, question] of (await questions.all()).entries()) {
+      assert.equal(await question.locator('button').count(), 4);
+      assert.equal(await question.locator('[data-correct=true]').count(), 1);
+      const shouldPass = i !== 1;
+      await question.locator('[data-correct='+shouldPass+']').first().click();
+      assert.equal(await question.locator('button:disabled').count(), 4);
+      assert.equal(await question.locator('.quiz-option.is-correct').count(), 1);
+      assert.equal(await question.locator('.quiz-option.is-wrong').count(), shouldPass ? 0 : 1);
+      assert.ok((await question.locator('.quiz-explanation.is-revealed').innerText()).trim());
+    }
+    for (const tab of ['quiz', 'errors', 'resume']) {
+      if (tab !== 'quiz') await page.click('.lesson-tabs a[href="#tab-'+tab+'"]');
+      await page.waitForSelector('#tab-'+tab+':visible');
+      if (tab === 'errors') assert.equal(await page.locator('.lesson-error:visible').count(), 3);
+      assert.equal(await page.locator('.lesson-panel:visible').count(), 1);
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({width, height: 900});
+        const overflow = await page.locator('#tab-'+tab).evaluate(el =>
+          [el,...el.querySelectorAll('h4,button,p,code')].some(node => node.scrollWidth > node.clientWidth+2));
+        assert.ok(!overflow, url+' '+tab+' overflow at '+width);
+      }
+    }
+    const summary = await page.locator('.lesson-resume').innerText();
+    assert.ok(summary.trim());
+    if (url.includes('0-1-3')) assert.ok(summary.includes('||'));
+    const next = links[links.findIndex(l => l.url === url)+1];
+    assert.equal(await page.locator('#tab-resume .lesson-next').getAttribute('href'), next.url);
   }
   assert.equal(total, 66);
   console.log(suffix || 'fr', '10 lessons, 66 step timings, hints, code and layout passed');
@@ -62,6 +92,7 @@ async function check(page, suffix) {
   const cards = page.locator('.lesson-card');
   const links = await cards.evaluateAll(nodes => nodes.map(a => ({
     url: a.pathname, group: a.dataset.module,
+    duration: a.querySelector('.lesson-card__duration').textContent.trim(),
     title: a.querySelector('h3').textContent,
     lead: a.querySelector('.lesson-card__objectif').textContent,
     count: a.querySelectorAll('.outcomes li').length,
@@ -78,6 +109,11 @@ async function check(page, suffix) {
     assert.equal(item.free, i < 10);
     assert.equal(item.url.endsWith('-us.html'), !!suffix);
     const lesson = read(item.url);
+    assert.ok(lesson.includes('class=lesson-hero-meta__value>'+item.duration+'</span>'), item.url);
+    if (!item.free) {
+      assert.doesNotMatch(lesson, /class=(study|solution|starter|quiz-question|lesson-resume)|data-correct|Supports\//);
+      assert.ok(lesson.includes('/index'+suffix+'.html#contact'));
+    }
     assert.ok(lesson.includes(item.title.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')));
     assert.equal((lesson.match(/id=tab-/g) || []).length, i < 10 ? 5 : 0);
     assert.equal((lesson.match(/data-correct=true/g) || []).length, i < 10 ? 3 : 0);

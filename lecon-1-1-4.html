@@ -145,15 +145,13 @@ false</code></pre>
 <section id=tab-exercise class="lesson-panel"><div class=study>
 <h2>Terminer une tâche sans perdre son état initial</h2><p class=lesson-text>Tu prépares le modèle de données de TaskFlow pour une équipe fictive qui organise une réunion au Luxembourg. Tu dois conserver l’état initial de la tâche de préparation de la réunion, créer sa version terminée et ajouter une tâche indépendante de réservation de salle.</p>
 <p class=lesson-text>Tu livreras deux fichiers Kotlin et compareras la sortie de la console aux résultats attendus.</p>
-<details class=starter open><summary>Point de départ</summary><pre class=lesson-code><code>// Task.kt
+<details class=starter open><summary>Point de départ</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
 class Task(
     val id: Long,
     val title: String,
     val isCompleted: Boolean = false,
     val description: String? = null
-)
-
-// Main.kt
+)</code></pre><h4>Main.kt</h4><pre class=lesson-code><code>// Main.kt
 fun main() {
     val original = Task(
         id = 101L,
@@ -210,7 +208,7 @@ true</code></pre>
 <p class=lesson-text>Explique pourquoi l’original reste non terminé et pourquoi la dernière comparaison vaut <code>true</code>. Une prédiction différente du résultat permet de repérer la règle à revoir.</p>
 </section>
 <h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Compare les deux premières lignes attendues. Quelle propriété change ? Quelles sont les trois propriétés qui doivent conserver leurs valeurs initiales ?</p></details><details><summary>Indice 2</summary><p class=lesson-text>Ajoute data devant class dans <code>Task.kt</code>. Dans <code>Main.kt</code>, appelle <code>copy()</code> sur original avec un argument nommé pour l’état de la tâche. Utilise le constructeur pour la tâche indépendante.</p></details><details><summary>Indice 3</summary><p class=lesson-text>Écris <code>val</code> completed = original.copy(<code>isCompleted</code> = <code>true</code>), puis <code>val</code> another = Task(id = 102L, title = "Book room"). Pour la dernière comparaison, utilise <code>println</code>(original == original.copy()).</p></details>
-<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>// Task.kt
+<details class=solution><summary>Corrigé</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
 // 1. FR — data génère copy() et la comparaison par valeurs.
 //    EN — data generates copy() and value-based equality.
 data class Task(
@@ -218,9 +216,7 @@ data class Task(
     val title: String,
     val isCompleted: Boolean = false,
     val description: String? = null
-)
-
-// Main.kt
+)</code></pre><h4>Main.kt</h4><pre class=lesson-code><code>// Main.kt
 fun main() {
     // 2. FR — L’état initial prend la valeur par défaut false.
     //    EN — The initial state uses the default value false.

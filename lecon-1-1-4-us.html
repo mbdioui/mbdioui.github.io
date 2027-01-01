@@ -144,15 +144,13 @@ false</code></pre>
 <section id=tab-exercise class="lesson-panel"><div class=study>
 <h2>Complete a task while preserving its initial state</h2><p class=lesson-text>You are preparing the TaskFlow data model for a fictional team organizing a meeting in Luxembourg. You need to preserve the initial state of the meeting preparation task, create its completed version and add an independent room booking task.</p>
 <p class=lesson-text>You will deliver two Kotlin files and compare the console output with the expected results.</p>
-<details class=starter open><summary>Starting point</summary><pre class=lesson-code><code>// Task.kt
+<details class=starter open><summary>Starting point</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
 class Task(
     val id: Long,
     val title: String,
     val isCompleted: Boolean = false,
     val description: String? = null
-)
-
-// Main.kt
+)</code></pre><h4>Main.kt</h4><pre class=lesson-code><code>// Main.kt
 fun main() {
     val original = Task(
         id = 101L,
@@ -208,7 +206,7 @@ true</code></pre>
 <p class=lesson-text>Explain why the original remains incomplete and why the final comparison returns <code>true</code>. A prediction that differs from the result is an opportunity to identify which rule to revisit.</p>
 </section>
 <h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>Compare the first two expected lines. Which property changes? Which three properties should retain their original values?</p></details><details><summary>Hint 2</summary><p class=lesson-text>Add data before class in <code>Task.kt</code>. In <code>Main.kt</code>, call <code>copy()</code> on original with a named argument for the completion state. Use the constructor for the independent task.</p></details><details><summary>Hint 3</summary><p class=lesson-text>Write <code>val</code> completed = original.copy(<code>isCompleted</code> = <code>true</code>), followed by <code>val</code> another = Task(id = 102L, title = "Book room"). For the final comparison, use <code>println</code>(original == original.copy()).</p></details>
-<details class=solution><summary>Solution</summary><pre class=lesson-code><code>// Task.kt
+<details class=solution><summary>Solution</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
 // 1. FR — data génère copy() et la comparaison par valeurs.
 //    EN — data generates copy() and value-based equality.
 data class Task(
@@ -216,9 +214,7 @@ data class Task(
     val title: String,
     val isCompleted: Boolean = false,
     val description: String? = null
-)
-
-// Main.kt
+)</code></pre><h4>Main.kt</h4><pre class=lesson-code><code>// Main.kt
 fun main() {
     // 2. FR — L’état initial prend la valeur par défaut false.
     //    EN — The initial state uses the default value false.

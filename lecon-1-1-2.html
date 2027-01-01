@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=fr class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 1.1.2 · Syntaxe Kotlin et fonctions appliquées</title><meta name=description content="Dans le module Premiers pas Android, réutilise tes acquis en Kotlin pour écrire deux fonctions. createTask crée une tâche TaskFlow en mémoire et formatTask renvoie un libellé textuel réutilisable pour cette tâche. Dans main, affiche les libellés de deux tâches. Tu sauras déclarer des paramètres typés, utiliser une valeur par défaut et distinguer le retour d’un résultat de son affichage. Prérequis — Tu connais les variables, les types simples, les fonctions et l’affichage en console du cours 0. Tu as configuré Android Studio, le SDK et Gradle dans la leçon 1.1.1. Prépare l’environnement console Kotlin/JVM que tu as déjà utilisé avec succès au cours 0."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
+<!DOCTYPE html><html lang=fr class="formation-page sr"><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon shortcut" type=image/png href=/favicon.ea990870.png><title>Salah BDIOUI | 1.1.2 · Syntaxe Kotlin et fonctions appliquées</title><meta name=description content="Dans le module Premiers pas Android, réutilise tes acquis en Kotlin pour écrire deux fonctions. createTask crée une tâche TaskFlow en mémoire et formatTask renvoie un libellé textuel réutilisable pour cette tâche. Dans main, affiche les libellés de deux tâches. Tu sauras déclarer des paramètres typés, utiliser une valeur par défaut et distinguer le retour d’un résultat de son affichage."><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/formation.3000e8e6.css><script defer src=https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js></script><style>:root{--color-bg:#f8fafc;--color-surface:#fff;--color-text:#0f172a;--color-text-muted:#475569;--color-primary:#10b981;--color-primary-dark:#047857;--color-secondary:#0ea5e9;--color-secondary-dark:#0369a1;--color-accent:#8b5cf6;--color-border:#0f172a14;--shadow-sm:0 1px 2px 0 #0f172a0d;--shadow-md:0 4px 6px -1px #0f172a14, 0 2px 4px -2px #0f172a0a;--shadow-lg:0 10px 15px -3px #0f172a1a, 0 4px 6px -4px #0f172a0d;--shadow-xl:0 20px 25px -5px #0f172a1f, 0 8px 10px -6px #0f172a0a;--radius-sm:.8rem;--radius-md:1.2rem;--radius-lg:2rem;--radius-full:9999px;--transition-fast:.15s cubic-bezier(.4, 0, .2, 1);--transition-base:.3s cubic-bezier(.4, 0, .2, 1);--transition-slow:.5s cubic-bezier(.4, 0, .2, 1);--container:min(90%, 1200px);--header-height:7rem;--header-height-mobile:6rem}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style><link rel=stylesheet href=/taskflow.css><body>
   <input type=checkbox id=menu-toggle class=sr-only aria-hidden=true>
 
   <header class=navbar>
@@ -34,7 +34,7 @@
             Leçon 1.1.2 · Module 1.1 · Offert
           </span>
           <h1 id=lesson-hero-title class=hero__title>Syntaxe Kotlin et fonctions appliquées</h1>
-          <p class=hero__desc>Dans le module Premiers pas Android, réutilise tes acquis en Kotlin pour écrire deux fonctions. createTask crée une tâche TaskFlow en mémoire et formatTask renvoie un libellé textuel réutilisable pour cette tâche. Dans main, affiche les libellés de deux tâches. Tu sauras déclarer des paramètres typés, utiliser une valeur par défaut et distinguer le retour d’un résultat de son affichage. Prérequis — Tu connais les variables, les types simples, les fonctions et l’affichage en console du cours 0. Tu as configuré Android Studio, le SDK et Gradle dans la leçon 1.1.1. Prépare l’environnement console Kotlin/JVM que tu as déjà utilisé avec succès au cours 0.</p>
+          <p class=hero__desc>Dans le module Premiers pas Android, réutilise tes acquis en Kotlin pour écrire deux fonctions. createTask crée une tâche TaskFlow en mémoire et formatTask renvoie un libellé textuel réutilisable pour cette tâche. Dans main, affiche les libellés de deux tâches. Tu sauras déclarer des paramètres typés, utiliser une valeur par défaut et distinguer le retour d’un résultat de son affichage.</p>
           <div class=hero__actions>
             <a href=/formation.html class="btn btn--outline">
               <i class="fa fa-arrow-left" aria-hidden=true></i> Retour aux leçons
@@ -99,6 +99,8 @@
         <div class=lesson-panels>
       <section id=tab-theory class="lesson-panel is-active"><div class=study>
 <h2>Sépare les données d’une tâche du texte qui la représente à l’écran.</h2>
+<h3 class=prereq>Prérequis</h3>
+<p class=lesson-text>Tu connais les variables, les types simples, les fonctions et l’affichage en console du cours 0. Tu as configuré Android Studio, le SDK et Gradle dans la leçon 1.1.1. Prépare l’environnement console Kotlin/JVM que tu as déjà utilisé avec succès au cours 0.</p>
 <h3 class=topic><span>01</span>De l’application Android à la console Kotlin</h3>
 <p class=lesson-text>Dans la leçon 1.1.1, tu as modifié une valeur transmise à une fonction dans l’application Android. Ici, tu vas écrire des fonctions Kotlin réutilisables et examiner leurs résultats en console.</p>
 <p class=lesson-text>Utilise l’environnement console Kotlin/JVM du cours 0. JVM signifie machine virtuelle Java. Elle exécute le programme console. Selon la configuration d’Android Studio et de Gradle, le module Android app peut ne pas proposer l’exécution directe d’une fonction main en Kotlin.</p>
@@ -147,7 +149,7 @@ println(label)</code></pre>
 <section id=tab-exercise class="lesson-panel"><div class=study>
 <h2>Créer deux tâches TaskFlow et produire leurs libellés</h2><p class=lesson-text>Imagine une équipe au Luxembourg qui prépare une application bilingue de suivi des tâches. Le même identifiant de tâche doit rester reconnaissable d’un écran à l’autre. Tu vas créer deux fonctions réutilisables avec des données fictives communes aux deux versions linguistiques.</p>
 <p class=lesson-text>Chaque nouvelle tâche doit conserver les informations reçues et commencer avec l’état non terminé. Son libellé doit contenir son identifiant et son titre. Seule la fonction main affiche les libellés.</p>
-<details class=starter open><summary>Point de départ</summary><pre class=lesson-code><code>// Task.kt
+<details class=starter open><summary>Point de départ</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
 package com.example.taskflow
 
 data class Task(
@@ -155,9 +157,7 @@ data class Task(
     val title: String,
     val isCompleted: Boolean,
     val description: String? = null
-)
-
-// TaskFunctions.kt
+)</code></pre><h4>TaskFunctions.kt</h4><pre class=lesson-code><code>// TaskFunctions.kt
 package com.example.taskflow
 
 fun createTask(id: Long, title: String, description: String? = null): Task {
@@ -212,7 +212,7 @@ fun main() {
 <p class=lesson-text>Corrige la ligne concernée et relance main. Explique avec tes mots la différence entre renvoyer un texte et l’afficher.</p>
 </section>
 <h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Lis le type de retour de chaque fonction. createTask doit produire un objet Task et formatTask doit produire une chaîne <code>String</code>. Identifie les paramètres dont chacune dispose.</p></details><details><summary>Indice 2</summary><p class=lesson-text>Utilise des arguments nommés dans le constructeur de Task. Dans id = id, le nom de gauche désigne le paramètre du constructeur et celui de droite correspond au paramètre reçu par createTask. Applique le même principe à title et description.</p></details><details><summary>Indice 3</summary><p class=lesson-text>Dans createTask, utilise return Task(id = id, title = title, <code>isCompleted</code> = <code>false</code>, description = description). Dans formatTask, commence la chaîne par "#${task.id}" puis insère le séparateur et ${task.title} dans cette même chaîne. Pense à return.</p></details>
-<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>// Task.kt
+<details class=solution><summary>Corrigé</summary><h4>Task.kt</h4><pre class=lesson-code><code>// Task.kt
 package com.example.taskflow
 
 data class Task(
@@ -220,9 +220,7 @@ data class Task(
     val title: String,
     val isCompleted: Boolean,
     val description: String? = null
-)
-
-// TaskFunctions.kt
+)</code></pre><h4>TaskFunctions.kt</h4><pre class=lesson-code><code>// TaskFunctions.kt
 package com.example.taskflow
 
 // 1. FR — Transmettre les paramètres au constructeur et initialiser l’état à false.
@@ -238,8 +236,7 @@ fun createTask(id: Long, title: String, description: String? = null): Task {
     )
 }
 
-// 2. FR — Insérer l’identifiant et le titre dans le libellé, puis renvoyer le
-texte.
+// 2. FR — Insérer l’identifiant et le titre dans le libellé, puis renvoyer le texte.
 //    EN — Insert the identifier and title into the label, then return the text.
 fun formatTask(task: Task): String {
     return "#${task.id} - ${task.title}"
