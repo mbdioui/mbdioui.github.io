@@ -1,0 +1,66 @@
+0.1.1|Read the meeting task|Lire la fiche de la réunion
+0.1.1|Identify inputs, processing and output|Repérer les entrées, le traitement et la sortie
+0.1.1|Predict the new title in RenameTask.txt|Prévoir le nouveau titre dans RenameTask.txt
+0.1.1|Write the steps to complete the task|Écrire les instructions pour terminer la tâche
+0.1.1|Quiz on the task record|Quiz sur la fiche de tâche
+0.1.1|Check the trace against the output|Comparer la trace et les valeurs affichées
+0.1.2|Relate the task fields to the algorithm|Relier les champs de la tâche à l’algorithme
+0.1.2|Trace the change of status by hand|Suivre le changement d’état sur papier
+0.1.2|Run the booking example in Kotlin|Exécuter l’exemple de réservation en Kotlin
+0.1.2|Complete the declarations and output in Main.kt|Compléter les déclarations et l’affichage dans Main.kt
+0.1.2|Quiz on variables and types|Quiz sur les variables et les types
+0.1.2|Test the program and compare the output|Tester le programme et comparer les résultats
+0.1.3|Run the starter code in Main.kt|Exécuter le code de départ dans Main.kt
+0.1.3|Put the four priority rules in order|Ordonner les quatre règles de priorité
+0.1.3|Predict the results of Boolean expressions|Prévoir les résultats des expressions booléennes
+0.1.3|Trace the branches in the example|Suivre les branches de l’exemple
+0.1.3|Implement and test priority selection|Programmer et tester le choix de la priorité
+0.1.3|Quiz on conditions and priorities|Quiz sur les conditions et les priorités
+0.1.3|Check each priority against the expected result|Comparer chaque priorité au résultat attendu
+0.1.3|Restore the inputs and explain the rule order|Rétablir les entrées et expliquer l’ordre des règles
+0.2.1|Predict the value of taskCount|Prévoir la valeur de taskCount
+0.2.1|Trace each pass through the loop|Suivre chaque tour de boucle
+0.2.1|Reverse the range in Example.kt|Inverser le parcours dans Example.kt
+0.2.1|Build and test both loops|Écrire et tester les deux boucles
+0.2.1|Quiz on ranges and loops|Quiz sur les intervalles et les boucles
+0.2.1|Check the bounds and the separator|Contrôler les bornes et le séparateur
+0.2.2|Review variables and loop output|Revoir les variables et l’affichage d’une boucle
+0.2.2|Identify the inputs to remainingTasks|Repérer les entrées de remainingTasks
+0.2.2|Run the function and check its return value|Exécuter la fonction et vérifier la valeur renvoyée
+0.2.2|Write and test countCompleted|Écrire et tester countCompleted
+0.2.2|Quiz on functions and arguments|Quiz sur les fonctions et les arguments
+0.2.2|Compare the four combinations of states|Comparer les quatre combinaisons d’états
+0.2.3|Prepare the console challenge|Préparer le défi en console
+0.2.3|Plan the markers and completion count|Préparer les marqueurs et le décompte
+0.2.3|Read a task and format its label|Lire une tâche et formater son libellé
+0.2.3|Implement the two functions in Main.kt|Programmer les deux fonctions dans Main.kt
+0.2.3|Verify the list and progress total|Vérifier la liste et le bilan
+0.2.3|Quiz on lists and functions|Quiz sur les listes et les fonctions
+0.2.3|Locate the first unexpected line|Repérer la première ligne inattendue
+1.1.1|Match each Android tool to its role|Associer chaque outil Android à son rôle
+1.1.1|Create TaskFlow in Android Studio|Créer TaskFlow dans Android Studio
+1.1.1|Check SDK versions and sync Gradle|Vérifier les versions du SDK et synchroniser Gradle
+1.1.1|Locate the three project files|Repérer les trois fichiers du projet
+1.1.1|Start a virtual Pixel 6|Démarrer un Pixel 6 virtuel
+1.1.1|Launch the app on the emulator|Lancer l’application sur l’émulateur
+1.1.1|Customize the greeting and run again|Personnaliser le message et relancer l’application
+1.1.1|Check the five criteria and take the quiz|Vérifier les cinq critères et répondre au quiz
+1.1.2|Set up the Kotlin console files|Préparer les fichiers de la console Kotlin
+1.1.2|Identify the properties of Task|Repérer les propriétés de Task
+1.1.2|Try the makeLabel example|Essayer l’exemple makeLabel
+1.1.2|Implement createTask and formatTask|Programmer createTask et formatTask
+1.1.2|Quiz on Kotlin function calls|Quiz sur les appels de fonctions Kotlin
+1.1.2|Check both task labels|Vérifier les deux libellés de tâches
+1.1.3|Distinguish return from println|Distinguer return et println
+1.1.3|Predict the result of each condition|Prévoir le résultat de chaque condition
+1.1.3|Run actionLabel in Example.kt|Exécuter actionLabel dans Example.kt
+1.1.3|Implement taskStatus with when|Programmer taskStatus avec when
+1.1.3|Quiz on branch order|Quiz sur l’ordre des branches
+1.1.3|Explain the four status results|Expliquer les quatre statuts obtenus
+1.1.4|Review the title and completion fields|Revoir le titre et l’état de la tâche
+1.1.4|Match constructor arguments to properties|Relier les arguments du constructeur aux propriétés
+1.1.4|Predict what copy() preserves|Prévoir ce que conserve copy()
+1.1.4|Compare original and copied tasks|Comparer la tâche initiale et sa copie
+1.1.4|Create a completed copy and test equality|Créer une copie terminée et tester l’égalité
+1.1.4|Quiz on constructors and data classes|Quiz sur les constructeurs et les data classes
+1.1.4|Explain both comparison results|Expliquer les deux résultats de comparaison

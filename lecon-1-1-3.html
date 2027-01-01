@@ -91,26 +91,35 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prérequis — Tu sais déclarer une valeur avec val, utiliser String et Boolean, écrire une fonction avec des paramètres, renvoyer une valeur et afficher un résultat avec println. Tu as pratiqué ces notions dans la leçon 1.1.2, Syntaxe Kotlin et fonctions appliquées. Pour cette leçon, tu as besoin d’un projet console Kotlin/JVM. La JVM est la machine virtuelle Java qui exécute le programme. Le JDK est le kit de développement utilisé pour le compiler et l’exécuter.</p>
-<p class=lesson-text>1. Choisir une valeur avec if</p>
-<p class=lesson-text>Une expression produit une valeur. Une condition est une expression dont le résultat est un Boolean, soit true, soit false. Une branche est une partie du code sélectionnée selon une condition. Le contrôle de flux désigne l’ordre dans lequel le programme exécute ses instructions.</p>
-<p class=lesson-text>Prédis ce que ce code affichera. Que se passerait-il si isCompleted valait false ?</p><pre class=lesson-code><code>val isCompleted = true
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Pourquoi le statut d’une même tâche change-t-il quand on inverse deux conditions ?</h2>
+<h3 class=prereq>Prérequis</h3>
+<p class=lesson-text>Tu sais déclarer une valeur avec <code>val</code>, utiliser <code>String</code> et <code>Boolean</code>, écrire une fonction avec des paramètres, renvoyer une valeur et afficher un résultat avec <code>println</code>. Tu as pratiqué ces notions dans la leçon 1.1.2, Syntaxe Kotlin et fonctions appliquées.</p>
+<p class=lesson-text>Pour cette leçon, tu as besoin d’un projet console Kotlin/JVM. La JVM est la machine virtuelle Java qui exécute le programme. Le JDK est le kit de développement utilisé pour le compiler et l’exécuter.</p>
+<h3 class=topic><span>01</span>Choisir une valeur avec if</h3>
+<p class=lesson-text>Une expression produit une valeur. Une condition est une expression dont le résultat est un <code>Boolean</code>, soit <code>true</code>, soit <code>false</code>. Une branche est une partie du code sélectionnée selon une condition. Le contrôle de flux désigne l’ordre dans lequel le programme exécute ses instructions.</p>
+<p class=lesson-text>Prédis ce que ce code affichera. Que se passerait-il si <code>isCompleted</code> valait <code>false</code> ?</p>
+<pre class=lesson-code><code>val isCompleted = true
 val status = if (isCompleted) "DONE" else "PENDING"
-println(status)</code></pre><p class=lesson-text>Avec true, if sélectionne "DONE". Avec false, else fournit "PENDING". Lorsque tu utilises if pour produire une valeur, tu dois prévoir else pour couvrir les deux résultats possibles.</p>
-<p class=lesson-text>2. Construire une condition</p>
+println(status)</code></pre>
+<p class=lesson-text>Avec <code>true</code>, if sélectionne "DONE". Avec <code>false</code>, else fournit "PENDING". Lorsque tu utilises if pour produire une valeur, tu dois prévoir else pour couvrir les deux résultats possibles.</p>
+<h3 class=topic><span>02</span>Construire une condition</h3>
 <p class=lesson-text>L’opérateur == vérifie l’égalité. L’opérateur ! inverse une valeur booléenne. L’opérateur &amp;&amp; exige que les deux conditions soient vraies. L’opérateur || exige qu’au moins une condition soit vraie.</p>
-<p class=lesson-text>Les caractères blancs comprennent les espaces, les tabulations et les retours à la ligne. La bibliothèque standard de Kotlin fournit isBlank(). L’expression title.isBlank() renvoie true si le titre est vide ou contient uniquement des caractères blancs. Un titre comme " Read " contient des lettres, donc le résultat vaut false.</p>
-<p class=lesson-text>3. Organiser plusieurs règles avec when</p>
-<p class=lesson-text>Un when sans argument commence par when { et examine les conditions de haut en bas. Chaque flèche -&gt; sépare une condition de la valeur fournie par sa branche. La première condition vraie détermine le résultat. Kotlin ignore les branches suivantes. Le else final couvre tous les cas restants et est nécessaire lorsque cette forme de when produit une valeur.</p>
-<p class=lesson-text>TaskFlow utilise INVALID pour un titre invalide, DONE pour un travail terminé et PENDING pour un travail encore à faire. Pour cette décision, seuls title et isCompleted du modèle Task fourni en 1.1.2 sont nécessaires.</p>
-<p class=lesson-text>4. Exemple guidé dans Example.kt</p>
-<p class=lesson-text>Cette fonction choisit une action. ADD_TITLE signifie ajouter un titre, REOPEN signifie rouvrir une tâche terminée et COMPLETE signifie marquer une tâche comme terminée.</p><pre class=lesson-code><code>fun actionLabel(title: String, isCompleted: Boolean): String {
+<p class=lesson-text>Les caractères blancs comprennent les espaces, les tabulations et les retours à la ligne. La bibliothèque standard de Kotlin fournit isBlank(). L’expression title.isBlank() renvoie <code>true</code> si le titre est vide ou contient uniquement des caractères blancs.</p>
+<p class=lesson-text>Un titre comme " Read " contient des lettres, donc le résultat vaut <code>false</code>.</p>
+<h3 class=topic><span>03</span>Organiser plusieurs règles avec when</h3>
+<p class=lesson-text>Un when sans argument commence par when { et examine les conditions de haut en bas. Chaque flèche -&gt; sépare une condition de la valeur fournie par sa branche. La première condition vraie détermine le résultat. Kotlin ignore les branches suivantes.</p>
+<p class=lesson-text>Le else final couvre tous les cas restants et est nécessaire lorsque cette forme de when produit une valeur.</p>
+<p class=lesson-text>TaskFlow utilise INVALID pour un titre invalide, DONE pour un travail terminé et PENDING pour un travail encore à faire. Pour cette décision, seuls title et <code>isCompleted</code> du modèle Task fourni en 1.1.2 sont nécessaires.</p>
+<h3 class=topic><span>04</span>Exemple guidé dans Example.kt</h3>
+<p class=lesson-text>Cette fonction choisit une action. ADD_TITLE signifie ajouter un titre, REOPEN signifie rouvrir une tâche terminée et COMPLETE signifie marquer une tâche comme terminée.</p>
+<pre class=lesson-code><code>fun actionLabel(title: String, isCompleted: Boolean): String {
     return when {
         title.isBlank() -&gt; "ADD_TITLE"
         isCompleted -&gt; "REOPEN"
@@ -122,36 +131,18 @@ fun main() {
     println(actionLabel("Buy fruit", false))
     println(actionLabel("Buy fruit", true))
     println(actionLabel("   ", true))
-}</code></pre><p class=lesson-text>Avant d’exécuter l’exemple, prédis le dernier résultat. Quelles sont les deux conditions vraies pour cet appel ? Que se passerait-il si tu inversais leur ordre ?</p>
-<p class=lesson-text>Lance le main de Example.kt séparément de celui de Main.kt. Les lignes attendues sont COMPLETE, REOPEN et ADD_TITLE, dans cet ordre. Le dernier titre contient uniquement des espaces. Kotlin sélectionne ADD_TITLE dès que la première condition est satisfaite. Si isCompleted passait en premier, le même appel produirait REOPEN. L’ordre des branches traduit la priorité des règles.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>Une image pour comprendre</span><p class=lesson-text>Imagine que tu examines des fiches de travail. Tu vérifies d’abord que le titre contient autre chose que des caractères blancs. Si le titre manque, tu demandes une correction. Sinon, tu regardes si le travail est terminé ou encore à faire. Une fois la décision prise, tu passes à la fiche suivante. Les branches de when suivent ce même ordre de vérification.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Déterminer le statut d’une tâche TaskFlow</h3><p class=lesson-text>Une équipe au Luxembourg utilise TaskFlow pour préparer une liste de travail partagée. Avant d’afficher chaque tâche, l’application doit déterminer son statut. Un titre vide ou composé uniquement de caractères blancs rend la tâche invalide, même si elle est marquée comme terminée. INVALID, DONE et PENDING sont des codes techniques communs aux deux langues. Tu travailleras dans la console Kotlin avec des données fictives.</p>
-<h3 class=detail-block__title>À toi de jouer</h3><p class=lesson-text>1. Réactiver les acquis (5 min)
-Rappelle comment les fonctions de la leçon 1.1.2 recevaient des paramètres et renvoyaient du texte. Explique la différence entre return et println. Ouvre un projet console Kotlin/JVM avec un JDK configuré, distinct du module Android app. Dans son dossier de sources Kotlin, crée Example.kt et Main.kt dans le même paquet. Conserve toute déclaration package en tête de chaque fichier. Lance chaque main séparément avec l’icône d’exécution à côté de la fonction, si elle existe. Sinon, dans ta configuration d’exécution Kotlin/JVM, sélectionne ExampleKt pour Example.kt ou MainKt pour Main.kt comme classe principale. Si les fichiers déclarent un package, ajoute son nom suivi d’un point devant la classe, par exemple
-com.example.taskflow.ExampleKt. La disponibilité d’une configuration d’exécution JVM dans le module Android précédent dépend de la configuration du projet.</p>
-<p class=lesson-text>2. Explorer les expressions et les conditions (10 min)
-Lis la théorie jusqu’à la fin de la partie sur when. Prédis la valeur de status pour true et false avant de lire l’explication. Note le résultat de title.isBlank() pour "", " " et "Read notes". Compare tes réponses à la définition. Si cela t’aide, trace deux colonnes pour la condition et son résultat.</p>
-<p class=lesson-text>3. Étudier l’exemple guidé (7 min)
-Recopie l’exemple actionLabel de la théorie dans Example.kt. Avant de l’exécuter, prédis la dernière ligne et repère la première condition vraie. Lance le main de Example.kt. Explique ce qui changerait si tu inversais les deux premières branches. Essaie cette inversion, puis rétablis l’ordre initial. Si vous travaillez en binôme, prédisez chacun à votre tour un résultat et expliquez la branche sélectionnée.</p>
-<p class=lesson-text>4. Programmer taskStatus (13 min)
-Recopie le code de départ dans Main.kt et lance son main. Tu devrais obtenir quatre lignes TODO. Conserve la signature de la fonction et les quatre appels. Remplace return "TODO" par une expression when renvoyée avec return. Vérifie d’abord le titre. Renvoie "INVALID" pour un titre vide ou composé uniquement de caractères blancs. Pour un titre valide, renvoie "DONE" si isCompleted vaut true et "PENDING" sinon.</p>
-<p class=lesson-text>Critères de réussite</p>
-<p class=lesson-text>• Le programme compile et se termine sans erreur.</p>
-<p class=lesson-text>• taskStatus renvoie le résultat de when et vérifie le titre avant l’état d’avancement.</p>
-<p class=lesson-text>• La console affiche exactement quatre lignes dans cet ordre.</p>
-<p class=lesson-text>DONE</p>
-<p class=lesson-text>PENDING</p>
-<p class=lesson-text>INVALID</p>
-<p class=lesson-text>INVALID</p>
-<p class=lesson-text>• Remplace temporairement le dernier titre par "Send report" en conservant true. La dernière ligne doit devenir DONE. Rétablis le titre initial et relance le programme.</p>
-<p class=lesson-text>Défi facultatif — Si le temps le permet, réécris taskStatus avec des expressions if imbriquées en plaçant un if dans la branche else de l’autre. Vérifie que les quatre résultats restent identiques, puis rétablis la version avec when pour le rendu.</p>
-<p class=lesson-text>5. Répondre au quiz (5 min)
-Réponds individuellement aux trois questions. Pour chaque réponse, indique la condition ou la règle qui justifie ton choix.</p>
-<p class=lesson-text>6. Corriger et expliquer ton travail (5 min)
-Compare tes réponses aux explications et ton fichier Main.kt au corrigé. Commence par renvoyer directement la valeur de when. Donne ensuite la priorité à title.isBlank() pour qu’un titre invalide produise toujours INVALID. Vérifie alors isCompleted pour renvoyer DONE si la tâche est terminée et son titre valide. Enfin, else couvre les tâches valides encore à faire.</p>
-<p class=lesson-text>Le premier appel produit DONE car le titre est valide et la tâche terminée. Le deuxième produit PENDING car le titre est valide et la tâche reste à faire. Le troisième produit INVALID car le titre est vide. Le quatrième produit également INVALID car le titre contient uniquement des espaces, même si isCompleted vaut true.</p>
-<p class=lesson-text>Explique pourquoi l’inversion des deux premières branches ferait passer le quatrième résultat à DONE. Si une prédiction diffère de la sortie, utilise cet écart pour repérer la première branche inattendue. Vérifie les arguments, ajuste la condition ou sa position et relance le programme.</p>
-<span class=lesson-code-label>Point de départ</span><pre class=lesson-code><code>// Main.kt
+}</code></pre>
+<p class=lesson-text>Avant d’exécuter l’exemple, prédis le dernier résultat. Quelles sont les deux conditions vraies pour cet appel ? Que se passerait-il si tu inversais leur ordre ?</p>
+<p class=lesson-text>Lance le main de <code>Example.kt</code> séparément de celui de <code>Main.kt</code>. Les lignes attendues sont COMPLETE, REOPEN et ADD_TITLE, dans cet ordre. Le dernier titre contient uniquement des espaces. Kotlin sélectionne ADD_TITLE dès que la première condition est satisfaite.</p>
+<p class=lesson-text>Si <code>isCompleted</code> passait en premier, le même appel produirait REOPEN. L’ordre des branches traduit la priorité des règles.</p>
+<aside class=lesson-analogie><h3>Une image pour comprendre</h3><p class=lesson-text>Imagine que tu examines des fiches de travail. Tu vérifies d’abord que le titre contient autre chose que des caractères blancs. Si le titre manque, tu demandes une correction. Sinon, tu regardes si le travail est terminé ou encore à faire.</p>
+<p class=lesson-text>Une fois la décision prise, tu passes à la fiche suivante. Les branches de when suivent ce même ordre de vérification.</p></aside>
+<a class=lesson-next href="#tab-exercise">Passer à l’exercice →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Déterminer le statut d’une tâche TaskFlow</h2><p class=lesson-text>Une équipe au Luxembourg utilise TaskFlow pour préparer une liste de travail partagée. Avant d’afficher chaque tâche, l’application doit déterminer son statut. Un titre vide ou composé uniquement de caractères blancs rend la tâche invalide, même si elle est marquée comme terminée.</p>
+<p class=lesson-text>INVALID, DONE et PENDING sont des codes techniques communs aux deux langues. Tu travailleras dans la console Kotlin avec des données fictives.</p>
+<details class=starter open><summary>Point de départ</summary><pre class=lesson-code><code>// Main.kt
 fun taskStatus(title: String, isCompleted: Boolean): String {
     return "TODO"
 }
@@ -161,11 +152,53 @@ fun main() {
     println(taskStatus("Plan meeting", false))
     println(taskStatus("", false))
     println(taskStatus("   ", true))
-}</code></pre>
-<h3 class=lesson-hints__title>Indices</h3><p class=lesson-text>1. Commence par un titre valide. Entre quelles valeurs une expression if doit-elle choisir selon que isCompleted vaut true ou false ?</p>
-<p class=lesson-text>2. Utilise title.isBlank() pour reconnaître les titres vides et ceux qui contiennent uniquement des caractères blancs. Cette vérification doit passer avant celle de isCompleted.</p>
-<p class=lesson-text>3. Écris return when { ... } avec trois branches dans cet ordre. Utilise title.isBlank() pour la première, isCompleted pour la deuxième et else pour la dernière. Place le code de statut correspondant après chaque flèche -&gt;.</p>
-<details><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Déroulé de la leçon</h3><span>6 étapes · 45 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Distinguer return et println</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Rappelle comment les fonctions de la leçon 1.1.2 recevaient des paramètres et renvoyaient du texte. Explique la différence entre return et <code>println</code>. Ouvre un projet console Kotlin/JVM avec un JDK configuré, distinct du module Android app.</p>
+<p class=lesson-text>Dans son dossier de sources Kotlin, crée <code>Example.kt</code> et <code>Main.kt</code> dans le même paquet. Conserve toute déclaration package en tête de chaque fichier. Lance chaque main séparément avec l’icône d’exécution à côté de la fonction, si elle existe.</p>
+<p class=lesson-text>Sinon, dans ta configuration d’exécution Kotlin/JVM, sélectionne ExampleKt pour <code>Example.kt</code> ou MainKt pour <code>Main.kt</code> comme classe principale. Si les fichiers déclarent un package, ajoute son nom suivi d’un point devant la classe, par exemple com.example.taskflow.ExampleKt.</p>
+<p class=lesson-text>La disponibilité d’une configuration d’exécution JVM dans le module Android précédent dépend de la configuration du projet.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Prévoir le résultat de chaque condition</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Lis la théorie jusqu’à la fin de la partie sur when. Prédis la valeur de status pour <code>true</code> et <code>false</code> avant de lire l’explication. Note le résultat de title.isBlank() pour "", " " et "Read notes". Compare tes réponses à la définition.</p>
+<p class=lesson-text>Si cela t’aide, trace deux colonnes pour la condition et son résultat.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Exécuter actionLabel dans Example.kt</span><span class=step-time>7 min</span></h4>
+<p class=lesson-text>Recopie l’exemple actionLabel de la théorie dans <code>Example.kt</code>. Avant de l’exécuter, prédis la dernière ligne et repère la première condition vraie. Lance le main de <code>Example.kt</code>. Explique ce qui changerait si tu inversais les deux premières branches.</p>
+<p class=lesson-text>Essaie cette inversion, puis rétablis l’ordre initial. Si vous travaillez en binôme, prédisez chacun à votre tour un résultat et expliquez la branche sélectionnée.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Programmer taskStatus avec when</span><span class=step-time>13 min</span></h4>
+<p class=lesson-text>Recopie le code de départ dans <code>Main.kt</code> et lance son main. Tu devrais obtenir quatre lignes TODO. Conserve la signature de la fonction et les quatre appels. Remplace return "TODO" par une expression when renvoyée avec return.</p>
+<p class=lesson-text>Vérifie d’abord le titre. Renvoie "INVALID" pour un titre vide ou composé uniquement de caractères blancs. Pour un titre valide, renvoie "DONE" si <code>isCompleted</code> vaut <code>true</code> et "PENDING" sinon.</p>
+<h5>Critères de réussite</h5>
+<ul><li>Le programme compile et se termine sans erreur.</li><li><code>taskStatus</code> renvoie le résultat de when et vérifie le titre avant l’état d’avancement.</li><li>La console affiche exactement quatre lignes dans cet ordre.</li></ul>
+<h5>Résultat attendu</h5>
+<pre class=lesson-code><code>DONE
+PENDING
+INVALID
+INVALID</code></pre>
+<ul><li>Remplace temporairement le dernier titre par "Send report" en conservant <code>true</code>. La dernière ligne doit devenir DONE. Rétablis le titre initial et relance le programme.</li></ul>
+<h5>Défi facultatif</h5>
+<p class=lesson-text>Si le temps le permet, réécris <code>taskStatus</code> avec des expressions if imbriquées en plaçant un if dans la branche else de l’autre. Vérifie que les quatre résultats restent identiques, puis rétablis la version avec when pour le rendu.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Quiz sur l’ordre des branches</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Réponds individuellement aux trois questions. Pour chaque réponse, indique la condition ou la règle qui justifie ton choix.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Expliquer les quatre statuts obtenus</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare tes réponses aux explications et ton fichier <code>Main.kt</code> au corrigé. Commence par renvoyer directement la valeur de when. Donne ensuite la priorité à title.isBlank() pour qu’un titre invalide produise toujours INVALID.</p>
+<p class=lesson-text>Vérifie alors <code>isCompleted</code> pour renvoyer DONE si la tâche est terminée et son titre valide. Enfin, else couvre les tâches valides encore à faire.</p>
+<p class=lesson-text>Le premier appel produit DONE car le titre est valide et la tâche terminée. Le deuxième produit PENDING car le titre est valide et la tâche reste à faire. Le troisième produit INVALID car le titre est vide. Le quatrième produit également INVALID car le titre contient uniquement des espaces, même si <code>isCompleted</code> vaut <code>true</code>.</p>
+<p class=lesson-text>Explique pourquoi l’inversion des deux premières branches ferait passer le quatrième résultat à DONE. Si une prédiction diffère de la sortie, utilise cet écart pour repérer la première branche inattendue. Vérifie les arguments, ajuste la condition ou sa position et relance le programme.</p>
+</section>
+<h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Commence par un titre valide. Entre quelles valeurs une expression if doit-elle choisir selon que <code>isCompleted</code> vaut <code>true</code> ou <code>false</code> ?</p></details><details><summary>Indice 2</summary><p class=lesson-text>Utilise title.isBlank() pour reconnaître les titres vides et ceux qui contiennent uniquement des caractères blancs. Cette vérification doit passer avant celle de <code>isCompleted</code>.</p></details><details><summary>Indice 3</summary><p class=lesson-text>Écris return when { ... } avec trois branches dans cet ordre. Utilise title.isBlank() pour la première, <code>isCompleted</code> pour la deuxième et else pour la dernière. Place le code de statut correspondant après chaque flèche -&gt;.</p></details>
+<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
 fun taskStatus(title: String, isCompleted: Boolean): String {
     // 1. Renvoyer la valeur de when / Return the value of when
     return when {
@@ -183,7 +216,9 @@ fun main() {
     println(taskStatus("Plan meeting", false)) // PENDING
     println(taskStatus("", false))             // INVALID
     println(taskStatus("   ", true))           // INVALID
-}</code></pre></details></section>
+}</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Quelle valeur est affectée à status après l’exécution de ce code ? val isCompleted = false val status = if (isCompleted) "DONE" else "PENDING"</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

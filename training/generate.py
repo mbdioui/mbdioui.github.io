@@ -77,28 +77,199 @@ def code(rows):
     return '<pre class=lesson-code><code>' + '\n'.join(lines) + '</code></pre>'
 
 
-def prose(rows):
-    # In two guided examples the PDF switches back to body type mid-function.
+# The course uses both numbered sections and unnumbered titles on their own lines.
+# Match whole lines so an instruction referring to a heading stays intact.
+TOPICS = {
+    'Understanding a TaskFlow record', 'Comprendre une fiche TaskFlow',
+    'Reading pseudocode', 'Lire le pseudocode',
+    'Guided example — Rename a task', 'Exemple guidé — Renommer une tâche',
+    'Understanding the supplied Kotlin code', 'Comprendre le code Kotlin fourni',
+    'Moving from a range to a list', 'Passer d’un intervalle à une liste',
+    'Building text', 'Construire du texte', 'Prepare your algorithm', 'Préparer ton algorithme',
+    'Worked example', 'Exemple guidé', 'Worked example — Main.kt', 'Exemple guidé — Main.kt',
+    'Preparing the workstation before the lesson', 'Préparation du poste avant la séance',
+    'From the console to Android', 'De la console à Android',
+    'The development tools', 'Les outils de développement',
+    'Three files to locate', 'Trois fichiers à repérer',
+    'Guided reading before launch', 'Lecture guidée avant le lancement',
+    'From Android back to the Kotlin console', 'De l’application Android à la console Kotlin',
+}
+SUBHEADS = {
+    'Pseudocode', 'Guided solution', 'Résolution guidée', 'Guided explanation', 'Explication guidée',
+    'Expected output', 'Résultat attendu', 'Understanding the solution', 'Comprendre la solution',
+    'Solution walkthrough', 'Explication du corrigé', 'Observable acceptance criteria',
+    'Critères de réussite observables', 'Acceptance criteria', 'Critères de réussite',
+    'Deliverable and acceptance criteria', 'Livrable et critères de réussite',
+}
+OUTPUT = re.compile(r'\d+|---|true|false|DONE|PENDING|INVALID|HIGH|Prepare report|Prepare meeting|'
+                    r'Check totals|Buy paper|Book room|Write report|Review report|Task [12]|'
+                    r'#\d - .*|\[[x ]\] .*|2/3|Task\(id=.*\)')
+STEP = re.compile(r'^(\d+)\. (.+?) \((\d+) min\)(?: — (.*))?$')
+INLINE = re.compile(r'(?<![\w.])(?:\w+\.kt|\w+\.txt|val|var|fun|println|copy\(\)|Boolean|Int|Long|'
+                    r'String\??|isCompleted|daysRemaining|isUrgent|taskCount|taskStatus|'
+                    r'true|false|null|data class|rememberSaveable|compileSdk|minSdk)(?!\w)')
+
+
+def inline(text):
+    return INLINE.sub(r'<code>\g<0></code>', text)
+
+
+def prose_blocks(rows):
+    """Classify PDF lines before joining wrapped text. Keep code and console breaks."""
+    blocks = []
     depth = 0
-    for i, (size, value, gap) in enumerate(rows):
-        if size == 9 or depth:
+    pseudo_end = None
+    explanation = False
+    for size, raw, gap in rows:
+        t = raw.strip()
+        # Two explanatory paragraphs use the code font in the source.
+        if gap >= 19 or size != 9:
+            explanation = t.startswith(('val indicates ', 'val indique ', 'fun introduces ', 'fun introduit '))
+        if t.startswith(('fun makeLabel(', 'val sample = ', 'val label = ', 'println(label)')):
+            size = 9
+        if (size == 9 and not explanation) or depth:
             if size != 9:
-                indent = depth - int(value.startswith('}'))
-                rows[i] = (9, '    ' * indent + value.strip(), gap)
-            depth += value.count('{') - value.count('}')
-    html = ''
-    for mono, run in groupby(rows, lambda r: r[0] == 9):
-        if mono:
-            html += code(run)
+                raw = '    ' * (depth - int(t.startswith('}'))) + t
+            depth += t.count('{') - t.count('}')
+            blocks.append(('code', (size, raw, gap)))
             continue
-        paragraphs = []
-        for _, value, gap in run:
-            if not paragraphs or gap >= 19 or re.match(r'^(•|\d+\.|[A-Z]+$)', value):
-                paragraphs.append(value)
+        if t.startswith(('FUNCTION ', 'FONCTION ')):
+            pseudo_end = ('END FUNCTION', 'FIN FONCTION')
+        elif not pseudo_end and t.startswith(('IF the task', 'SI la tâche')):
+            pseudo_end = ('END IF', 'FIN SI')
+        elif t.startswith(('FOR each number', 'POUR chaque numéro')):
+            pseudo_end = ('END FOR', 'FIN POUR')
+        if pseudo_end or t in {'INPUT', 'OUTPUT', 'PROCESS', 'RenameTask.txt', 'READ Task',
+                                'READ newTitle', 'DISPLAY remaining', 'AFFICHER remaining'} or t.startswith(
+                ('OUTPUT BEFORE', 'OUTPUT AFTER', 'SET ', 'DISPLAY Task.', 'DISPLAY title',
+                 'DISPLAY isCompleted', 'remaining ←', '!isCompleted &amp;')):
+            if pseudo_end and t in pseudo_end:
+                pseudo_end = None
+            blocks.append(('pseudo', (size, t, gap)))
+            continue
+        if OUTPUT.fullmatch(t):
+            blocks.append(('output', (size, t, gap)))
+            continue
+        if t.startswith('Module 0.2 —'):
+            continue
+        if t in TOPICS or (re.match(r'^\d+\. ', t) and len(t) < 70 and not t.endswith('.')):
+            blocks.append(('topic', re.sub(r'^\d+\. ', '', t)))
+            continue
+        label, sep, body = t.partition(' — ')
+        if label in {'Prerequisites', 'Prérequis'}:
+            blocks.append(('prereq', label))
+        elif label in SUBHEADS or label.startswith(('Optional challenge', 'Défi facultatif')):
+            blocks.append(('sub', label))
+        elif sep and label in {'Worked example', 'Exemple guidé', 'Guided pseudocode example',
+                              'Exemple guidé en pseudocode'}:
+            blocks.append(('sub', label))
+        elif t.startswith(('In Kotlin, fun introduces a function declaration', 'En Kotlin, fun introduit la déclaration')):
+            blocks.append(('topic', tr('Declare a Kotlin function', 'Déclarer une fonction Kotlin')))
+            body = t
+        elif t.startswith(('Think about a meeting', 'Pense à une réunion')):
+            blocks.append(('topic', tr('Inputs, processing and output', 'Entrées, traitement et sortie')))
+            body = t
+        elif t.startswith(('In the previous lesson, you used a loop', 'Dans la leçon précédente, tu as utilisé une boucle')):
+            blocks.append(('topic', tr('Parameters and return values', 'Paramètres et valeurs de retour')))
+            body = t
+        else:
+            body = t
+        if not body:
+            continue
+        if body.startswith('• '):
+            blocks.append(('ul', body[2:]))
+        elif re.match(r'^([a-f]|[1-3])\. ', body):
+            blocks.append(('letters' if body[0].isalpha() else 'ol', body[3:]))
+        elif blocks and blocks[-1][0] in ('p', 'ul', 'ol', 'letters') and gap < 19:
+            kind, previous = blocks[-1]
+            if gap or not previous.endswith(('.', '!', '?')):
+                blocks[-1] = (kind, previous + ' ' + body)
             else:
-                paragraphs[-1] += ('' if paragraphs[-1].endswith('\n') else ' ') + value
-        html += '\n'.join(f'<p class=lesson-text>{p.strip()}</p>' for p in paragraphs)
-    return html
+                blocks.append(('p', body))
+        else:
+            blocks.append(('p', body))
+    assert not pseudo_end
+    return blocks
+
+
+def prose(rows, *, step=False):
+    html = []
+    number = 0
+    for kind, group in groupby(prose_blocks(rows), lambda block: block[0]):
+        values = [value for _, value in group]
+        if kind in ('code', 'pseudo', 'output'):
+            if kind == 'output' and (not html or not html[-1].endswith(('Expected output</h4>', 'Résultat attendu</h4>'))):
+                html.append(f'<h4>{tr("Expected output","Résultat attendu")}</h4>')
+            html.append(code(values))
+        elif kind in ('ul', 'ol', 'letters'):
+            tag = 'ul' if kind == 'ul' else 'ol'
+            attr = ' type=a' if kind == 'letters' else ''
+            items = ''.join(f'<li>{inline(v)}</li>' for v in values)
+            html.append(f'<{tag}{attr}>{items}</{tag}>')
+        elif kind == 'topic':
+            for value in values:
+                number += 1
+                html.append(f'<h3 class=topic><span>{number:02}</span>{value}</h3>')
+        elif kind == 'prereq':
+            html.extend(f'<h3 class=prereq>{v}</h3>' for v in values)
+        elif kind == 'sub':
+            html.extend(f'<h4>{v}</h4>' for v in values)
+        else:
+            for v in values:
+                # Break long PDF paragraphs at sentence boundaries, never inside code.
+                chunks = []
+                for sentence in re.split(r'(?<=[.!?]) (?=[A-ZÀÉÈ])', v):
+                    if not chunks or len(chunks[-1]) >= 215:
+                        chunks.append(sentence)
+                    else:
+                        chunks[-1] += ' ' + sentence
+                html.extend(f'<p class=lesson-text>{inline(chunk)}</p>' for chunk in chunks)
+    result = '\n'.join(html)
+    if step:
+        result = result.replace('<h4>', '<h5>').replace('</h4>', '</h5>')
+    return result
+
+
+# Display a specific action for each step while retaining the PDF timing and body.
+step_titles = {num: [] for num in public}
+with Path('training/steps.psv').open(encoding='utf-8') as file:
+    for lesson_id, en, fr in csv.reader(file, delimiter='|'):
+        step_titles[lesson_id].append((en, fr))
+
+
+def workshop_steps(rows, num):
+    tasks = []
+    for size, line, gap in rows:
+        match = STEP.match(line.strip())
+        if match:
+            index, _, duration, rest = match.groups()
+            assert int(index) == len(tasks) + 1
+            tasks.append((int(duration), []))
+            if rest:
+                tasks[-1][1].append((size, rest, 0))
+        else:
+            tasks[-1][1].append((size, line, gap))
+    total = sum(time for time, _ in tasks)
+    assert total == minutes[numbers.index(num)], num
+    assert len(tasks) == len(step_titles[num]), num
+    html = [f'<div class=practice-plan><h3>{tr("Lesson plan","Déroulé de la leçon")}</h3>'
+            f'<span>{len(tasks)} {tr("steps","étapes")} · {total} min</span></div>']
+    for i, (duration, body) in enumerate(tasks, 1):
+        assert body
+        title = escape(tr(*step_titles[num][i-1]))
+        html.append(f'''<section class=practice-step>
+<h4><span class=step-index>{i}</span><span>{title}</span><span class=step-time>{duration} min</span></h4>
+{prose(body, step=True)}
+</section>''')
+    return '\n'.join(html)
+
+
+def hint_list(rows):
+    hints = re.split(r'(?m)^[123]\. ', '\n'.join(line.strip() for _, line, _ in rows))[1:]
+    assert len(hints) == 3
+    return ''.join(f'<details><summary>{tr("Hint","Indice")} {i}</summary>'
+                   f'<p class=lesson-text>{inline(" ".join(hint.split()))}</p></details>'
+                   for i, hint in enumerate(hints, 1))
 
 
 def quiz(rows, answers):
@@ -127,13 +298,25 @@ def full_lesson(num, theory, analogy, summary, onward, workshop_rows):
     _, _, solution, answers, mistakes, _ = split(read_pdf('Formateur', num, lang), {15, 22})
     title = joined([r for r in intro if r[0] == 21])
     context = prose([r for r in intro if r[0] != 21])
-    theory_html = prose(theory) + f'''<div class=lesson-analogie>
-<span class=lesson-analogie__label>{tr("An analogy","Une image pour comprendre")}</span>{prose(analogy)}</div>'''
-    exercise = f'''<h3 class=detail-block__title>{title}</h3>{context}
-<h3 class=detail-block__title>{tr("Your turn","À toi de jouer")}</h3>{prose(instructions)}
-<span class=lesson-code-label>{tr("Starting point","Point de départ")}</span>{code(start)}
-<h3 class=lesson-hints__title>{tr("Hints","Indices")}</h3>{prose(hints)}
-<details><summary>{tr("Solution","Corrigé")}</summary>{code(solution)}</details>'''
+    # In 1.1.2 the guided example follows the analogy in the same PDF section.
+    boundary = next((i for i, (_, text, _) in enumerate(analogy)
+                     if text.startswith(('Worked example —', 'Exemple guidé —'))), len(analogy))
+    example = prose(analogy[boundary:]).replace('<h4>', '<h3>').replace('</h4>', '</h3>')
+    lead = escape(cards_by_id[num][lang.lower()])
+    theory_html = f'''<div class=study>
+<h2>{lead}</h2>
+{prose(theory)}
+<aside class=lesson-analogie><h3>{tr("An analogy","Une image pour comprendre")}</h3>{prose(analogy[:boundary])}</aside>{example}
+<a class=lesson-next href="#tab-exercise">{tr("Start the exercise","Passer à l’exercice")} →</a>
+</div>'''
+    exercise = f'''<div class=study>
+<h2>{title}</h2>{context}
+<details class=starter open><summary>{tr("Starting point","Point de départ")}</summary>{code(start)}</details>
+{workshop_steps(instructions, num)}
+<h3>{tr("Hints","Indices")}</h3>{hint_list(hints)}
+<details class=solution><summary>{tr("Solution","Corrigé")}</summary>{code(solution)}</details>
+<a class=lesson-next href="#tab-quiz">{tr("Take the quiz","Passer au quiz")} →</a>
+</div>'''
     errors = ''
     blocks = [joined(run) for _, run in groupby(mistakes, lambda r: r[0])]
     assert len(blocks) == 6
@@ -248,7 +431,7 @@ def render_lesson(index, num, duration):
                     ['Théorie','Exercice','Quiz','Erreurs courantes','Résumé'])
         links = [f'<a class="lesson-tabs__btn" href="#tab-{key}"><i class="fa fa-{icon}" aria-hidden=true></i> {name}</a>'
                  for key, icon, name in zip(tabs, icons, labels)]
-        nav = '<nav class=lesson-tabs>' + '\n'.join(links) + '</nav>'
+        nav = '<div class=study-nav><nav class=lesson-tabs>' + '\n'.join(links) + '</nav></div>'
         nxt = numbers[index+1]
         onward = f'<a class=lesson-next href="{url(nxt)}">{tr("Next lesson","Leçon suivante")} · {nxt} →</a>'
         content = full_lesson(num, theory, analogy, summary, onward, workshop_rows)

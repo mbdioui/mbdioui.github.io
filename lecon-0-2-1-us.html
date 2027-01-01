@@ -91,92 +91,118 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Module 0.2 — Logic and functions</p>
-<p class=lesson-text>Prerequisites — You can run a Kotlin console program, declare an integer with val, print a value with println and read a simple if condition. In the previous lesson, you worked with comparisons and operator precedence.</p>
-<p class=lesson-text>1. Understand repetition</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Predict which task numbers a loop will print before you run it.</h2>
+<h3 class=prereq>Prerequisites</h3>
+<p class=lesson-text>You can run a Kotlin console program, declare an integer with <code>val</code>, print a value with <code>println</code> and read a simple if condition. In the previous lesson, you worked with comparisons and operator precedence.</p>
+<h3 class=topic><span>01</span>Understand repetition</h3>
 <p class=lesson-text>A loop repeats a block of instructions. Each pass through the block is called an iteration. A for loop processes successive values in order.</p>
-<p class=lesson-text>An integer range describes consecutive integers between two limits called endpoints. In Kotlin,</p>
-<p class=lesson-text>1..3 is an ascending range that includes both endpoints. It contains 1, 2 and 3.</p>
+<p class=lesson-text>An integer range describes consecutive integers between two limits called endpoints. In Kotlin, 1..3 is an ascending range that includes both endpoints. It contains 1, 2 and 3.</p>
 <p class=lesson-text>Before reading further, write down the numbers you expect this pseudocode to print.</p>
-<p class=lesson-text>FOR each number FROM 1 TO 3 INCLUSIVE
+<pre class=lesson-code><code>FOR each number FROM 1 TO 3 INCLUSIVE
 PRINT number
-END FOR</p>
+END FOR</code></pre>
 <p class=lesson-text>The first iteration prints 1, the second prints 2 and the third prints 3. The loop then ends.</p>
-<p class=lesson-text>2. Read a Kotlin loop</p>
+<h3 class=topic><span>02</span>Read a Kotlin loop</h3>
 <p class=lesson-text>In for (taskNumber in 1..3), for introduces the loop. The keyword in associates taskNumber with each successive value of the range. Kotlin updates taskNumber automatically. The braces enclose the instructions that repeat.</p>
 <p class=lesson-text>The text --- serves as a separator between groups of output lines.</p>
-<p class=lesson-text>Worked example — Write this standalone program in Example.kt and run it separately from Main.kt.</p><pre class=lesson-code><code>fun main() {
+<h4>Worked example</h4>
+<p class=lesson-text>Write this standalone program in <code>Example.kt</code> and run it separately from <code>Main.kt</code>.</p>
+<pre class=lesson-code><code>fun main() {
     for (taskNumber in 1..3) {
         println(taskNumber)
     }
     println("---")
-}</code></pre><p class=lesson-text>Predict how many times each println statement runs. Then compare your prediction with the expected console output.</p>
-<p class=lesson-text>1
+}</code></pre>
+<p class=lesson-text>Predict how many times each <code>println</code> statement runs. Then compare your prediction with the expected console output.</p>
+<h4>Expected output</h4>
+<pre class=lesson-code><code>1
 2
 3
----
-The first println runs three times. The second comes after the closing brace of the loop and runs once.</p>
-<p class=lesson-text>3. Change direction</p>
+---</code></pre>
+<p class=lesson-text>The first <code>println</code> runs three times. The second comes after the closing brace of the loop and runs once.</p>
+<h3 class=topic><span>03</span>Change direction</h3>
 <p class=lesson-text>The expression 3 downTo 1 creates a descending sequence. It starts at 3 and decreases by 1 until it includes 1.</p>
 <p class=lesson-text>Replace 1..3 in the example with 3 downTo 1. The expected output is 3, 2, 1 and then ---, each on a separate line.</p>
 <p class=lesson-text>Now predict the result of replacing the expression with 3..1. The .. operator creates an ascending range. Starting at 3 and moving upward cannot reach 1, so the range is empty. The loop runs zero times and only --- appears.</p>
-<p class=lesson-text>4. Use a variable as an endpoint</p>
-<p class=lesson-text>With val taskCount = 3, the expression 1..taskCount visits 1, 2 and 3. The expression taskCount downTo 1 visits 3, 2 and 1.</p>
-<p class=lesson-text>Use the comparisons you already know to predict whether a sequence contains any values. The ascending range 1..taskCount is nonempty when 1 &lt;= taskCount. The descending sequence taskCount downTo 1 is nonempty when taskCount &gt;= 1.</p>
-<p class=lesson-text>For taskCount equal to 0, both comparisons are false. Neither loop prints a number. The instruction between the loops still runs once.</p>
-<p class=lesson-text>To trace a loop by hand, draw two columns labelled iteration and printed value. Fill in one row per pass. An empty sequence needs no rows.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine you need to check five folders numbered 1 to 5. You start with folder 1 and move forward one folder after each check. To put them away in reverse order, you start with folder 5 and work backward to folder 1. The loop describes the repeated action, and the range tells you which numbers to visit.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Print task numbers in both directions</h3><p class=lesson-text>You are preparing the first console version of TaskFlow. Imagine a team in Luxembourg checking the processing order of five fictional tasks before a handover. You will print their numbers in ascending and then descending order. These numbers represent positions for this exercise. You do not need to create Task objects yet.</p>
-<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Review what you know (5 min)
-Open the starter Main.kt file. Predict what println(taskCount) will print, then run the program. Recall how to compare two integers using &lt;= and &gt;=.</p>
-<p class=lesson-text>2. Explore pseudocode (10 min)
-Read the pseudocode in the theory section. Write down the value printed on each pass. Then describe the reverse sequence in pseudocode. Predict what happens when there are no tasks.</p>
-<p class=lesson-text>3. Follow the Kotlin example (10 min)
-Run Example.kt separately. Compare the output with your prediction. Replace 1..3 with 3 downTo 1, then with 3..1. Before each run, predict the numbers and the position of the separator. Explain any differences.</p>
-<p class=lesson-text>4. Complete Main.kt (20 min)
-Keep fun main() and the taskCount declaration. Replace println(taskCount) with a for loop that prints each number from 1 through taskCount inclusive, one per line. After the loop, print a single line containing ---. Add a second for loop that prints each number from taskCount down to 1 inclusive. Use taskCount as an endpoint in both loops. Do not write out the numbers individually.</p>
-<p class=lesson-text>Run the program with taskCount set to 5, then change its declaration to 2 and run it again, then to 0 and run it again. Compare each output with the criteria below. Restore taskCount to 5.</p>
-<p class=lesson-text>Observable acceptance criteria
-Your completed Main.kt contains two for loops and exactly one separator statement outside both loops.</p>
-<p class=lesson-text>With taskCount set to 5, the console prints exactly these 11 lines.
-1
-2
-3
-4
-5
----
-5
-4
-3
-2
-1</p>
-<p class=lesson-text>With taskCount set to 2, it prints exactly these five lines.
-1
-2
----
-2
-1</p>
-<p class=lesson-text>With taskCount set to 0, it prints only ---.
-Optional challenge — Predict and check the output for taskCount set to 1. You should get 1, ---, then 1 on three separate lines. Restore 5.</p>
-<p class=lesson-text>5. Complete the quiz (5 min)
-Answer the three questions individually. Justify each answer by listing the values visited or identifying the instructions inside the braces.</p>
-<p class=lesson-text>6. Review and correct your work (5 min)
-Compare your program with the commented solution. If a number is missing or appears unexpectedly, write down both endpoints and trace each pass by hand. Check the separator's position. You can compare your predictions with a partner or explain your reasoning aloud on your own. Correct any differences and repeat the relevant test. Explain why the separator still appears when taskCount is 0.</p>
-<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>// Main.kt
+<h3 class=topic><span>04</span>Use a variable as an endpoint</h3>
+<p class=lesson-text>With <code>val</code> <code>taskCount</code> = 3, the expression 1..taskCount visits 1, 2 and 3. The expression <code>taskCount</code> downTo 1 visits 3, 2 and 1.</p>
+<p class=lesson-text>Use the comparisons you already know to predict whether a sequence contains any values. The ascending range 1..taskCount is nonempty when 1 &lt;= <code>taskCount</code>. The descending sequence <code>taskCount</code> downTo 1 is nonempty when <code>taskCount</code> &gt;= 1.</p>
+<p class=lesson-text>For <code>taskCount</code> equal to 0, both comparisons are <code>false</code>. Neither loop prints a number. The instruction between the loops still runs once.</p>
+<p class=lesson-text>To trace a loop by hand, draw two columns labelled iteration and printed value. Fill in one row per pass. An empty sequence needs no rows.</p>
+<aside class=lesson-analogie><h3>An analogy</h3><p class=lesson-text>Imagine you need to check five folders numbered 1 to 5. You start with folder 1 and move forward one folder after each check. To put them away in reverse order, you start with folder 5 and work backward to folder 1.</p>
+<p class=lesson-text>The loop describes the repeated action, and the range tells you which numbers to visit.</p></aside>
+<a class=lesson-next href="#tab-exercise">Start the exercise →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Print task numbers in both directions</h2><p class=lesson-text>You are preparing the first console version of TaskFlow. Imagine a team in Luxembourg checking the processing order of five fictional tasks before a handover. You will print their numbers in ascending and then descending order.</p>
+<p class=lesson-text>These numbers represent positions for this exercise. You do not need to create Task objects yet.</p>
+<details class=starter open><summary>Starting point</summary><pre class=lesson-code><code>// Main.kt
 fun main() {
     val taskCount = 5
     println(taskCount)
-}</code></pre>
-<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. First describe both sequences in pseudocode. What is the first number in each sequence, and what is the last? Which instruction should run only once?</p>
-<p class=lesson-text>2. Use 1..taskCount to move forward and taskCount downTo 1 to move backward. Both expressions include their endpoints when traversal is possible.</p>
-<p class=lesson-text>3. Write for (taskNumber in 1..taskCount) with println(taskNumber) inside the braces. Close the loop before println("---"). Use the same structure with taskCount downTo 1 for the second loop.</p>
-<details><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Lesson plan</h3><span>6 steps · 55 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Predict the value of taskCount</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Open the starter <code>Main.kt</code> file. Predict what <code>println</code>(<code>taskCount</code>) will print, then run the program. Recall how to compare two integers using &lt;= and &gt;=.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Trace each pass through the loop</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Read the pseudocode in the theory section. Write down the value printed on each pass. Then describe the reverse sequence in pseudocode. Predict what happens when there are no tasks.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Reverse the range in Example.kt</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Run <code>Example.kt</code> separately. Compare the output with your prediction. Replace 1..3 with 3 downTo 1, then with 3..1. Before each run, predict the numbers and the position of the separator. Explain any differences.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Build and test both loops</span><span class=step-time>20 min</span></h4>
+<p class=lesson-text>Keep <code>fun</code> main() and the <code>taskCount</code> declaration. Replace <code>println</code>(<code>taskCount</code>) with a for loop that prints each number from 1 through <code>taskCount</code> inclusive, one per line. After the loop, print a single line containing ---.</p>
+<p class=lesson-text>Add a second for loop that prints each number from <code>taskCount</code> down to 1 inclusive. Use <code>taskCount</code> as an endpoint in both loops. Do not write out the numbers individually.</p>
+<p class=lesson-text>Run the program with <code>taskCount</code> set to 5, then change its declaration to 2 and run it again, then to 0 and run it again. Compare each output with the criteria below. Restore <code>taskCount</code> to 5.</p>
+<h5>Observable acceptance criteria</h5>
+<p class=lesson-text>Your completed <code>Main.kt</code> contains two for loops and exactly one separator statement outside both loops.</p>
+<p class=lesson-text>With <code>taskCount</code> set to 5, the console prints exactly these 11 lines.</p>
+<h5>Expected output</h5>
+<pre class=lesson-code><code>1
+2
+3
+4
+5
+---
+5
+4
+3
+2
+1</code></pre>
+<p class=lesson-text>With <code>taskCount</code> set to 2, it prints exactly these five lines.</p>
+<h5>Expected output</h5>
+<pre class=lesson-code><code>1
+2
+---
+2
+1</code></pre>
+<p class=lesson-text>With <code>taskCount</code> set to 0, it prints only ---.</p>
+<h5>Optional challenge</h5>
+<p class=lesson-text>Predict and check the output for <code>taskCount</code> set to 1. You should get 1, ---, then 1 on three separate lines. Restore 5.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Quiz on ranges and loops</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Answer the three questions individually. Justify each answer by listing the values visited or identifying the instructions inside the braces.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Check the bounds and the separator</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare your program with the commented solution. If a number is missing or appears unexpectedly, write down both endpoints and trace each pass by hand. Check the separator's position. You can compare your predictions with a partner or explain your reasoning aloud on your own.</p>
+<p class=lesson-text>Correct any differences and repeat the relevant test. Explain why the separator still appears when <code>taskCount</code> is 0.</p>
+</section>
+<h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>First describe both sequences in pseudocode. What is the first number in each sequence, and what is the last? Which instruction should run only once?</p></details><details><summary>Hint 2</summary><p class=lesson-text>Use 1..taskCount to move forward and <code>taskCount</code> downTo 1 to move backward. Both expressions include their endpoints when traversal is possible.</p></details><details><summary>Hint 3</summary><p class=lesson-text>Write for (taskNumber in 1..taskCount) with <code>println</code>(taskNumber) inside the braces. Close the loop before <code>println</code>("---"). Use the same structure with <code>taskCount</code> downTo 1 for the second loop.</p></details>
+<details class=solution><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
 fun main() {
     val taskCount = 5
 
@@ -200,7 +226,9 @@ fun main() {
     // Seul le séparateur est alors affiché.
     // 4. If taskCount is 0, 1..0 and 0 downTo 1 are empty.
     // Only the separator is printed in that case.
-}</code></pre></details></section>
+}</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Take the quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Which values does the loop for (n in 2..5) { println(n) } print?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

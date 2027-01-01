@@ -91,51 +91,57 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Module 0.2 — Logique et fonctions</p>
-<p class=lesson-text>Prérequis — Tu sais exécuter un programme Kotlin en console, déclarer des variables avec val et var, utiliser des valeurs de types Int, String et Boolean, écrire une condition if, parcourir un intervalle avec une boucle et afficher une valeur avec println.</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Isole un calcul de main pour le réutiliser avec différents états de tâches.</h2>
+<h3 class=prereq>Prérequis</h3>
+<p class=lesson-text>Tu sais exécuter un programme Kotlin en console, déclarer des variables avec <code>val</code> et <code>var</code>, utiliser des valeurs de types <code>Int</code>, <code>String</code> et <code>Boolean</code>, écrire une condition if, parcourir un intervalle avec une boucle et afficher une valeur avec <code>println</code>.</p>
+<h3 class=topic><span>01</span>Paramètres et valeurs de retour</h3>
 <p class=lesson-text>Dans la leçon précédente, tu as utilisé une boucle pour répéter des instructions sur des numéros de tâches successifs. Tu vas maintenant donner un nom à un calcul pour le réutiliser avec différentes entrées.</p>
-<p class=lesson-text>Une fonction regroupe des instructions sous un nom. Appeler une fonction consiste à lui demander d’exécuter ces instructions. Un paramètre est une entrée nommée dans la déclaration de la fonction. Un argument est une valeur fournie lors de l’appel. La valeur de retour est le résultat transmis au code qui a appelé la fonction. Le mot-clé return termine l’appel en cours et transmet ce résultat.</p>
-<p class=lesson-text>Exemple guidé en pseudocode — Calcule le nombre de tâches restantes à partir du total et du nombre de tâches déjà terminées. On suppose que les deux nombres sont positifs ou nuls et que le nombre de tâches terminées ne dépasse pas le total.</p>
-<p class=lesson-text>FONCTION remainingTasks(total, completed)
+<p class=lesson-text>Une fonction regroupe des instructions sous un nom. Appeler une fonction consiste à lui demander d’exécuter ces instructions. Un paramètre est une entrée nommée dans la déclaration de la fonction. Un argument est une valeur fournie lors de l’appel.</p>
+<p class=lesson-text>La valeur de retour est le résultat transmis au code qui a appelé la fonction. Le mot-clé return termine l’appel en cours et transmet ce résultat.</p>
+<h4>Exemple guidé en pseudocode</h4>
+<p class=lesson-text>Calcule le nombre de tâches restantes à partir du total et du nombre de tâches déjà terminées. On suppose que les deux nombres sont positifs ou nuls et que le nombre de tâches terminées ne dépasse pas le total.</p>
+<pre class=lesson-code><code>FONCTION remainingTasks(total, completed)
 RENVOYER total - completed
-FIN FONCTION</p>
-<p class=lesson-text>remaining ← remainingTasks(5, 2)
-AFFICHER remaining</p>
+FIN FONCTION
+
+remaining ← remainingTasks(5, 2)
+AFFICHER remaining</code></pre>
 <p class=lesson-text>Avant de poursuivre, repère les deux arguments et prévois l’affichage.</p>
 <p class=lesson-text>Le paramètre total reçoit 5 et completed reçoit 2. La fonction renvoie 5 - 2, soit 3. La variable remaining reçoit 3, puis le programme l’affiche.</p>
-<p class=lesson-text>En Kotlin, fun introduit la déclaration d’une fonction. La ligne de déclaration indique le nom de la fonction, ses paramètres et, ici, son type de retour. Chaque paramètre possède un nom suivi de deux-points et de son type. Le mot Int placé après la parenthèse fermante indique que la fonction renvoie un entier. Les accolades délimitent les instructions qui constituent le corps de la fonction.</p>
-<p class=lesson-text>Exécute cet exemple autonome dans Example.kt, séparément de l’exercice.</p><pre class=lesson-code><code>fun remainingTasks(total: Int, completed: Int): Int {
+<h3 class=topic><span>02</span>Déclarer une fonction Kotlin</h3>
+<p class=lesson-text>En Kotlin, <code>fun</code> introduit la déclaration d’une fonction. La ligne de déclaration indique le nom de la fonction, ses paramètres et, ici, son type de retour. Chaque paramètre possède un nom suivi de deux-points et de son type.</p>
+<p class=lesson-text>Le mot <code>Int</code> placé après la parenthèse fermante indique que la fonction renvoie un entier. Les accolades délimitent les instructions qui constituent le corps de la fonction.</p>
+<p class=lesson-text>Exécute cet exemple autonome dans <code>Example.kt</code>, séparément de l’exercice.</p>
+<pre class=lesson-code><code>fun remainingTasks(total: Int, completed: Int): Int {
     return total - completed
 }
 fun main() {
     val remaining = remainingTasks(5, 2)
     println(remaining)
     println(remainingTasks(8, 3))
-}</code></pre><p class=lesson-text>Prévois la deuxième ligne avant d’exécuter l’exemple. La sortie attendue est 3 puis 5 sur deux lignes distinctes. Le premier appel enregistre le résultat dans remaining. Le second transmet directement son résultat à println. Les deux appels réutilisent le même calcul.</p>
-<p class=lesson-text>TaskFlow utilise un identifiant de tâche nommé id de type Long, un entier sur 64 bits. Le titre title est de type String, qui contient du texte. L’état isCompleted est de type Boolean, avec true pour une tâche terminée et false pour une tâche à faire. La description facultative description est de type String?. Le point d’interrogation autorise du texte ou null, qui représente une valeur absente. Pour cet exercice, tu as uniquement besoin de deux titres et de deux états booléens dans des variables séparées. Tu n’as pas besoin de définir un type Task.</p>
-<p class=lesson-text>Pour préparer le prochain défi, retiens qu’une liste est une collection ordonnée de valeurs qui peut contenir des doublons. Dans for (status in listOf(true, false)), listOf crée une liste et status prend la valeur true au premier passage, puis false au second. La boucle suit le même principe que les boucles sur les intervalles de la leçon précédente. L’exercice actuel utilise deux conditions indépendantes.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>Une image pour comprendre</span><p class=lesson-text>Imagine deux bureaux avec exactement un dossier sur chacun. Chaque dossier est terminé ou non. Tu demandes à un collègue de compter les dossiers terminés. Les deux emplacements réservés aux états sur la fiche de consignes sont les paramètres. Les états que tu communiques sont les arguments. Le nombre que ton collègue te remet est la valeur de retour. Tu peux l’afficher ou l’utiliser dans un autre calcul.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Compter les tâches terminées dans TaskFlow</h3><p class=lesson-text>Dans ce scénario professionnel fictif, une équipe au Luxembourg utilise la console de TaskFlow pour suivre deux tâches quotidiennes, Task 1 et Task 2. Le programme de départ affiche leurs titres, mais countCompleted renvoie toujours 0. Tu dois faire en sorte que le compteur reflète les états réels des deux tâches.</p>
-<h3 class=detail-block__title>À toi de jouer</h3><p class=lesson-text>1. Rappel (5 min) — Rappelle la différence entre val et var. Prévois ce qu’affiche for (n in 1..2) { println(n) }. Explique comment une condition if permet de vérifier si une tâche est terminée.</p>
-<p class=lesson-text>2. Pseudocode (10 min) — Lis l’exemple remainingTasks dans la théorie. Repère les deux paramètres et les arguments fournis lors de l’appel. Calcule le résultat à la main, puis prévois celui de remainingTasks(8, 3).</p>
-<p class=lesson-text>3. Exemple guidé en Kotlin (10 min) — Exécute Example.kt séparément. Compare la sortie à tes prévisions. Repère le type de retour, l’instruction qui renvoie le résultat et les instructions qui l’affichent. Modifie un argument et prévois le nouveau résultat avant de relancer le programme.</p>
-<p class=lesson-text>4. Exercice pratique (20 min) — Conserve séparément ta solution de la leçon 0.2.1. Pour cet exercice, utilise un nouveau fichier Main.kt contenant le code de départ ci-dessous. a. Exécute le programme de départ. Observe Task 1, Task 2 et 0 sur trois lignes distinctes. b. Décris en pseudocode comment compter les valeurs vraies parmi deux états booléens. c. Masque le code de départ et réécris de mémoire la déclaration de countCompleted et son appel dans main. Compare-les au code de départ et corrige les types ou l’ordre des arguments si nécessaire.
-d. Remplace le retour provisoire return 0 par un compteur entier initialisé à 0. Examine chaque paramètre avec une condition if indépendante. Ajoute 1 pour chaque valeur true. e. Renvoie le compteur après les deux conditions. Conserve toutes les instructions d’affichage dans main.
-f. Modifie temporairement les deux états dans main pour vérifier les quatre combinaisons. Rétablis true et false à la fin.</p>
-<p class=lesson-text>Critères de réussite — Les valeurs initiales produisent exactement trois lignes dans cet ordre. Task 1
-Task 2
-1</p>
-<p class=lesson-text>Les titres restent identiques à chaque essai. La dernière ligne vaut 0 pour (false, false), 1 pour (true, false), 1 pour (false, true) et 2 pour (true, true). La fonction accepte deux valeurs Boolean, renvoie un Int et ne produit aucun affichage elle-même.</p>
-<p class=lesson-text>Défi facultatif si tu termines en avance — Écris une fonction distincte nommée countCompletedThree qui reçoit trois valeurs Boolean et renvoie un Int. Vérifie que trois valeurs true donnent 3 et que trois valeurs false donnent 0. Rétablis les états true et false, puis vérifie que la console affiche uniquement Task 1, Task 2 et 1 sur trois lignes distinctes, dans cet ordre.</p>
-<p class=lesson-text>5. Quiz (5 min) — Réponds individuellement aux trois questions. Justifie tes choix à partir de la déclaration de la fonction, des arguments et des valeurs du compteur.</p>
-<p class=lesson-text>6. Correction commentée (5 min) — Compare tes quatre résultats avec un binôme ou vérifie-les individuellement. Explique pourquoi remplacer le deuxième if par else if change le résultat pour (true, true). Si un résultat diffère, suis la valeur du compteur après chaque condition, consulte le corrigé et réessaie. Un résultat inattendu t’aide à repérer l’instruction à revoir.</p>
-<span class=lesson-code-label>Point de départ</span><pre class=lesson-code><code>// Main.kt
+}</code></pre>
+<p class=lesson-text>Prévois la deuxième ligne avant d’exécuter l’exemple. La sortie attendue est 3 puis 5 sur deux lignes distinctes. Le premier appel enregistre le résultat dans remaining. Le second transmet directement son résultat à <code>println</code>.</p>
+<p class=lesson-text>Les deux appels réutilisent le même calcul.</p>
+<p class=lesson-text>TaskFlow utilise un identifiant de tâche nommé id de type <code>Long</code>, un entier sur 64 bits. Le titre title est de type <code>String</code>, qui contient du texte. L’état <code>isCompleted</code> est de type <code>Boolean</code>, avec <code>true</code> pour une tâche terminée et <code>false</code> pour une tâche à faire.</p>
+<p class=lesson-text>La description facultative description est de type <code>String?</code>. Le point d’interrogation autorise du texte ou <code>null</code>, qui représente une valeur absente. Pour cet exercice, tu as uniquement besoin de deux titres et de deux états booléens dans des variables séparées.</p>
+<p class=lesson-text>Tu n’as pas besoin de définir un type Task.</p>
+<p class=lesson-text>Pour préparer le prochain défi, retiens qu’une liste est une collection ordonnée de valeurs qui peut contenir des doublons. Dans for (status in listOf(<code>true</code>, <code>false</code>)), listOf crée une liste et status prend la valeur <code>true</code> au premier passage, puis <code>false</code> au second.</p>
+<p class=lesson-text>La boucle suit le même principe que les boucles sur les intervalles de la leçon précédente. L’exercice actuel utilise deux conditions indépendantes.</p>
+<aside class=lesson-analogie><h3>Une image pour comprendre</h3><p class=lesson-text>Imagine deux bureaux avec exactement un dossier sur chacun. Chaque dossier est terminé ou non. Tu demandes à un collègue de compter les dossiers terminés. Les deux emplacements réservés aux états sur la fiche de consignes sont les paramètres.</p>
+<p class=lesson-text>Les états que tu communiques sont les arguments. Le nombre que ton collègue te remet est la valeur de retour. Tu peux l’afficher ou l’utiliser dans un autre calcul.</p></aside>
+<a class=lesson-next href="#tab-exercise">Passer à l’exercice →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Compter les tâches terminées dans TaskFlow</h2><p class=lesson-text>Dans ce scénario professionnel fictif, une équipe au Luxembourg utilise la console de TaskFlow pour suivre deux tâches quotidiennes, Task 1 et Task 2. Le programme de départ affiche leurs titres, mais countCompleted renvoie toujours 0.</p>
+<p class=lesson-text>Tu dois faire en sorte que le compteur reflète les états réels des deux tâches.</p>
+<details class=starter open><summary>Point de départ</summary><pre class=lesson-code><code>// Main.kt
 fun countCompleted(firstCompleted: Boolean, secondCompleted: Boolean): Int {
     return 0
 }
@@ -149,11 +155,45 @@ fun main() {
     println(firstTitle)
     println(secondTitle)
     println(countCompleted(firstCompleted, secondCompleted))
-}</code></pre>
-<h3 class=lesson-hints__title>Indices</h3><p class=lesson-text>1. Combien de tâches as-tu comptées avant d’examiner le premier état ? Que doit-il se passer chaque fois que tu rencontres true ?</p>
-<p class=lesson-text>2. Déclare var count = 0. Utilise deux blocs if indépendants pour que les deux tâches puissent contribuer au compteur.</p>
-<p class=lesson-text>3. Écris count = count + 1 dans if (firstCompleted), puis dans if (secondCompleted). Place return count après l’accolade fermante du deuxième bloc.</p>
-<details><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Déroulé de la leçon</h3><span>6 étapes · 55 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Revoir les variables et l’affichage d’une boucle</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Rappelle la différence entre <code>val</code> et <code>var</code>. Prévois ce qu’affiche for (n in 1..2) { <code>println</code>(n) }. Explique comment une condition if permet de vérifier si une tâche est terminée.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Repérer les entrées de remainingTasks</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Lis l’exemple remainingTasks dans la théorie. Repère les deux paramètres et les arguments fournis lors de l’appel. Calcule le résultat à la main, puis prévois celui de remainingTasks(8, 3).</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Exécuter la fonction et vérifier la valeur renvoyée</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Exécute <code>Example.kt</code> séparément. Compare la sortie à tes prévisions. Repère le type de retour, l’instruction qui renvoie le résultat et les instructions qui l’affichent. Modifie un argument et prévois le nouveau résultat avant de relancer le programme.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Écrire et tester countCompleted</span><span class=step-time>20 min</span></h4>
+<p class=lesson-text>Conserve séparément ta solution de la leçon 0.2.1. Pour cet exercice, utilise un nouveau fichier <code>Main.kt</code> contenant le code de départ ci-dessous.</p>
+<ol type=a><li>Exécute le programme de départ. Observe Task 1, Task 2 et 0 sur trois lignes distinctes.</li><li>Décris en pseudocode comment compter les valeurs vraies parmi deux états booléens.</li><li>Masque le code de départ et réécris de mémoire la déclaration de countCompleted et son appel dans main. Compare-les au code de départ et corrige les types ou l’ordre des arguments si nécessaire.</li><li>Remplace le retour provisoire return 0 par un compteur entier initialisé à 0. Examine chaque paramètre avec une condition if indépendante. Ajoute 1 pour chaque valeur <code>true</code>.</li><li>Renvoie le compteur après les deux conditions. Conserve toutes les instructions d’affichage dans main.</li><li>Modifie temporairement les deux états dans main pour vérifier les quatre combinaisons. Rétablis <code>true</code> et <code>false</code> à la fin.</li></ol>
+<h5>Critères de réussite</h5>
+<p class=lesson-text>Les valeurs initiales produisent exactement trois lignes dans cet ordre.</p>
+<h5>Résultat attendu</h5>
+<pre class=lesson-code><code>Task 1
+Task 2
+1</code></pre>
+<p class=lesson-text>Les titres restent identiques à chaque essai. La dernière ligne vaut 0 pour (<code>false</code>, <code>false</code>), 1 pour (<code>true</code>, <code>false</code>), 1 pour (<code>false</code>, <code>true</code>) et 2 pour (<code>true</code>, <code>true</code>). La fonction accepte deux valeurs <code>Boolean</code>, renvoie un <code>Int</code> et ne produit aucun affichage elle-même.</p>
+<h5>Défi facultatif si tu termines en avance</h5>
+<p class=lesson-text>Écris une fonction distincte nommée countCompletedThree qui reçoit trois valeurs <code>Boolean</code> et renvoie un <code>Int</code>. Vérifie que trois valeurs <code>true</code> donnent 3 et que trois valeurs <code>false</code> donnent 0. Rétablis les états <code>true</code> et <code>false</code>, puis vérifie que la console affiche uniquement Task 1, Task 2 et 1 sur trois lignes distinctes, dans cet ordre.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Quiz sur les fonctions et les arguments</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Réponds individuellement aux trois questions. Justifie tes choix à partir de la déclaration de la fonction, des arguments et des valeurs du compteur.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Comparer les quatre combinaisons d’états</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare tes quatre résultats avec un binôme ou vérifie-les individuellement. Explique pourquoi remplacer le deuxième if par else if change le résultat pour (<code>true</code>, <code>true</code>). Si un résultat diffère, suis la valeur du compteur après chaque condition, consulte le corrigé et réessaie.</p>
+<p class=lesson-text>Un résultat inattendu t’aide à repérer l’instruction à revoir.</p>
+</section>
+<h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Combien de tâches as-tu comptées avant d’examiner le premier état ? Que doit-il se passer chaque fois que tu rencontres <code>true</code> ?</p></details><details><summary>Indice 2</summary><p class=lesson-text>Déclare <code>var</code> count = 0. Utilise deux blocs if indépendants pour que les deux tâches puissent contribuer au compteur.</p></details><details><summary>Indice 3</summary><p class=lesson-text>Écris count = count + 1 dans if (firstCompleted), puis dans if (secondCompleted). Place return count après l’accolade fermante du deuxième bloc.</p></details>
+<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
 /*
 FR — Pseudocode
 FONCTION countCompleted(firstCompleted, secondCompleted)
@@ -231,7 +271,9 @@ EN — Expected results for all four combinations
 (true, false)  → 1
 (false, true)  → 1
 (true, true)   → 2
-*/</code></pre></details></section>
+*/</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Dans fun remainingTasks(total: Int, completed: Int): Int, que représente completed ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

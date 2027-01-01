@@ -6,6 +6,57 @@ const path = require('node:path');
 const root = path.resolve('dist/site');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
+async function checkStudy(page, links, suffix) {
+  let total = 0;
+  for (const {url} of links.filter(l => l.free)) {
+    await page.goto('http://catalog.test' + url + '#tab-theory');
+    const theory = page.locator('#tab-theory');
+    assert.ok(await theory.locator('h3.topic').count() >= 2, url);
+    const lessonDuration = parseInt(await page.locator('.lesson-hero-meta__value').first().textContent());
+    const steps = page.locator('.practice-step');
+    const durations = await steps.locator('.step-time').allTextContents();
+    assert.equal(durations.reduce((sum, t) => sum + parseInt(t), 0), lessonDuration, url);
+    total += durations.length;
+    const blocks = await page.locator('.study pre code').allTextContents();
+    for (const block of blocks) {
+      assert.equal(block.split('{').length, block.split('}').length, url + ' incomplete snippet');
+    }
+    for (const tab of ['theory', 'exercise']) {
+      if (tab === 'exercise') {
+        await theory.locator('.lesson-next').click();
+        await page.waitForSelector('#tab-exercise:visible');
+        const details = page.locator('#tab-exercise details');
+        assert.equal(await details.count(), 5);
+        assert.equal(await page.locator('details[open]').count(), 1);
+        for (const summary of await page.locator('details:not(.starter) summary').all()) {
+          await summary.click();
+        }
+        assert.equal(await page.locator('details[open]').count(), 5);
+      }
+      for (const width of [320, 390, 1280]) {
+        await page.setViewportSize({width, height: 900});
+        const issue = await page.locator('#tab-'+tab+' .study').evaluate(panel => {
+          return [panel, ...panel.querySelectorAll('h2,h3,h4,h5,li,p,pre,details,summary,.step-time')].find(
+            el => el.scrollWidth > el.clientWidth + 2 || el.getBoundingClientRect().right > innerWidth + 1
+          )?.textContent.slice(0,100);
+        });
+        assert.ok(!issue, url + ' ' + tab + ' ' + width + ' ' + issue);
+        if (process.env.QA_DIR && url.includes('1-1-4') && width !== 320) {
+          const target = tab === 'theory' ? '#tab-theory' : '.practice-plan';
+          await page.locator(target).evaluate(el => {
+            scrollBy({top:el.getBoundingClientRect().top-165,behavior:'instant'});
+          });
+          await page.screenshot({path:path.join(process.env.QA_DIR,tab+suffix+width+'.png')});
+        }
+      }
+    }
+    await page.locator('#tab-exercise .lesson-next').click();
+    await page.waitForSelector('#tab-quiz:visible');
+  }
+  assert.equal(total, 66);
+  console.log(suffix || 'fr', '10 lessons, 66 step timings, hints, code and layout passed');
+}
+
 async function check(page, suffix) {
   await page.goto('http://catalog.test/formation' + suffix + '.html');
   const cards = page.locator('.lesson-card');
@@ -69,6 +120,7 @@ async function check(page, suffix) {
   await page.goto('http://catalog.test/formation' + suffix + '.html');
   await cards.nth(10).click();
   await page.waitForSelector('.formation-access:visible');
+  await checkStudy(page, links, suffix);
   console.log(suffix || 'fr', '62 cards, 18 filters, 5 widths, public and private navigation passed');
 }
 

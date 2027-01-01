@@ -91,76 +91,55 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prérequis — Aucun. Il s’agit de la première leçon du parcours. Tu peux t’appuyer sur ton expérience des consignes du quotidien. Aucune expérience en programmation ni aucun logiciel de développement ne sont nécessaires.</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Quand tu termines une tâche, quelles données changent et que doit voir l’utilisateur ?</h2>
+<h3 class=prereq>Prérequis</h3>
+<p class=lesson-text>Aucun. Il s’agit de la première leçon du parcours. Tu peux t’appuyer sur ton expérience des consignes du quotidien. Aucune expérience en programmation ni aucun logiciel de développement ne sont nécessaires.</p>
+<h3 class=topic><span>01</span>Entrées, traitement et sortie</h3>
 <p class=lesson-text>Pense à une réunion que tu pourrais organiser. De quelles informations aurais-tu besoin avant de commencer ? Que vérifierais-tu pour confirmer que les préparatifs sont terminés ?</p>
 <p class=lesson-text>Un algorithme est une suite d’instructions précises disposées dans un ordre qui permet d’obtenir un résultat. Trois questions t’aident à le décrire.</p>
-<p class=lesson-text>• Entrées (INPUT) — De quelles informations disposes-tu au départ ?</p>
-<p class=lesson-text>• Traitement (PROCESS) — Quelle action effectues-tu sur ces informations ?</p>
-<p class=lesson-text>• Sortie (OUTPUT) — Quel résultat souhaites-tu présenter ?</p>
+<ul><li>Entrées (INPUT) — De quelles informations disposes-tu au départ ?</li><li>Traitement (PROCESS) — Quelle action effectues-tu sur ces informations ?</li><li>Sortie (OUTPUT) — Quel résultat souhaites-tu présenter ?</li></ul>
 <p class=lesson-text>Le pseudocode permet d’écrire des instructions avec des mots simples sans apprendre les règles d’un langage de programmation. Tu peux suivre chaque instruction à la main.</p>
-<p class=lesson-text>Comprendre une fiche TaskFlow</p>
+<h3 class=topic><span>02</span>Comprendre une fiche TaskFlow</h3>
 <p class=lesson-text>Task représente une fiche de tâche. Chaque information nommée de cette fiche s’appelle un champ.</p>
-<p class=lesson-text>• id est un nombre entier qui identifie la tâche.</p>
-<p class=lesson-text>• title est le texte qui donne son titre.</p>
-<p class=lesson-text>• isCompleted indique si la tâche est terminée. true signifie terminée et false signifie non terminée.</p>
-<p class=lesson-text>• description est un texte complémentaire facultatif. Il peut être absent.</p>
+<ul><li>id est un nombre entier qui identifie la tâche.</li><li>title est le texte qui donne son titre.</li><li><code>isCompleted</code> indique si la tâche est terminée. <code>true</code> signifie terminée et <code>false</code> signifie non terminée.</li><li>description est un texte complémentaire facultatif. Il peut être absent.</li></ul>
 <p class=lesson-text>Le point permet de désigner un champ de la fiche. Task.title désigne le titre et Task.isCompleted désigne l’état. Dans les données de départ, le signe égal associe un champ à sa valeur. Les guillemets délimitent les textes et disparaissent lors de leur affichage.</p>
-<p class=lesson-text>Lire le pseudocode</p>
-<p class=lesson-text>• READ lit une information fournie.</p>
-<p class=lesson-text>• SET … TO attribue une valeur à un champ.</p>
-<p class=lesson-text>• DISPLAY affiche la valeur actuelle sur une nouvelle ligne.</p>
+<h3 class=topic><span>03</span>Lire le pseudocode</h3>
+<ul><li>READ lit une information fournie.</li><li>SET … TO attribue une valeur à un champ.</li><li>DISPLAY affiche la valeur actuelle sur une nouvelle ligne.</li></ul>
 <p class=lesson-text>Lire ou afficher un champ conserve sa valeur. Pour vérifier ce qui se passe, note les valeurs des champs après chaque instruction. Cette suite de notes s’appelle une trace. Écris les lignes affichées à part pour comparer le contenu de la fiche avec ce que voit la personne qui utilise l’application.</p>
 <p class=lesson-text>Avant de poursuivre, choisis un champ et décris ce que tu devrais faire pour le modifier. Quelle instruction te permettrait de vérifier sa nouvelle valeur ?</p>
-<p class=lesson-text>Exemple guidé — Renommer une tâche</p>
-<p class=lesson-text>La tâche 102 porte le titre « Buy supplies ». Son état vaut false et sa description est absente. Une entrée distincte appelée newTitle contient le texte « Buy paper ». L’objectif est de remplacer le titre actuel et d’afficher le nouveau.</p>
-<p class=lesson-text>RenameTask.txt</p>
-<p class=lesson-text>INPUT
+<h3 class=topic><span>04</span>Exemple guidé — Renommer une tâche</h3>
+<p class=lesson-text>La tâche 102 porte le titre « Buy supplies ». Son état vaut <code>false</code> et sa description est absente. Une entrée distincte appelée newTitle contient le texte « Buy paper ». L’objectif est de remplacer le titre actuel et d’afficher le nouveau.</p>
+<pre class=lesson-code><code>RenameTask.txt
+
+INPUT
 READ Task
-READ newTitle</p>
-<p class=lesson-text>PROCESS
-SET Task.title TO newTitle</p>
-<p class=lesson-text>OUTPUT
-DISPLAY Task.title</p>
+READ newTitle
+
+PROCESS
+SET Task.title TO newTitle
+
+OUTPUT
+DISPLAY Task.title</code></pre>
 <p class=lesson-text>Fais une pause ici. Note ta prédiction avant de lire la résolution guidée.</p>
-<p class=lesson-text>Résolution guidée</p>
-<p class=lesson-text>1. READ Task te donne la fiche dont le titre est « Buy supplies ». READ newTitle te donne le texte de remplacement « Buy paper ».</p>
-<p class=lesson-text>2. SET Task.title TO newTitle remplace le titre actuel par le texte fourni.</p>
-<p class=lesson-text>3. DISPLAY Task.title lit le champ mis à jour et affiche une ligne.</p>
-<p class=lesson-text>Résultat attendu</p>
-<p class=lesson-text>Buy paper</p>
-<p class=lesson-text>L’identifiant reste 102, l’état reste false et la description reste absente. Si ta prédiction diffère, repère la première instruction où ta trace et l’explication divergent. Tu disposes ainsi d’une étape précise à reprendre.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>Une image pour comprendre</span><p class=lesson-text>Imagine que tu prépares un café filtre. L’eau et le café moulu sont les entrées. Le chauffage de l’eau et son passage à travers le café moulu constituent le traitement. Le café obtenu dans la tasse est la sortie. Tu peux décrire ces trois étapes avant de choisir une cafetière.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Marquer une tâche comme terminée</h3><p class=lesson-text>Dans ce scénario fictif, une équipe multilingue au Luxembourg utilise TaskFlow pour coordonner les préparatifs d’une réunion. La tâche « Prepare meeting » vient d’être terminée. L’équipe souhaite voir son titre suivi de la confirmation de son nouvel état. La fiche fournie contient toutes les informations nécessaires. Les deux versions linguistiques utilisent les mêmes textes en anglais.</p>
-<h3 class=detail-block__title>À toi de jouer</h3><p class=lesson-text>1. Découvrir la demande (5 min)
-Lis le scénario de la réunion et la fiche de départ. Décris avec tes propres mots ce que tu sais au départ, ce qui doit changer et ce que l’équipe souhaite voir.</p>
-<p class=lesson-text>2. Repérer les trois étapes (10 min)
-Lis la théorie jusqu’au titre « Exemple guidé — Renommer une tâche ». Arrête-toi à ce titre. Lis l’analogie du café et identifie les entrées, le traitement et la sortie d’une autre activité familière. Explique ensuite le rôle de chacun des quatre champs de la fiche de départ.</p>
-<p class=lesson-text>3. Prédire et vérifier un résultat (8 min)
-Lis le scénario de l’exemple guidé et le pseudocode de RenameTask.txt. Arrête-toi avant « Résolution guidée ». Note le titre que tu penses voir apparaître. Déroule les instructions à la main et relève le titre avant et après le traitement. Repère les trois champs qui restent identiques. Lis maintenant la résolution guidée et compare-la à ta prédiction.</p>
-<p class=lesson-text>4. Écrire ton algorithme (12 min)
-Recopie TaskFlow_Start.txt sur papier ou dans un éditeur de texte. Remplace chaque point d’interrogation par une ou plusieurs instructions. Dans INPUT, lis la fiche fournie. Dans PROCESS, marque la tâche comme terminée. Dans OUTPUT, affiche son titre, puis son nouvel état sur une ligne distincte.
-Déroule les instructions à la main. Note les valeurs des quatre champs après chaque instruction et écris séparément les lignes de sortie. Utilise les trois indices dans l’ordre si nécessaire. Défi facultatif — Recommence avec isCompleted déjà à true. Prédis la sortie et vérifie-la sans ajouter d’instruction. Essaie ensuite le scénario initial avec une description absente.</p>
-<p class=lesson-text>5. Répondre au quiz (5 min)
-Réponds individuellement aux trois questions. Pour chaque réponse, repère le champ ou l’instruction qui justifie ton choix.</p>
-<p class=lesson-text>6. Relire et corriger ton travail (5 min)
-Compare ton pseudocode, ta trace et ta sortie à TaskFlow_Solution.txt. Travaille en autonomie ou en binôme. En binôme, lisez à tour de rôle une instruction et expliquez son effet sur la fiche. Si tu repères un écart, reviens à la première instruction où il apparaît, corrige-la et réessaie. Tu peux reprendre ton travail autant de fois que nécessaire.</p>
-<p class=lesson-text>Livrable et critères de réussite</p>
-<p class=lesson-text>• Présente ton pseudocode complété, une trace des quatre champs et les deux lignes de sortie.</p>
-<p class=lesson-text>• INPUT, PROCESS et OUTPUT apparaissent dans cet ordre.</p>
-<p class=lesson-text>• READ Task lit la fiche fournie dont l’identifiant est 101.</p>
-<p class=lesson-text>• Dans le scénario initial, seul isCompleted passe de false à true.</p>
-<p class=lesson-text>• L’identifiant reste 101, le titre reste « Prepare meeting » et la description reste « Print agenda ».</p>
-<p class=lesson-text>• Les deux instructions DISPLAY lisent des champs de la fiche.</p>
-<p class=lesson-text>• La sortie comporte exactement ces deux lignes dans cet ordre</p>
-<p class=lesson-text>Prepare meeting
-true</p>
-<span class=lesson-code-label>Point de départ</span><pre class=lesson-code><code>TaskFlow_Start.txt
+<h4>Résolution guidée</h4>
+<ol><li>READ Task te donne la fiche dont le titre est « Buy supplies ». READ newTitle te donne le texte de remplacement « Buy paper ».</li><li>SET Task.title TO newTitle remplace le titre actuel par le texte fourni.</li><li>DISPLAY Task.title lit le champ mis à jour et affiche une ligne.</li></ol>
+<h4>Résultat attendu</h4>
+<pre class=lesson-code><code>Buy paper</code></pre>
+<p class=lesson-text>L’identifiant reste 102, l’état reste <code>false</code> et la description reste absente. Si ta prédiction diffère, repère la première instruction où ta trace et l’explication divergent. Tu disposes ainsi d’une étape précise à reprendre.</p>
+<aside class=lesson-analogie><h3>Une image pour comprendre</h3><p class=lesson-text>Imagine que tu prépares un café filtre. L’eau et le café moulu sont les entrées. Le chauffage de l’eau et son passage à travers le café moulu constituent le traitement. Le café obtenu dans la tasse est la sortie. Tu peux décrire ces trois étapes avant de choisir une cafetière.</p></aside>
+<a class=lesson-next href="#tab-exercise">Passer à l’exercice →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Marquer une tâche comme terminée</h2><p class=lesson-text>Dans ce scénario fictif, une équipe multilingue au Luxembourg utilise TaskFlow pour coordonner les préparatifs d’une réunion. La tâche « Prepare meeting » vient d’être terminée. L’équipe souhaite voir son titre suivi de la confirmation de son nouvel état.</p>
+<p class=lesson-text>La fiche fournie contient toutes les informations nécessaires. Les deux versions linguistiques utilisent les mêmes textes en anglais.</p>
+<details class=starter open><summary>Point de départ</summary><pre class=lesson-code><code>TaskFlow_Start.txt
 
 Task
   id = 101
@@ -175,11 +154,45 @@ PROCESS
   ?
 
 OUTPUT
-  ?</code></pre>
-<h3 class=lesson-hints__title>Indices</h3><p class=lesson-text>1. Observe les quatre champs de la fiche de départ. Lequel indique si la tâche est terminée ? Quels sont les trois champs qui doivent rester identiques ?</p>
-<p class=lesson-text>2. Commence par READ Task dans INPUT. Dans PROCESS, utilise SET … TO pour modifier Task.isCompleted. Quelle valeur signifie que la tâche est terminée ?</p>
-<p class=lesson-text>3. Écris SET Task.isCompleted TO true dans PROCESS. Dans OUTPUT, écris DISPLAY Task.title puis DISPLAY Task.isCompleted à la ligne suivante.</p>
-<details><summary>Corrigé</summary><pre class=lesson-code><code>TaskFlow_Solution.txt
+  ?</code></pre></details>
+<div class=practice-plan><h3>Déroulé de la leçon</h3><span>6 étapes · 45 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Lire la fiche de la réunion</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Lis le scénario de la réunion et la fiche de départ. Décris avec tes propres mots ce que tu sais au départ, ce qui doit changer et ce que l’équipe souhaite voir.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Repérer les entrées, le traitement et la sortie</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Lis la théorie jusqu’au titre « Exemple guidé — Renommer une tâche ». Arrête-toi à ce titre. Lis l’analogie du café et identifie les entrées, le traitement et la sortie d’une autre activité familière. Explique ensuite le rôle de chacun des quatre champs de la fiche de départ.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Prévoir le nouveau titre dans RenameTask.txt</span><span class=step-time>8 min</span></h4>
+<p class=lesson-text>Lis le scénario de l’exemple guidé et le pseudocode de <code>RenameTask.txt</code>. Arrête-toi avant « Résolution guidée ». Note le titre que tu penses voir apparaître. Déroule les instructions à la main et relève le titre avant et après le traitement.</p>
+<p class=lesson-text>Repère les trois champs qui restent identiques. Lis maintenant la résolution guidée et compare-la à ta prédiction.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Écrire les instructions pour terminer la tâche</span><span class=step-time>12 min</span></h4>
+<p class=lesson-text>Recopie <code>TaskFlow_Start.txt</code> sur papier ou dans un éditeur de texte. Remplace chaque point d’interrogation par une ou plusieurs instructions. Dans INPUT, lis la fiche fournie. Dans PROCESS, marque la tâche comme terminée.</p>
+<p class=lesson-text>Dans OUTPUT, affiche son titre, puis son nouvel état sur une ligne distincte. Déroule les instructions à la main. Note les valeurs des quatre champs après chaque instruction et écris séparément les lignes de sortie.</p>
+<p class=lesson-text>Utilise les trois indices dans l’ordre si nécessaire.</p>
+<h5>Défi facultatif</h5>
+<p class=lesson-text>Recommence avec <code>isCompleted</code> déjà à <code>true</code>. Prédis la sortie et vérifie-la sans ajouter d’instruction. Essaie ensuite le scénario initial avec une description absente.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Quiz sur la fiche de tâche</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Réponds individuellement aux trois questions. Pour chaque réponse, repère le champ ou l’instruction qui justifie ton choix.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Comparer la trace et les valeurs affichées</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare ton pseudocode, ta trace et ta sortie à <code>TaskFlow_Solution.txt</code>. Travaille en autonomie ou en binôme. En binôme, lisez à tour de rôle une instruction et expliquez son effet sur la fiche. Si tu repères un écart, reviens à la première instruction où il apparaît, corrige-la et réessaie.</p>
+<p class=lesson-text>Tu peux reprendre ton travail autant de fois que nécessaire.</p>
+<h5>Livrable et critères de réussite</h5>
+<ul><li>Présente ton pseudocode complété, une trace des quatre champs et les deux lignes de sortie.</li><li>INPUT, PROCESS et OUTPUT apparaissent dans cet ordre.</li><li>READ Task lit la fiche fournie dont l’identifiant est 101.</li><li>Dans le scénario initial, seul <code>isCompleted</code> passe de <code>false</code> à <code>true</code>.</li><li>L’identifiant reste 101, le titre reste « Prepare meeting » et la description reste « Print agenda ».</li><li>Les deux instructions DISPLAY lisent des champs de la fiche.</li><li>La sortie comporte exactement ces deux lignes dans cet ordre</li></ul>
+<h5>Résultat attendu</h5>
+<pre class=lesson-code><code>Prepare meeting
+true</code></pre>
+</section>
+<h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Observe les quatre champs de la fiche de départ. Lequel indique si la tâche est terminée ? Quels sont les trois champs qui doivent rester identiques ?</p></details><details><summary>Indice 2</summary><p class=lesson-text>Commence par READ Task dans INPUT. Dans PROCESS, utilise SET … TO pour modifier Task.isCompleted. Quelle valeur signifie que la tâche est terminée ?</p></details><details><summary>Indice 3</summary><p class=lesson-text>Écris SET Task.isCompleted TO <code>true</code> dans PROCESS. Dans OUTPUT, écris DISPLAY Task.title puis DISPLAY Task.isCompleted à la ligne suivante.</p></details>
+<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>TaskFlow_Solution.txt
 
 Task
   id = 101
@@ -230,7 +243,9 @@ instruction ne modifie ni n’affiche ce champ.
 EN — If isCompleted is already true, assigning true keeps that value. Both output
 lines stay the same. In the original scenario without a description, the
 description field remains absent and the output stays the same because no
-instruction changes or displays that field.</code></pre></details></section>
+instruction changes or displays that field.</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Quelle est l’entrée de l’algorithme dans l’exercice de la réunion ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

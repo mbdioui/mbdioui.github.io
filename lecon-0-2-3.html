@@ -91,41 +91,43 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Module 0.2 — Logique et fonctions</p>
-<p class=lesson-text>Prérequis
-Tu sais déclarer des variables avec val et var, utiliser Int, String et Boolean, écrire une condition if, parcourir un intervalle avec une boucle et définir une fonction avec des paramètres et une valeur de retour. Tu sais exécuter un programme Kotlin en console.</p>
-<p class=lesson-text>Dans la leçon précédente, tu as compté deux états de réalisation stockés dans des variables séparées. Comment appliquer la même règle à trois tâches sans écrire une condition différente pour chacune ? Commence par prédire le nombre de tâches terminées pour true, false, true.</p>
-<p class=lesson-text>Comprendre le code Kotlin fourni
-La déclaration data class Task fournit un modèle qui regroupe les informations d’une tâche. Tu étudieras la définition de cette classe dans la leçon 1.1.4. Pour le moment, conserve sa déclaration telle quelle.</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Construis un bilan de la journée directement dans la console Kotlin.</h2>
+<h3 class=prereq>Prérequis</h3>
+<p class=lesson-text>Tu sais déclarer des variables avec <code>val</code> et <code>var</code>, utiliser <code>Int</code>, <code>String</code> et <code>Boolean</code>, écrire une condition if, parcourir un intervalle avec une boucle et définir une fonction avec des paramètres et une valeur de retour. Tu sais exécuter un programme Kotlin en console.</p>
+<p class=lesson-text>Dans la leçon précédente, tu as compté deux états de réalisation stockés dans des variables séparées. Comment appliquer la même règle à trois tâches sans écrire une condition différente pour chacune ? Commence par prédire le nombre de tâches terminées pour <code>true</code>, <code>false</code>, <code>true</code>.</p>
+<h3 class=topic><span>01</span>Comprendre le code Kotlin fourni</h3>
+<p class=lesson-text>La déclaration <code>data class</code> Task fournit un modèle qui regroupe les informations d’une tâche. Tu étudieras la définition de cette classe dans la leçon 1.1.4. Pour le moment, conserve sa déclaration telle quelle.</p>
 <p class=lesson-text>Chaque information nommée est appelée une propriété.</p>
-<p class=lesson-text>• id est un identifiant de type Long, un type entier. Le L de 1L indique un Long.</p>
-<p class=lesson-text>• title est un texte de type String.</p>
-<p class=lesson-text>• isCompleted est un booléen. true signifie que la tâche est terminée et false qu’elle reste à faire.</p>
-<p class=lesson-text>• description est un texte facultatif. String? accepte du texte ou null, qui indique une description absente. La valeur par défaut est null, ce qui permet d’omettre la description lors de la création d’une tâche.</p>
-<p class=lesson-text>Le point permet de lire une propriété. Pour Task(4L, "Plan", false) enregistré dans une variable appelée task, task.title donne "Plan" et task.isCompleted donne false.</p>
-<p class=lesson-text>Passer d’un intervalle à une liste
-Une liste est une collection ordonnée d’éléments. List&lt;Task&gt; désigne une liste dont les éléments sont des tâches. L’appel fourni listOf(...) regroupe les trois tâches dans l’ordre indiqué. L’expression tasks.size donne leur nombre total. L’expression emptyList&lt;Task&gt;() crée une liste vide de tâches dont la taille vaut zéro. Tu étudieras les collections plus en détail dans la leçon 1.2.2.</p>
-<p class=lesson-text>Dans une boucle comme for (number in 1..3), number prend les valeurs 1, 2 et 3. Dans for (task in tasks), task représente chaque tâche à tour de rôle. Chaque passage dans la boucle s’appelle une itération. Avec les données fournies, la première itération traite Read, la deuxième Write et la troisième Review. Une liste vide entraîne zéro itération.</p>
-<p class=lesson-text>Construire du texte
-Dans une chaîne de caractères Kotlin, $ insère la valeur d’une variable et ${...} insère le résultat d’une expression. Si marker contient "[ ]" et task.title contient "Plan", la chaîne "$marker ${task.title}" produit "[ ] Plan". L’espace entre les deux valeurs insérées fait partie du texte.</p>
+<ul><li>id est un identifiant de type <code>Long</code>, un type entier. Le L de 1L indique un <code>Long</code>.</li><li>title est un texte de type <code>String</code>.</li><li><code>isCompleted</code> est un booléen. <code>true</code> signifie que la tâche est terminée et <code>false</code> qu’elle reste à faire.</li><li>description est un texte facultatif. <code>String?</code> accepte du texte ou <code>null</code>, qui indique une description absente. La valeur par défaut est <code>null</code>, ce qui permet d’omettre la description lors de la création d’une tâche.</li></ul>
+<p class=lesson-text>Le point permet de lire une propriété. Pour Task(4L, "Plan", <code>false</code>) enregistré dans une variable appelée task, task.title donne "Plan" et task.isCompleted donne <code>false</code>.</p>
+<h3 class=topic><span>02</span>Passer d’un intervalle à une liste</h3>
+<p class=lesson-text>Une liste est une collection ordonnée d’éléments. List&lt;Task&gt; désigne une liste dont les éléments sont des tâches. L’appel fourni listOf(...) regroupe les trois tâches dans l’ordre indiqué. L’expression tasks.size donne leur nombre total.</p>
+<p class=lesson-text>L’expression emptyList&lt;Task&gt;() crée une liste vide de tâches dont la taille vaut zéro. Tu étudieras les collections plus en détail dans la leçon 1.2.2.</p>
+<p class=lesson-text>Dans une boucle comme for (number in 1..3), number prend les valeurs 1, 2 et 3. Dans for (task in tasks), task représente chaque tâche à tour de rôle. Chaque passage dans la boucle s’appelle une itération. Avec les données fournies, la première itération traite Read, la deuxième Write et la troisième Review.</p>
+<p class=lesson-text>Une liste vide entraîne zéro itération.</p>
+<h3 class=topic><span>03</span>Construire du texte</h3>
+<p class=lesson-text>Dans une chaîne de caractères Kotlin, $ insère la valeur d’une variable et ${...} insère le résultat d’une expression. Si marker contient "[ ]" et task.title contient "Plan", la chaîne "$marker ${task.title}" produit "[ ] Plan".</p>
+<p class=lesson-text>L’espace entre les deux valeurs insérées fait partie du texte.</p>
 <p class=lesson-text>Dans "${countCompleted(tasks)}/${tasks.size}", la barre oblique est un caractère qui sépare deux valeurs. Aucune division n’est effectuée, ce qui permet d’afficher 0/0 pour une liste vide.</p>
-<p class=lesson-text>Préparer ton algorithme
-Écris tes propres étapes avant de les comparer à ce pseudocode.</p>
-<p class=lesson-text>FONCTION formater(tâche)
+<h3 class=topic><span>04</span>Préparer ton algorithme</h3>
+<p class=lesson-text>Écris tes propres étapes avant de les comparer à ce pseudocode.</p>
+<pre class=lesson-code><code>FONCTION formater(tâche)
 SI la tâche est terminée ALORS
-choisir la marque « [x] »</p>
-<p class=lesson-text>SINON
+choisir la marque « [x] »
+SINON
 choisir la marque « [ ] »
 FIN SI
 RENVOYER la marque, une espace et le titre
-FIN FONCTION</p>
-<p class=lesson-text>FONCTION compter(tâches)
+FIN FONCTION
+
+FONCTION compter(tâches)
 initialiser le compteur à zéro
 POUR CHAQUE tâche dans les tâches
 SI la tâche est terminée ALORS
@@ -133,37 +135,24 @@ ajouter un au compteur
 FIN SI
 FIN POUR
 RENVOYER le compteur
-FIN FONCTION</p>
-<p class=lesson-text>Exemple guidé
-Prends Task(4L, "Plan", false). Prédis la marque avant de lire la ligne suivante.</p><pre class=lesson-code><code>val marker = if (task.isCompleted) "[x]" else "[ ]"</code></pre><p class=lesson-text>Ici, if produit une valeur qui est enregistrée dans marker. La condition est fausse, donc la marque choisie est "[ ]". L’instruction return "$marker ${task.title}" renvoie "[ ] Plan".</p>
-<p class=lesson-text>Pour les états false, true, true, commence avec un compteur à 0. Masque le résultat suivant et note la valeur du compteur après chaque passage. Les valeurs successives sont 0, 1 et 2. La fonction renvoie 2 après la boucle et main affiche 2/3.</p>
-<p class=lesson-text>Comprendre la solution
-D’abord, main parcourt la liste. Pour chaque tâche, main appelle formatTask, qui choisit la marque et renvoie le libellé complet sous forme de String. main affiche aussitôt ce libellé. Après cette boucle, main appelle countCompleted, qui crée un seul compteur de type Int avant de parcourir la liste à son tour. Chaque état true augmente ce compteur d’une unité. Une fois la boucle terminée, return transmet le résultat final à main. Enfin, main affiche le bilan en associant le nombre de tâches terminées à tasks.size. Le même calcul fonctionne en l’absence de tâches.</p>
-<p class=lesson-text>Le code fourni utilise la bibliothèque standard de Kotlin et ne nécessite aucun import supplémentaire ni aucune dépendance externe.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>Une image pour comprendre</span><p class=lesson-text>Imagine que tu relis une liste de travail sur papier. Dessine une case devant chaque titre et coche les tâches terminées. Sur une ligne séparée, trace un trait pour chaque case cochée. À la fin, compare le nombre de traits au nombre total de tâches de la liste. Les deux fonctions reproduisent ces deux gestes.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Afficher la liste du jour et son bilan</h3><p class=lesson-text>Imagine que tu prépares une passation quotidienne pour une équipe basée au Luxembourg. Ta première version console de TaskFlow utilise trois tâches fictives. Le programme de départ affiche leurs titres et un bilan de 0/3. Tu dois rendre l’état de chaque tâche visible et calculer le bilan réel. Utilise uniquement les données fictives fournies.</p>
-<h3 class=detail-block__title>À toi de jouer</h3><p class=lesson-text>1. Découvrir le défi (5 min)
-Conserve séparément ta solution de la leçon 0.2.2. Pour ce défi, utilise un nouveau fichier Main.kt contenant le code de départ fourni et exécute-le dans ton environnement Kotlin console. Reprends uniquement la logique de comptage de la leçon précédente, cette fois avec une liste de tâches. Repère les deux fonctions à compléter. Le programme initial doit afficher Read, Write, Review et 0/3 sur des lignes séparées.</p>
-<p class=lesson-text>2. Préparer le pseudocode (10 min)
-Écris les étapes nécessaires pour choisir une marque et compter les tâches terminées. Identifie les entrées et la valeur de retour de chaque fonction. Compare ta démarche au pseudocode de la partie théorique.</p>
-<p class=lesson-text>3. Suivre l’exemple guidé (10 min)
-Utilise le guide des notations Kotlin pour retrouver le titre et l’état de Task(4L, "Plan", false). Prédis son libellé. Suis sur papier la valeur du compteur pour false, true, true. En binôme, une personne peut prédire les valeurs et l’autre expliquer chaque changement. Inversez ensuite les rôles avec les données initiales. Tu peux aussi remplir les deux rôles en autonomie.</p>
-<p class=lesson-text>4. Compléter Main.kt (25 min)
-Conserve le modèle Task et la fonction main fournis. Dans formatTask, choisis la marque selon isCompleted. Renvoie la marque suivie d’une espace et du titre. Laisse la description de côté. Dans countCompleted, initialise un compteur avant la boucle, parcours chaque tâche et ajoute une unité uniquement si la tâche est terminée. Renvoie le compteur après la boucle. Conserve tous les affichages dans main. Utilise progressivement les indices si nécessaire.</p>
-<p class=lesson-text>5. Vérifier les résultats (10 min)
-Exécute le programme complété. Avec les données initiales, la console doit afficher exactement ces quatre lignes dans cet ordre.
-[x] Read
-[ ] Write
-[x] Review
-2/3</p>
-<p class=lesson-text>Vérifie que Draft est absent et qu’aucun titre ni total n’est écrit en dur dans les deux fonctions. Passe temporairement l’état de Write à true. Sa ligne doit devenir « [x] Write » et le bilan doit devenir 3/3. Passe les trois états à false et vérifie que tu obtiens trois cases vides et 0/3. Remplace la déclaration complète de la liste par val tasks = emptyList&lt;Task&gt;(). Cette instruction crée une liste sans aucune tâche. Seul 0/0 doit apparaître. Rétablis les données initiales.</p>
-<p class=lesson-text>Défi facultatif si tu as du temps pendant cette étape — Ajoute une fonction
-remainingTasks(total: Int, completed: Int): Int qui soustrait le nombre de tâches terminées du total. Appelle-la depuis main avec tasks.size et countCompleted(tasks). Affiche le résultat sur une ligne supplémentaire. Tu dois obtenir 1 avec les données initiales et 0 avec la liste vide. Retire cet affichage supplémentaire avant de vérifier à nouveau les quatre lignes demandées.</p>
-<p class=lesson-text>6. Répondre au quiz (5 min)
-Réponds individuellement aux trois questions. Justifie tes réponses à partir de l’état, de la position de return et du nombre de tâches.</p>
-<p class=lesson-text>7. Relire et corriger ton travail (5 min)
-Compare chaque ligne à la sortie attendue. Un écart te donne un point de départ pour chercher la cause. Si les marques diffèrent, revois formatTask. Si seul le bilan diffère, suis la valeur du compteur après chaque passage. Compare ton code à la solution, corrige les écarts qui modifient le résultat et relance le programme. Explique pourquoi return count se trouve après la boucle. Remets Main.kt avec les données initiales et les quatre lignes de sortie demandées.</p>
-<span class=lesson-code-label>Point de départ</span><pre class=lesson-code><code>// Main.kt
+FIN FONCTION</code></pre>
+<h3 class=topic><span>05</span>Exemple guidé</h3>
+<p class=lesson-text>Prends Task(4L, "Plan", <code>false</code>). Prédis la marque avant de lire la ligne suivante.</p>
+<pre class=lesson-code><code>val marker = if (task.isCompleted) "[x]" else "[ ]"</code></pre>
+<p class=lesson-text>Ici, if produit une valeur qui est enregistrée dans marker. La condition est fausse, donc la marque choisie est "[ ]". L’instruction return "$marker ${task.title}" renvoie "[ ] Plan".</p>
+<p class=lesson-text>Pour les états <code>false</code>, <code>true</code>, <code>true</code>, commence avec un compteur à 0. Masque le résultat suivant et note la valeur du compteur après chaque passage. Les valeurs successives sont 0, 1 et 2. La fonction renvoie 2 après la boucle et main affiche 2/3.</p>
+<h4>Comprendre la solution</h4>
+<p class=lesson-text>D’abord, main parcourt la liste. Pour chaque tâche, main appelle formatTask, qui choisit la marque et renvoie le libellé complet sous forme de <code>String</code>. main affiche aussitôt ce libellé. Après cette boucle, main appelle countCompleted, qui crée un seul compteur de type <code>Int</code> avant de parcourir la liste à son tour.</p>
+<p class=lesson-text>Chaque état <code>true</code> augmente ce compteur d’une unité. Une fois la boucle terminée, return transmet le résultat final à main. Enfin, main affiche le bilan en associant le nombre de tâches terminées à tasks.size. Le même calcul fonctionne en l’absence de tâches.</p>
+<p class=lesson-text>Le code fourni utilise la bibliothèque standard de Kotlin et ne nécessite aucun import supplémentaire ni aucune dépendance externe.</p>
+<aside class=lesson-analogie><h3>Une image pour comprendre</h3><p class=lesson-text>Imagine que tu relis une liste de travail sur papier. Dessine une case devant chaque titre et coche les tâches terminées. Sur une ligne séparée, trace un trait pour chaque case cochée. À la fin, compare le nombre de traits au nombre total de tâches de la liste.</p>
+<p class=lesson-text>Les deux fonctions reproduisent ces deux gestes.</p></aside>
+<a class=lesson-next href="#tab-exercise">Passer à l’exercice →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Afficher la liste du jour et son bilan</h2><p class=lesson-text>Imagine que tu prépares une passation quotidienne pour une équipe basée au Luxembourg. Ta première version console de TaskFlow utilise trois tâches fictives. Le programme de départ affiche leurs titres et un bilan de 0/3.</p>
+<p class=lesson-text>Tu dois rendre l’état de chaque tâche visible et calculer le bilan réel. Utilise uniquement les données fictives fournies.</p>
+<details class=starter open><summary>Point de départ</summary><pre class=lesson-code><code>// Main.kt
 data class Task(
     val id: Long,
     val title: String,
@@ -191,11 +180,52 @@ fun main() {
     }
 
     println("${countCompleted(tasks)}/${tasks.size}")
-}</code></pre>
-<h3 class=lesson-hints__title>Indices</h3><p class=lesson-text>1. Sépare les deux questions. Quelle marque correspond à une tâche donnée ? Combien de tâches ont isCompleted égal à true ?</p>
-<p class=lesson-text>2. Dans formatTask, stocke le résultat de if dans une variable marker. Dans countCompleted, déclare var count = 0 avant la boucle pour conserver le total entre les passages. Réutilise la structure de boucle fournie dans main.</p>
-<p class=lesson-text>3. Utilise val marker = if (task.isCompleted) "[x]" else "[ ]", puis return "$marker ${task.title}". Dans for (task in tasks), écris if (task.isCompleted) { count = count + 1 }. Place return count après l’accolade qui ferme la boucle.</p>
-<details><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Déroulé de la leçon</h3><span>7 étapes · 70 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Préparer le défi en console</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Conserve séparément ta solution de la leçon 0.2.2. Pour ce défi, utilise un nouveau fichier <code>Main.kt</code> contenant le code de départ fourni et exécute-le dans ton environnement Kotlin console. Reprends uniquement la logique de comptage de la leçon précédente, cette fois avec une liste de tâches.</p>
+<p class=lesson-text>Repère les deux fonctions à compléter. Le programme initial doit afficher Read, Write, Review et 0/3 sur des lignes séparées.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Préparer les marqueurs et le décompte</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Écris les étapes nécessaires pour choisir une marque et compter les tâches terminées. Identifie les entrées et la valeur de retour de chaque fonction. Compare ta démarche au pseudocode de la partie théorique.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Lire une tâche et formater son libellé</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Utilise le guide des notations Kotlin pour retrouver le titre et l’état de Task(4L, "Plan", <code>false</code>). Prédis son libellé. Suis sur papier la valeur du compteur pour <code>false</code>, <code>true</code>, <code>true</code>. En binôme, une personne peut prédire les valeurs et l’autre expliquer chaque changement.</p>
+<p class=lesson-text>Inversez ensuite les rôles avec les données initiales. Tu peux aussi remplir les deux rôles en autonomie.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Programmer les deux fonctions dans Main.kt</span><span class=step-time>25 min</span></h4>
+<p class=lesson-text>Conserve le modèle Task et la fonction main fournis. Dans formatTask, choisis la marque selon <code>isCompleted</code>. Renvoie la marque suivie d’une espace et du titre. Laisse la description de côté. Dans countCompleted, initialise un compteur avant la boucle, parcours chaque tâche et ajoute une unité uniquement si la tâche est terminée.</p>
+<p class=lesson-text>Renvoie le compteur après la boucle. Conserve tous les affichages dans main. Utilise progressivement les indices si nécessaire.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Vérifier la liste et le bilan</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Exécute le programme complété. Avec les données initiales, la console doit afficher exactement ces quatre lignes dans cet ordre.</p>
+<h5>Résultat attendu</h5>
+<pre class=lesson-code><code>[x] Read
+[ ] Write
+[x] Review
+2/3</code></pre>
+<p class=lesson-text>Vérifie que Draft est absent et qu’aucun titre ni total n’est écrit en dur dans les deux fonctions. Passe temporairement l’état de Write à <code>true</code>. Sa ligne doit devenir « [x] Write » et le bilan doit devenir 3/3. Passe les trois états à <code>false</code> et vérifie que tu obtiens trois cases vides et 0/3.</p>
+<p class=lesson-text>Remplace la déclaration complète de la liste par <code>val</code> tasks = emptyList&lt;Task&gt;(). Cette instruction crée une liste sans aucune tâche. Seul 0/0 doit apparaître. Rétablis les données initiales.</p>
+<h5>Défi facultatif si tu as du temps pendant cette étape</h5>
+<p class=lesson-text>Ajoute une fonction remainingTasks(total: <code>Int</code>, completed: <code>Int</code>): <code>Int</code> qui soustrait le nombre de tâches terminées du total. Appelle-la depuis main avec tasks.size et countCompleted(tasks). Affiche le résultat sur une ligne supplémentaire.</p>
+<p class=lesson-text>Tu dois obtenir 1 avec les données initiales et 0 avec la liste vide. Retire cet affichage supplémentaire avant de vérifier à nouveau les quatre lignes demandées.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Quiz sur les listes et les fonctions</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Réponds individuellement aux trois questions. Justifie tes réponses à partir de l’état, de la position de return et du nombre de tâches.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>7</span><span>Repérer la première ligne inattendue</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare chaque ligne à la sortie attendue. Un écart te donne un point de départ pour chercher la cause. Si les marques diffèrent, revois formatTask. Si seul le bilan diffère, suis la valeur du compteur après chaque passage.</p>
+<p class=lesson-text>Compare ton code à la solution, corrige les écarts qui modifient le résultat et relance le programme. Explique pourquoi return count se trouve après la boucle. Remets <code>Main.kt</code> avec les données initiales et les quatre lignes de sortie demandées.</p>
+</section>
+<h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Sépare les deux questions. Quelle marque correspond à une tâche donnée ? Combien de tâches ont <code>isCompleted</code> égal à <code>true</code> ?</p></details><details><summary>Indice 2</summary><p class=lesson-text>Dans formatTask, stocke le résultat de if dans une variable marker. Dans countCompleted, déclare <code>var</code> count = 0 avant la boucle pour conserver le total entre les passages. Réutilise la structure de boucle fournie dans main.</p></details><details><summary>Indice 3</summary><p class=lesson-text>Utilise <code>val</code> marker = if (task.isCompleted) "[x]" else "[ ]", puis return "$marker ${task.title}". Dans for (task in tasks), écris if (task.isCompleted) { count = count + 1 }. Place return count après l’accolade qui ferme la boucle.</p></details>
+<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
 data class Task(
     val id: Long,
     val title: String,
@@ -230,7 +260,9 @@ fun main() {
     }
 
     println("${countCompleted(tasks)}/${tasks.size}")
-}</code></pre></details></section>
+}</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Que doit renvoyer formatTask pour Task(8L, "Call", false) ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

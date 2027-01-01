@@ -91,26 +91,35 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Module 0.2 — Logic and functions</p>
-<p class=lesson-text>Prerequisites — You can run a Kotlin console program, declare variables with val and var, use Int, String and Boolean values, write an if condition, loop over a range and display a value with println.</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Move a calculation out of main so you can reuse it with different task states.</h2>
+<h3 class=prereq>Prerequisites</h3>
+<p class=lesson-text>You can run a Kotlin console program, declare variables with <code>val</code> and <code>var</code>, use <code>Int</code>, <code>String</code> and <code>Boolean</code> values, write an if condition, loop over a range and display a value with <code>println</code>.</p>
+<h3 class=topic><span>01</span>Parameters and return values</h3>
 <p class=lesson-text>In the previous lesson, you used a loop to repeat instructions for successive task numbers. Now you will give a calculation a name so you can reuse it with different inputs.</p>
-<p class=lesson-text>A function groups instructions under a name. Calling a function means asking it to execute those instructions. A parameter is a named input in the function declaration. An argument is a value supplied when calling the function. The return value is the result passed back to the calling code. The return keyword ends the current function call and sends that result back.</p>
-<p class=lesson-text>Guided pseudocode example — Calculate the number of remaining tasks from the total and the number already completed. Assume both numbers are nonnegative and the completed count does not exceed the total.</p>
-<p class=lesson-text>FUNCTION remainingTasks(total, completed)
+<p class=lesson-text>A function groups instructions under a name. Calling a function means asking it to execute those instructions. A parameter is a named input in the function declaration. An argument is a value supplied when calling the function.</p>
+<p class=lesson-text>The return value is the result passed back to the calling code. The return keyword ends the current function call and sends that result back.</p>
+<h4>Guided pseudocode example</h4>
+<p class=lesson-text>Calculate the number of remaining tasks from the total and the number already completed. Assume both numbers are nonnegative and the completed count does not exceed the total.</p>
+<pre class=lesson-code><code>FUNCTION remainingTasks(total, completed)
 RETURN total - completed
-END FUNCTION</p>
-<p class=lesson-text>remaining ← remainingTasks(5, 2)
-DISPLAY remaining</p>
+END FUNCTION
+
+remaining ← remainingTasks(5, 2)
+DISPLAY remaining</code></pre>
 <p class=lesson-text>Before reading further, identify the two arguments and predict the output.</p>
 <p class=lesson-text>The parameter total receives 5 and completed receives 2. The function returns 5 - 2, which is 3. The variable remaining receives 3, then the program displays it.</p>
-<p class=lesson-text>In Kotlin, fun introduces a function declaration. The declaration line gives the function name, its parameters and, here, its return type. Each parameter has a name followed by a colon and its type. The Int after the closing parenthesis indicates that the function returns an integer. The braces enclose the instructions that form the function body.</p>
-<p class=lesson-text>Run this standalone example in Example.kt separately from the exercise.</p><pre class=lesson-code><code>fun remainingTasks(total: Int, completed: Int): Int {
+<h3 class=topic><span>02</span>Declare a Kotlin function</h3>
+<p class=lesson-text>In Kotlin, <code>fun</code> introduces a function declaration. The declaration line gives the function name, its parameters and, here, its return type. Each parameter has a name followed by a colon and its type. The <code>Int</code> after the closing parenthesis indicates that the function returns an integer.</p>
+<p class=lesson-text>The braces enclose the instructions that form the function body.</p>
+<p class=lesson-text>Run this standalone example in <code>Example.kt</code> separately from the exercise.</p>
+<pre class=lesson-code><code>fun remainingTasks(total: Int, completed: Int): Int {
     return total - completed
 }
 
@@ -118,26 +127,19 @@ fun main() {
     val remaining = remainingTasks(5, 2)
     println(remaining)
     println(remainingTasks(8, 3))
-}</code></pre><p class=lesson-text>Predict the second line before running the example. The expected output is 3 followed by 5 on separate lines. The first call stores the result in remaining. The second passes its result directly to println. Both calls reuse the same calculation.</p>
-<p class=lesson-text>TaskFlow uses a task identifier called id of type Long, a 64-bit integer. The title is a String, which holds text. The isCompleted status is a Boolean, with true meaning complete and false meaning incomplete. The optional description has type String?. The question mark allows either text or null, which represents an absent value. You only need two titles and two Boolean statuses in separate variables for this exercise. You do not need to define a Task type.</p>
-<p class=lesson-text>To prepare for the next challenge, remember that a list is an ordered collection of values that can contain duplicates. In for (status in listOf(true, false)), listOf creates a list and status takes the value true on the first iteration and false on the second. The loop follows the same principle as the range loops from the previous lesson. The current exercise uses two independent conditions.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine two desks with exactly one file on each. Each file is either complete or incomplete. You ask a colleague to count the completed files. The two spaces reserved for the statuses on the instruction sheet are the parameters. The actual statuses you provide are the arguments. The number your colleague gives you is the return value. You can display it or use it in another calculation.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Count completed tasks in TaskFlow</h3><p class=lesson-text>In this fictional workplace scenario, a team in Luxembourg uses the TaskFlow console to track two daily tasks, Task 1 and Task 2. The starter program displays their titles, but countCompleted always returns 0. Your job is to make the count reflect the actual statuses.</p>
-<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Review (5 min) — Recall how val and var differ. Predict what for (n in 1..2) { println(n) } displays. Explain how an if condition can check whether a task is complete.</p>
-<p class=lesson-text>2. Pseudocode (10 min) — Read the remainingTasks example in the theory section. Identify the two parameters and the arguments supplied in the call. Calculate the result by hand, then predict the result of remainingTasks(8, 3).</p>
-<p class=lesson-text>3. Guided Kotlin example (10 min) — Run Example.kt separately. Compare the output with your predictions. Identify the return type, the instruction that returns the result and the instructions that display it. Change one argument and predict the new result before running the program again.</p>
-<p class=lesson-text>4. Practical exercise (20 min) — Save your solution from lesson 0.2.1 separately. For this exercise, use a new Main.kt file containing the starter code below.
-a. Run the starter program. Observe Task 1, Task 2 and 0 on three separate lines. b. Describe in pseudocode how to count the true values among two Boolean statuses. c. Hide the starter code and rewrite the declaration of countCompleted and its call in main from memory. Compare them with the starter code and correct the types or argument order if necessary.
-d. Replace the temporary return 0 with an integer counter initialized to 0. Check each parameter with an independent if condition. Add 1 for each true value.
-e. Return the counter after both conditions. Keep all output statements in main. f. Temporarily change the two statuses in main to check all four combinations. Restore true and false when finished.</p>
-<p class=lesson-text>Acceptance criteria — The initial values produce exactly three lines in this order. Task 1
-Task 2
-1</p>
-<p class=lesson-text>The titles stay unchanged in every test. The last line is 0 for (false, false), 1 for (true, false), 1 for (false, true) and 2 for (true, true). The function accepts two Boolean values, returns an Int and produces no output itself.</p>
-<p class=lesson-text>Optional challenge if you finish early — Write a separate function named countCompletedThree that accepts three Boolean values and returns an Int. Check that three true values produce 3 and three false values produce 0. Restore the statuses to true and false, then check that the console displays only Task 1, Task 2 and 1 on three separate lines in that order.</p>
-<p class=lesson-text>5. Quiz (5 min) — Answer the three questions individually. Explain your choices using the function declaration, the arguments and the counter values.</p>
-<p class=lesson-text>6. Review and corrections (5 min) — Compare your four results with a partner or check them individually. Explain why replacing the second if with else if changes the result for (true, true). If a result differs, trace the counter after each condition, consult the worked solution and try again. An unexpected result helps you locate the instruction to revise.</p>
-<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>// Main.kt
+}</code></pre>
+<p class=lesson-text>Predict the second line before running the example. The expected output is 3 followed by 5 on separate lines. The first call stores the result in remaining. The second passes its result directly to <code>println</code>. Both calls reuse the same calculation.</p>
+<p class=lesson-text>TaskFlow uses a task identifier called id of type <code>Long</code>, a 64-bit integer. The title is a <code>String</code>, which holds text. The <code>isCompleted</code> status is a <code>Boolean</code>, with <code>true</code> meaning complete and <code>false</code> meaning incomplete. The optional description has type <code>String?</code>.</p>
+<p class=lesson-text>The question mark allows either text or <code>null</code>, which represents an absent value. You only need two titles and two <code>Boolean</code> statuses in separate variables for this exercise. You do not need to define a Task type.</p>
+<p class=lesson-text>To prepare for the next challenge, remember that a list is an ordered collection of values that can contain duplicates. In for (status in listOf(<code>true</code>, <code>false</code>)), listOf creates a list and status takes the value <code>true</code> on the first iteration and <code>false</code> on the second.</p>
+<p class=lesson-text>The loop follows the same principle as the range loops from the previous lesson. The current exercise uses two independent conditions.</p>
+<aside class=lesson-analogie><h3>An analogy</h3><p class=lesson-text>Imagine two desks with exactly one file on each. Each file is either complete or incomplete. You ask a colleague to count the completed files. The two spaces reserved for the statuses on the instruction sheet are the parameters.</p>
+<p class=lesson-text>The actual statuses you provide are the arguments. The number your colleague gives you is the return value. You can display it or use it in another calculation.</p></aside>
+<a class=lesson-next href="#tab-exercise">Start the exercise →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Count completed tasks in TaskFlow</h2><p class=lesson-text>In this fictional workplace scenario, a team in Luxembourg uses the TaskFlow console to track two daily tasks, Task 1 and Task 2. The starter program displays their titles, but countCompleted always returns 0. Your job is to make the count reflect the actual statuses.</p>
+<details class=starter open><summary>Starting point</summary><pre class=lesson-code><code>// Main.kt
 fun countCompleted(firstCompleted: Boolean, secondCompleted: Boolean): Int {
     return 0
 }
@@ -151,11 +153,45 @@ fun main() {
     println(firstTitle)
     println(secondTitle)
     println(countCompleted(firstCompleted, secondCompleted))
-}</code></pre>
-<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. How many tasks have you counted before checking the first status? What should happen each time you encounter true?</p>
-<p class=lesson-text>2. Declare var count = 0. Use two independent if blocks so that both tasks can contribute to the count.</p>
-<p class=lesson-text>3. Write count = count + 1 inside if (firstCompleted) and again inside if (secondCompleted). Place return count after the closing brace of the second block.</p>
-<details><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Lesson plan</h3><span>6 steps · 55 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Review variables and loop output</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Recall how <code>val</code> and <code>var</code> differ. Predict what for (n in 1..2) { <code>println</code>(n) } displays. Explain how an if condition can check whether a task is complete.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Identify the inputs to remainingTasks</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Read the remainingTasks example in the theory section. Identify the two parameters and the arguments supplied in the call. Calculate the result by hand, then predict the result of remainingTasks(8, 3).</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Run the function and check its return value</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Run <code>Example.kt</code> separately. Compare the output with your predictions. Identify the return type, the instruction that returns the result and the instructions that display it. Change one argument and predict the new result before running the program again.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Write and test countCompleted</span><span class=step-time>20 min</span></h4>
+<p class=lesson-text>Save your solution from lesson 0.2.1 separately. For this exercise, use a new <code>Main.kt</code> file containing the starter code below.</p>
+<ol type=a><li>Run the starter program. Observe Task 1, Task 2 and 0 on three separate lines.</li><li>Describe in pseudocode how to count the <code>true</code> values among two <code>Boolean</code> statuses.</li><li>Hide the starter code and rewrite the declaration of countCompleted and its call in main from memory. Compare them with the starter code and correct the types or argument order if necessary.</li><li>Replace the temporary return 0 with an integer counter initialized to 0. Check each parameter with an independent if condition. Add 1 for each <code>true</code> value.</li><li>Return the counter after both conditions. Keep all output statements in main.</li><li>Temporarily change the two statuses in main to check all four combinations. Restore <code>true</code> and <code>false</code> when finished.</li></ol>
+<h5>Acceptance criteria</h5>
+<p class=lesson-text>The initial values produce exactly three lines in this order.</p>
+<h5>Expected output</h5>
+<pre class=lesson-code><code>Task 1
+Task 2
+1</code></pre>
+<p class=lesson-text>The titles stay unchanged in every test. The last line is 0 for (<code>false</code>, <code>false</code>), 1 for (<code>true</code>, <code>false</code>), 1 for (<code>false</code>, <code>true</code>) and 2 for (<code>true</code>, <code>true</code>). The function accepts two <code>Boolean</code> values, returns an <code>Int</code> and produces no output itself.</p>
+<h5>Optional challenge if you finish early</h5>
+<p class=lesson-text>Write a separate function named countCompletedThree that accepts three <code>Boolean</code> values and returns an <code>Int</code>. Check that three <code>true</code> values produce 3 and three <code>false</code> values produce 0. Restore the statuses to <code>true</code> and <code>false</code>, then check that the console displays only Task 1, Task 2 and 1 on three separate lines in that order.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Quiz on functions and arguments</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Answer the three questions individually. Explain your choices using the function declaration, the arguments and the counter values.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Compare the four combinations of states</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare your four results with a partner or check them individually. Explain why replacing the second if with else if changes the result for (<code>true</code>, <code>true</code>). If a result differs, trace the counter after each condition, consult the worked solution and try again.</p>
+<p class=lesson-text>An unexpected result helps you locate the instruction to revise.</p>
+</section>
+<h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>How many tasks have you counted before checking the first status? What should happen each time you encounter <code>true</code>?</p></details><details><summary>Hint 2</summary><p class=lesson-text>Declare <code>var</code> count = 0. Use two independent if blocks so that both tasks can contribute to the count.</p></details><details><summary>Hint 3</summary><p class=lesson-text>Write count = count + 1 inside if (firstCompleted) and again inside if (secondCompleted). Place return count after the closing brace of the second block.</p></details>
+<details class=solution><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
 /*
 FR — Pseudocode
 FONCTION countCompleted(firstCompleted, secondCompleted)
@@ -233,7 +269,9 @@ EN — Expected results for all four combinations
 (true, false)  → 1
 (false, true)  → 1
 (true, true)   → 2
-*/</code></pre></details></section>
+*/</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Take the quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>In fun remainingTasks(total: Int, completed: Int): Int, what does completed represent?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

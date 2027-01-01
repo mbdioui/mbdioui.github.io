@@ -91,75 +91,60 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prerequisites — You can declare values with val, use String and Boolean, read a conditional expression and display a result with println(). In lesson 1.1.3, you used a title and a completion state to determine a task’s status. You will now group those values in a single object.</p>
-<p class=lesson-text>1. From a class to an object</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>How can you complete a task and still keep its original version?</h2>
+<h3 class=prereq>Prerequisites</h3>
+<p class=lesson-text>You can declare values with <code>val</code>, use <code>String</code> and <code>Boolean</code>, read a conditional expression and display a result with <code>println</code>(). In lesson 1.1.3, you used a title and a completion state to determine a task’s status. You will now group those values in a single object.</p>
+<h3 class=topic><span>01</span>From a class to an object</h3>
 <p class=lesson-text>A class describes the structure shared by a set of objects. A property is a named value belonging to an object. An object created from a class is called an instance of that class.</p>
 <p class=lesson-text>In TaskFlow, the Task class groups four properties.</p>
-<p class=lesson-text>• id is an identifier of type Long, an integer type.</p>
-<p class=lesson-text>• title is a title of type String, which represents text.</p>
-<p class=lesson-text>• isCompleted is a completion state of type Boolean, either true or false.</p>
-<p class=lesson-text>• description is optional. The type String? accepts text or null, which represents an absent value. An empty string, written "", is still text. You will explore this distinction further in the next lesson.</p>
+<ul><li>id is an identifier of type <code>Long</code>, an integer type.</li><li>title is a title of type <code>String</code>, which represents text.</li><li><code>isCompleted</code> is a completion state of type <code>Boolean</code>, either <code>true</code> or <code>false</code>.</li><li>description is optional. The type <code>String?</code> accepts text or <code>null</code>, which represents an absent value. An empty string, written "", is still text. You will explore this distinction further in the next lesson.</li></ul>
 <p class=lesson-text>Which two properties did you already use in the previous lesson? Find them in the starter code.</p>
-<p class=lesson-text>2. Creating a task with the constructor</p>
-<p class=lesson-text>The constructor creates and initializes an object. The primary constructor parameters appear inside the parentheses following the class name. Each parameter preceded by val becomes a readable property that cannot be reassigned after construction.</p>
-<p class=lesson-text>A parameter names a value expected by the constructor. An argument is the value supplied when calling it. Named arguments indicate which parameter receives each value.</p><pre class=lesson-code><code>val task = Task(id = 101L, title = "Prepare meeting")
+<h3 class=topic><span>02</span>Creating a task with the constructor</h3>
+<p class=lesson-text>The constructor creates and initializes an object. The primary constructor parameters appear inside the parentheses following the class name. Each parameter preceded by <code>val</code> becomes a readable property that cannot be reassigned after construction.</p>
+<p class=lesson-text>A parameter names a value expected by the constructor. An argument is the value supplied when calling it. Named arguments indicate which parameter receives each value.</p>
+<pre class=lesson-code><code>val task = Task(id = 101L, title = "Prepare meeting")
 println(task.title)
-println(task.isCompleted)</code></pre><p class=lesson-text>The L suffix indicates a Long integer. The dot gives access to a property of the object. The two lines display Prepare meeting and false.</p>
-<p class=lesson-text>A default value is used when an argument is omitted. In the starter model, isCompleted defaults to false and description defaults to null. The question mark in String? allows null. The declaration = null allows the argument to be omitted. These are separate rules.</p>
-<p class=lesson-text>3. Generating useful functions with data class</p>
-<p class=lesson-text>Adding data before class asks Kotlin to generate functions based on the primary constructor properties. In this model, println(task) displays all four properties, and == compares their values. Two tasks with the same identifier and different completion states therefore compare as unequal.</p>
-<p class=lesson-text>The generated copy() function creates a new instance. It uses the original property values for every argument you omit and applies the changes you specify. The original object remains unchanged. In particular, copy() retains the identifier unless you supply a different id.</p>
+println(task.isCompleted)</code></pre>
+<p class=lesson-text>The L suffix indicates a <code>Long</code> integer. The dot gives access to a property of the object. The two lines display Prepare meeting and <code>false</code>.</p>
+<p class=lesson-text>A default value is used when an argument is omitted. In the starter model, <code>isCompleted</code> defaults to <code>false</code> and description defaults to <code>null</code>. The question mark in <code>String?</code> allows <code>null</code>. The declaration = <code>null</code> allows the argument to be omitted.</p>
+<p class=lesson-text>These are separate rules.</p>
+<h3 class=topic><span>03</span>Generating useful functions with data class</h3>
+<p class=lesson-text>Adding data before class asks Kotlin to generate functions based on the primary constructor properties. In this model, <code>println</code>(task) displays all four properties, and == compares their values. Two tasks with the same identifier and different completion states therefore compare as unequal.</p>
+<p class=lesson-text>The generated <code>copy()</code> function creates a new instance. It uses the original property values for every argument you omit and applies the changes you specify. The original object remains unchanged. In particular, <code>copy()</code> retains the identifier unless you supply a different id.</p>
 <p class=lesson-text>Before reading the example, predict what will happen to the identifier and description if you change only the title.</p>
-<p class=lesson-text>4. Worked example</p>
-<p class=lesson-text>Temporarily change class Task to data class Task in the starter Task.kt. Replace the main function in Main.kt with the following code.</p><pre class=lesson-code><code>fun main() {
+<h3 class=topic><span>04</span>Worked example</h3>
+<p class=lesson-text>Temporarily change class Task to <code>data class</code> Task in the starter <code>Task.kt</code>. Replace the main function in <code>Main.kt</code> with the following code.</p>
+<pre class=lesson-code><code>fun main() {
     val draft = Task(id = 7L, title = "Write report")
     val revised = draft.copy(title = "Review report")
     println(draft.title)
     println(revised.title)
     println(revised.id)
     println(draft == revised)
-}</code></pre><p class=lesson-text>Predict the four lines before running the example. The expected output is</p>
-<p class=lesson-text>Write report
+}</code></pre>
+<p class=lesson-text>Predict the four lines before running the example. The expected output is</p>
+<h4>Expected output</h4>
+<pre class=lesson-code><code>Write report
 Review report
 7
-false</p>
-<p class=lesson-text>The original title remains intact. The copy retains the identifier and the absent description. The different titles make the comparison false.</p>
-<p class=lesson-text>Restore both starter files before beginning the practical exercise. Task.kt must begin with class Task again, and Main.kt must contain the original two print statements.</p>
-<p class=lesson-text>This Kotlin/JVM console program isolates the data model that the TaskFlow Android application will use. It requires no additional imports or external dependencies.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine a work form with four fields. The class defines the fields and the constructor fills them in. Some fields have default values. With copy(), you obtain a new form with the requested changes while keeping the original form intact.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Complete a task while preserving its initial state</h3><p class=lesson-text>You are preparing the TaskFlow data model for a fictional team organizing a meeting in Luxembourg. You need to preserve the initial state of the meeting preparation task, create its completed version and add an independent room booking task. You will deliver two Kotlin files and compare the console output with the expected results.</p>
-<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Review the prerequisites (5 min)
-Recall how the previous lesson used title and isCompleted to determine a task’s status. Identify their types and explain what false means for a valid task. Create a separate Kotlin/JVM console project to preserve the files from lessons 1.1.2 and 1.1.3. Place the supplied starter code in Task.kt and Main.kt at the root of the Kotlin source folder, with no package declaration in either file. Compared with the temporary model in lesson 1.1.2, isCompleted now defaults to false. The comments mark the beginning of each file.</p>
-<p class=lesson-text>2. Explore the class and constructor (10 min)
-Read the first two sections of the theory. Identify the four properties in Task.kt. Match each argument of original to its parameter. Predict the value of the omitted argument, then run Main.kt. The expected output is Prepare meeting followed by false on separate lines.</p>
-<p class=lesson-text>3. Understand data class and copy() (8 min)
-Read the third section of the theory. Predict which properties a copy will retain if you change only the title. Explain whether two tasks with the same identifier and different titles will compare as equal. Compare your reasoning with a partner if available, or write down your prediction.</p>
-<p class=lesson-text>4. Follow the worked example (7 min)
-Temporarily replace class Task with data class Task and replace the starter main with the worked example from the theory. Predict the four lines, run the program and compare the results. Restore both starter files exactly as supplied before continuing. Run Main.kt again to check that the two initial lines have returned.</p>
-<p class=lesson-text>5. Complete the practical exercise (12 min)</p>
-<p class=lesson-text>• In Task.kt, turn Task into a data class. Keep all four val properties, their types, their order and their default values.</p>
-<p class=lesson-text>• In Main.kt, keep original and create completed using copy(). Change only isCompleted to true.</p>
-<p class=lesson-text>• Create another with the constructor, using only the identifier 102L and the title "Book room".</p>
-<p class=lesson-text>• Replace the two initial print statements with five calls to println(). Display original, completed, another, then original == completed and original == original.copy().</p>
-<p class=lesson-text>• Predict the last two lines before running the program. Compare your predictions with the output.</p>
-<p class=lesson-text>Acceptance criteria
-The program compiles and displays exactly these five lines in order.</p>
-<p class=lesson-text>Task(id=101, title=Prepare meeting, isCompleted=false, description=Draft agenda) Task(id=101, title=Prepare meeting, isCompleted=true, description=Draft agenda) Task(id=102, title=Book room, isCompleted=false, description=null)
-false
-true</p>
-<p class=lesson-text>Check that completed comes from original.copy(), that all four properties use val and that the constructor call for another has only two arguments.</p>
-<p class=lesson-text>Optional challenge if time permits during practice — Create val renamed = original.copy(title = "Review agenda"). Predict and check renamed.id, renamed.description and original == renamed. Expect 101, Draft agenda and false. Remove the additional lines to restore the required output.</p>
-<p class=lesson-text>6. Answer the quiz (5 min)
-Answer the three questions individually. Justify each choice using the constructor defaults, the behavior of copy() or the comparison of property values.</p>
-<p class=lesson-text>7. Review and correct your work (3 min)
-Compare your files with the solution and read its numbered comments. Check each output line. If a result differs, locate the first property that differs, review the corresponding constructor or copy() argument and try again. Explain why the original remains incomplete and why the final comparison returns true. A prediction that differs from the result is an opportunity to identify which rule to revisit.</p>
-<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>// Task.kt
+false</code></pre>
+<p class=lesson-text>The original title remains intact. The copy retains the identifier and the absent description. The different titles make the comparison <code>false</code>.</p>
+<p class=lesson-text>Restore both starter files before beginning the practical exercise. <code>Task.kt</code> must begin with class Task again, and <code>Main.kt</code> must contain the original two print statements.</p>
+<p class=lesson-text>This Kotlin/JVM console program isolates the data model that the TaskFlow Android application will use. It requires no additional imports or external dependencies.</p>
+<aside class=lesson-analogie><h3>An analogy</h3><p class=lesson-text>Imagine a work form with four fields. The class defines the fields and the constructor fills them in. Some fields have default values. With <code>copy()</code>, you obtain a new form with the requested changes while keeping the original form intact.</p></aside>
+<a class=lesson-next href="#tab-exercise">Start the exercise →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Complete a task while preserving its initial state</h2><p class=lesson-text>You are preparing the TaskFlow data model for a fictional team organizing a meeting in Luxembourg. You need to preserve the initial state of the meeting preparation task, create its completed version and add an independent room booking task.</p>
+<p class=lesson-text>You will deliver two Kotlin files and compare the console output with the expected results.</p>
+<details class=starter open><summary>Starting point</summary><pre class=lesson-code><code>// Task.kt
 class Task(
     val id: Long,
     val title: String,
@@ -177,11 +162,53 @@ fun main() {
 
     println(original.title)
     println(original.isCompleted)
-}</code></pre>
-<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Compare the first two expected lines. Which property changes? Which three properties should retain their original values?</p>
-<p class=lesson-text>2. Add data before class in Task.kt. In Main.kt, call copy() on original with a named argument for the completion state. Use the constructor for the independent task.</p>
-<p class=lesson-text>3. Write val completed = original.copy(isCompleted = true), followed by val another = Task(id = 102L, title = "Book room"). For the final comparison, use println(original == original.copy()).</p>
-<details><summary>Solution</summary><pre class=lesson-code><code>// Task.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Lesson plan</h3><span>7 steps · 50 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Review the title and completion fields</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Recall how the previous lesson used title and <code>isCompleted</code> to determine a task’s status. Identify their types and explain what <code>false</code> means for a valid task. Create a separate Kotlin/JVM console project to preserve the files from lessons 1.1.2 and 1.1.3.</p>
+<p class=lesson-text>Place the supplied starter code in <code>Task.kt</code> and <code>Main.kt</code> at the root of the Kotlin source folder, with no package declaration in either file. Compared with the temporary model in lesson 1.1.2, <code>isCompleted</code> now defaults to <code>false</code>.</p>
+<p class=lesson-text>The comments mark the beginning of each file.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Match constructor arguments to properties</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Read the first two sections of the theory. Identify the four properties in <code>Task.kt</code>. Match each argument of original to its parameter. Predict the value of the omitted argument, then run <code>Main.kt</code>. The expected output is Prepare meeting followed by <code>false</code> on separate lines.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Predict what copy() preserves</span><span class=step-time>8 min</span></h4>
+<p class=lesson-text>Read the third section of the theory. Predict which properties a copy will retain if you change only the title. Explain whether two tasks with the same identifier and different titles will compare as equal. Compare your reasoning with a partner if available, or write down your prediction.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Compare original and copied tasks</span><span class=step-time>7 min</span></h4>
+<p class=lesson-text>Temporarily replace class Task with <code>data class</code> Task and replace the starter main with the worked example from the theory. Predict the four lines, run the program and compare the results. Restore both starter files exactly as supplied before continuing.</p>
+<p class=lesson-text>Run <code>Main.kt</code> again to check that the two initial lines have returned.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Create a completed copy and test equality</span><span class=step-time>12 min</span></h4>
+<ul><li>In <code>Task.kt</code>, turn Task into a <code>data class</code>. Keep all four <code>val</code> properties, their types, their order and their default values.</li><li>In <code>Main.kt</code>, keep original and create completed using <code>copy()</code>. Change only <code>isCompleted</code> to <code>true</code>.</li><li>Create another with the constructor, using only the identifier 102L and the title "Book room".</li><li>Replace the two initial print statements with five calls to <code>println</code>(). Display original, completed, another, then original == completed and original == original.copy().</li><li>Predict the last two lines before running the program. Compare your predictions with the output.</li></ul>
+<h5>Acceptance criteria</h5>
+<p class=lesson-text>The program compiles and displays exactly these five lines in order.</p>
+<h5>Expected output</h5>
+<pre class=lesson-code><code>Task(id=101, title=Prepare meeting, isCompleted=false, description=Draft agenda)
+Task(id=101, title=Prepare meeting, isCompleted=true, description=Draft agenda)
+Task(id=102, title=Book room, isCompleted=false, description=null)
+false
+true</code></pre>
+<p class=lesson-text>Check that completed comes from original.copy(), that all four properties use <code>val</code> and that the constructor call for another has only two arguments.</p>
+<h5>Optional challenge if time permits during practice</h5>
+<p class=lesson-text>Create <code>val</code> renamed = original.copy(title = "Review agenda"). Predict and check renamed.id, renamed.description and original == renamed. Expect 101, Draft agenda and <code>false</code>. Remove the additional lines to restore the required output.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Quiz on constructors and data classes</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Answer the three questions individually. Justify each choice using the constructor defaults, the behavior of <code>copy()</code> or the comparison of property values.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>7</span><span>Explain both comparison results</span><span class=step-time>3 min</span></h4>
+<p class=lesson-text>Compare your files with the solution and read its numbered comments. Check each output line. If a result differs, locate the first property that differs, review the corresponding constructor or <code>copy()</code> argument and try again.</p>
+<p class=lesson-text>Explain why the original remains incomplete and why the final comparison returns <code>true</code>. A prediction that differs from the result is an opportunity to identify which rule to revisit.</p>
+</section>
+<h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>Compare the first two expected lines. Which property changes? Which three properties should retain their original values?</p></details><details><summary>Hint 2</summary><p class=lesson-text>Add data before class in <code>Task.kt</code>. In <code>Main.kt</code>, call <code>copy()</code> on original with a named argument for the completion state. Use the constructor for the independent task.</p></details><details><summary>Hint 3</summary><p class=lesson-text>Write <code>val</code> completed = original.copy(<code>isCompleted</code> = <code>true</code>), followed by <code>val</code> another = Task(id = 102L, title = "Book room"). For the final comparison, use <code>println</code>(original == original.copy()).</p></details>
+<details class=solution><summary>Solution</summary><pre class=lesson-code><code>// Task.kt
 // 1. FR — data génère copy() et la comparaison par valeurs.
 //    EN — data generates copy() and value-based equality.
 data class Task(
@@ -220,7 +247,9 @@ fun main() {
     // 6. FR — Sans argument, la copie conserve les quatre valeurs, donc true.
     //    EN — With no arguments, the copy retains all four values, giving true.
     println(original == original.copy())
-}</code></pre></details></section>
+}</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Take the quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>With the model from this lesson, what does Task(id = 5L, title = "Send notes") create?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

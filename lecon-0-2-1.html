@@ -91,91 +91,118 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Théorie</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercice</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Erreurs courantes</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Résumé</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Module 0.2 — Logique et fonctions</p>
-<p class=lesson-text>Prérequis — Tu sais exécuter un programme Kotlin en console, déclarer un entier avec val, afficher une valeur avec println et lire une condition if simple. Dans la leçon précédente, tu as travaillé sur les comparaisons et les priorités des opérateurs.</p>
-<p class=lesson-text>1. Comprendre la répétition</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Prévois les numéros de tâches que la boucle affichera avant de lancer le programme.</h2>
+<h3 class=prereq>Prérequis</h3>
+<p class=lesson-text>Tu sais exécuter un programme Kotlin en console, déclarer un entier avec <code>val</code>, afficher une valeur avec <code>println</code> et lire une condition if simple. Dans la leçon précédente, tu as travaillé sur les comparaisons et les priorités des opérateurs.</p>
+<h3 class=topic><span>01</span>Comprendre la répétition</h3>
 <p class=lesson-text>Une boucle répète un bloc d’instructions. Chaque passage dans ce bloc s’appelle une itération. Une boucle for traite des valeurs successives dans l’ordre.</p>
 <p class=lesson-text>Un intervalle d’entiers décrit des entiers consécutifs entre deux limites appelées bornes. En Kotlin, 1..3 est un intervalle croissant qui inclut ses deux bornes. Il contient 1, 2 et 3.</p>
 <p class=lesson-text>Avant de poursuivre ta lecture, note les numéros que ce pseudocode devrait afficher.</p>
-<p class=lesson-text>POUR chaque numéro DE 1 À 3 INCLUS
+<pre class=lesson-code><code>POUR chaque numéro DE 1 À 3 INCLUS
 AFFICHER numéro
-FIN POUR</p>
+FIN POUR</code></pre>
 <p class=lesson-text>Le premier passage affiche 1, le deuxième affiche 2 et le troisième affiche 3. La boucle se termine ensuite.</p>
-<p class=lesson-text>2. Lire une boucle Kotlin</p>
+<h3 class=topic><span>02</span>Lire une boucle Kotlin</h3>
 <p class=lesson-text>Dans for (taskNumber in 1..3), for introduit la boucle. Le mot-clé in associe successivement à taskNumber chaque valeur de l’intervalle. Kotlin met automatiquement taskNumber à jour. Les accolades délimitent les instructions qui se répètent.</p>
 <p class=lesson-text>Le texte --- sert de séparateur entre des groupes de lignes affichées.</p>
-<p class=lesson-text>Exemple guidé — Écris ce programme autonome dans Example.kt et exécute-le séparément de Main.kt.</p><pre class=lesson-code><code>fun main() {
+<h4>Exemple guidé</h4>
+<p class=lesson-text>Écris ce programme autonome dans <code>Example.kt</code> et exécute-le séparément de <code>Main.kt</code>.</p>
+<pre class=lesson-code><code>fun main() {
     for (taskNumber in 1..3) {
         println(taskNumber)
     }
     println("---")
-}</code></pre><p class=lesson-text>Prévois le nombre d’exécutions de chaque instruction println. Compare ensuite ta prévision à la sortie attendue dans la console.</p>
-<p class=lesson-text>1
+}</code></pre>
+<p class=lesson-text>Prévois le nombre d’exécutions de chaque instruction <code>println</code>. Compare ensuite ta prévision à la sortie attendue dans la console.</p>
+<h4>Résultat attendu</h4>
+<pre class=lesson-code><code>1
 2
 3
----</p>
-<p class=lesson-text>Le premier println s’exécute trois fois. Le deuxième se trouve après l’accolade fermante de la boucle et s’exécute une seule fois.</p>
-<p class=lesson-text>3. Changer de sens</p>
+---</code></pre>
+<p class=lesson-text>Le premier <code>println</code> s’exécute trois fois. Le deuxième se trouve après l’accolade fermante de la boucle et s’exécute une seule fois.</p>
+<h3 class=topic><span>03</span>Changer de sens</h3>
 <p class=lesson-text>L’expression 3 downTo 1 construit une suite décroissante. Elle commence à 3 et diminue de 1 jusqu’à inclure 1.</p>
 <p class=lesson-text>Remplace 1..3 dans l’exemple par 3 downTo 1. La sortie attendue est 3, 2, 1 puis ---, chaque élément sur une ligne séparée.</p>
 <p class=lesson-text>Prévois maintenant le résultat si tu remplaces l’expression par 3..1. L’opérateur .. construit un intervalle croissant. En partant de 3 et en avançant, tu ne peux pas atteindre 1. L’intervalle est donc vide. La boucle effectue zéro passage et seul --- apparaît.</p>
-<p class=lesson-text>4. Utiliser une variable comme borne</p>
-<p class=lesson-text>Avec val taskCount = 3, l’expression 1..taskCount parcourt 1, 2 et 3. L’expression taskCount downTo 1 parcourt 3, 2 et 1.</p>
-<p class=lesson-text>Utilise les comparaisons que tu connais pour prévoir si un parcours contient des valeurs. L’intervalle croissant 1..taskCount est non vide lorsque 1 &lt;= taskCount. La suite décroissante taskCount downTo 1 est non vide lorsque taskCount &gt;= 1.</p>
-<p class=lesson-text>Pour taskCount égal à 0, les deux comparaisons sont fausses. Aucune des deux boucles n’affiche de numéro. L’instruction située entre les boucles s’exécute toujours une fois.</p>
-<p class=lesson-text>Pour dérouler une boucle à la main, trace deux colonnes intitulées « passage » et « valeur affichée ». Remplis une ligne par passage. Un parcours vide ne nécessite aucune ligne.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>Une image pour comprendre</span><p class=lesson-text>Imagine que tu dois vérifier cinq dossiers numérotés de 1 à 5. Tu commences au dossier 1 et tu avances d’un dossier à chaque vérification. Pour les ranger dans l’ordre inverse, tu pars du dossier 5 et tu recules jusqu’au dossier 1. La boucle décrit le geste répété et l’intervalle indique les numéros à visiter.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Afficher les numéros de tâches dans les deux sens</h3><p class=lesson-text>Tu prépares la première version console de TaskFlow. Imagine une équipe au Luxembourg qui vérifie l’ordre de traitement de cinq tâches fictives avant une passation de consignes. Tu vas afficher leurs numéros dans l’ordre croissant puis décroissant. Ces numéros représentent des positions pour cet exercice. Tu n’as pas encore besoin de créer des objets Task.</p>
-<h3 class=detail-block__title>À toi de jouer</h3><p class=lesson-text>1. Rappeler les acquis (5 min)
-Ouvre le fichier Main.kt de départ. Prévois ce que println(taskCount) va afficher, puis exécute le programme. Rappelle-toi comment comparer deux entiers avec &lt;= et &gt;=.</p>
-<p class=lesson-text>2. Explorer le pseudocode (10 min)
-Lis le pseudocode de la partie théorique. Note la valeur affichée à chaque passage. Décris ensuite le parcours inverse en pseudocode. Prévois ce qui se passe lorsqu’il n’y a aucune tâche.</p>
-<p class=lesson-text>3. Suivre l’exemple guidé en Kotlin (10 min)
-Exécute Example.kt séparément. Compare la sortie à ta prévision. Remplace 1..3 par 3 downTo 1, puis par 3..1. Avant chaque exécution, prévois les numéros et la position du séparateur. Explique les éventuels écarts.</p>
-<p class=lesson-text>4. Compléter Main.kt (20 min)
-Conserve fun main() et la déclaration de taskCount. Remplace println(taskCount) par une boucle for qui affiche chaque numéro de 1 à taskCount inclus, sur une ligne séparée. Après cette boucle, affiche une seule ligne contenant ---. Ajoute une deuxième boucle for qui affiche chaque numéro de taskCount à 1 inclus, dans l’ordre décroissant. Utilise taskCount comme borne dans les deux boucles. Ne recopie pas les numéros un par un.</p>
-<p class=lesson-text>Exécute le programme avec taskCount égal à 5, puis modifie sa déclaration pour lui donner la valeur 2 et relance le programme. Fais de même avec 0. Compare chaque sortie aux critères ci-dessous. Rétablis taskCount à 5.</p>
-<p class=lesson-text>Critères de réussite observables
-Ton fichier Main.kt terminé contient deux boucles for et une seule instruction d’affichage du séparateur, placée en dehors des deux boucles.</p>
-<p class=lesson-text>Avec taskCount égal à 5, la console affiche exactement ces 11 lignes.
-1
-2
-3
-4
-5
----
-5
-4
-3
-2
-1</p>
-<p class=lesson-text>Avec taskCount égal à 2, elle affiche exactement ces cinq lignes.
-1
-2
----
-2
-1
-Avec taskCount égal à 0, elle affiche uniquement ---.</p>
-<p class=lesson-text>Défi facultatif — Prévois et vérifie la sortie avec taskCount égal à 1. Tu dois obtenir 1, ---, puis 1 sur trois lignes séparées. Rétablis 5.</p>
-<p class=lesson-text>5. Répondre au quiz (5 min)
-Réponds individuellement aux trois questions. Justifie chaque réponse en énumérant les valeurs parcourues ou en repérant les instructions situées entre les accolades.</p>
-<p class=lesson-text>6. Analyser et corriger ton travail (5 min)
-Compare ton programme au corrigé commenté. Si un numéro manque ou apparaît en trop, note les deux bornes et déroule chaque passage à la main. Vérifie la position du séparateur. Tu peux comparer tes prévisions avec celles d’un binôme ou expliquer ton raisonnement à voix haute en autonomie. Corrige les éventuels écarts et recommence le test concerné. Explique pourquoi le séparateur apparaît encore lorsque taskCount vaut 0.</p>
-<span class=lesson-code-label>Point de départ</span><pre class=lesson-code><code>// Main.kt
+<h3 class=topic><span>04</span>Utiliser une variable comme borne</h3>
+<p class=lesson-text>Avec <code>val</code> <code>taskCount</code> = 3, l’expression 1..taskCount parcourt 1, 2 et 3. L’expression <code>taskCount</code> downTo 1 parcourt 3, 2 et 1.</p>
+<p class=lesson-text>Utilise les comparaisons que tu connais pour prévoir si un parcours contient des valeurs. L’intervalle croissant 1..taskCount est non vide lorsque 1 &lt;= <code>taskCount</code>. La suite décroissante <code>taskCount</code> downTo 1 est non vide lorsque <code>taskCount</code> &gt;= 1.</p>
+<p class=lesson-text>Pour <code>taskCount</code> égal à 0, les deux comparaisons sont fausses. Aucune des deux boucles n’affiche de numéro. L’instruction située entre les boucles s’exécute toujours une fois.</p>
+<p class=lesson-text>Pour dérouler une boucle à la main, trace deux colonnes intitulées « passage » et « valeur affichée ». Remplis une ligne par passage. Un parcours vide ne nécessite aucune ligne.</p>
+<aside class=lesson-analogie><h3>Une image pour comprendre</h3><p class=lesson-text>Imagine que tu dois vérifier cinq dossiers numérotés de 1 à 5. Tu commences au dossier 1 et tu avances d’un dossier à chaque vérification. Pour les ranger dans l’ordre inverse, tu pars du dossier 5 et tu recules jusqu’au dossier 1.</p>
+<p class=lesson-text>La boucle décrit le geste répété et l’intervalle indique les numéros à visiter.</p></aside>
+<a class=lesson-next href="#tab-exercise">Passer à l’exercice →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Afficher les numéros de tâches dans les deux sens</h2><p class=lesson-text>Tu prépares la première version console de TaskFlow. Imagine une équipe au Luxembourg qui vérifie l’ordre de traitement de cinq tâches fictives avant une passation de consignes. Tu vas afficher leurs numéros dans l’ordre croissant puis décroissant.</p>
+<p class=lesson-text>Ces numéros représentent des positions pour cet exercice. Tu n’as pas encore besoin de créer des objets Task.</p>
+<details class=starter open><summary>Point de départ</summary><pre class=lesson-code><code>// Main.kt
 fun main() {
     val taskCount = 5
     println(taskCount)
-}</code></pre>
-<h3 class=lesson-hints__title>Indices</h3><p class=lesson-text>1. Décris d’abord les deux parcours en pseudocode. Quel est le premier numéro de chaque parcours et quel est le dernier ? Quelle instruction doit s’exécuter une seule fois ?</p>
-<p class=lesson-text>2. Utilise 1..taskCount pour avancer et taskCount downTo 1 pour reculer. Les deux expressions incluent leurs bornes lorsque le parcours est possible.</p>
-<p class=lesson-text>3. Écris for (taskNumber in 1..taskCount) avec println(taskNumber) entre les accolades. Ferme la boucle avant println("---"). Reprends la même structure avec taskCount downTo 1 pour la deuxième boucle.</p>
-<details><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Déroulé de la leçon</h3><span>6 étapes · 55 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Prévoir la valeur de taskCount</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Ouvre le fichier <code>Main.kt</code> de départ. Prévois ce que <code>println</code>(<code>taskCount</code>) va afficher, puis exécute le programme. Rappelle-toi comment comparer deux entiers avec &lt;= et &gt;=.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Suivre chaque tour de boucle</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Lis le pseudocode de la partie théorique. Note la valeur affichée à chaque passage. Décris ensuite le parcours inverse en pseudocode. Prévois ce qui se passe lorsqu’il n’y a aucune tâche.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Inverser le parcours dans Example.kt</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Exécute <code>Example.kt</code> séparément. Compare la sortie à ta prévision. Remplace 1..3 par 3 downTo 1, puis par 3..1. Avant chaque exécution, prévois les numéros et la position du séparateur. Explique les éventuels écarts.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Écrire et tester les deux boucles</span><span class=step-time>20 min</span></h4>
+<p class=lesson-text>Conserve <code>fun</code> main() et la déclaration de <code>taskCount</code>. Remplace <code>println</code>(<code>taskCount</code>) par une boucle for qui affiche chaque numéro de 1 à <code>taskCount</code> inclus, sur une ligne séparée. Après cette boucle, affiche une seule ligne contenant ---.</p>
+<p class=lesson-text>Ajoute une deuxième boucle for qui affiche chaque numéro de <code>taskCount</code> à 1 inclus, dans l’ordre décroissant. Utilise <code>taskCount</code> comme borne dans les deux boucles. Ne recopie pas les numéros un par un.</p>
+<p class=lesson-text>Exécute le programme avec <code>taskCount</code> égal à 5, puis modifie sa déclaration pour lui donner la valeur 2 et relance le programme. Fais de même avec 0. Compare chaque sortie aux critères ci-dessous. Rétablis <code>taskCount</code> à 5.</p>
+<h5>Critères de réussite observables</h5>
+<p class=lesson-text>Ton fichier <code>Main.kt</code> terminé contient deux boucles for et une seule instruction d’affichage du séparateur, placée en dehors des deux boucles.</p>
+<p class=lesson-text>Avec <code>taskCount</code> égal à 5, la console affiche exactement ces 11 lignes.</p>
+<h5>Résultat attendu</h5>
+<pre class=lesson-code><code>1
+2
+3
+4
+5
+---
+5
+4
+3
+2
+1</code></pre>
+<p class=lesson-text>Avec <code>taskCount</code> égal à 2, elle affiche exactement ces cinq lignes.</p>
+<h5>Résultat attendu</h5>
+<pre class=lesson-code><code>1
+2
+---
+2
+1</code></pre>
+<p class=lesson-text>Avec <code>taskCount</code> égal à 0, elle affiche uniquement ---.</p>
+<h5>Défi facultatif</h5>
+<p class=lesson-text>Prévois et vérifie la sortie avec <code>taskCount</code> égal à 1. Tu dois obtenir 1, ---, puis 1 sur trois lignes séparées. Rétablis 5.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Quiz sur les intervalles et les boucles</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Réponds individuellement aux trois questions. Justifie chaque réponse en énumérant les valeurs parcourues ou en repérant les instructions situées entre les accolades.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Contrôler les bornes et le séparateur</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare ton programme au corrigé commenté. Si un numéro manque ou apparaît en trop, note les deux bornes et déroule chaque passage à la main. Vérifie la position du séparateur. Tu peux comparer tes prévisions avec celles d’un binôme ou expliquer ton raisonnement à voix haute en autonomie.</p>
+<p class=lesson-text>Corrige les éventuels écarts et recommence le test concerné. Explique pourquoi le séparateur apparaît encore lorsque <code>taskCount</code> vaut 0.</p>
+</section>
+<h3>Indices</h3><details><summary>Indice 1</summary><p class=lesson-text>Décris d’abord les deux parcours en pseudocode. Quel est le premier numéro de chaque parcours et quel est le dernier ? Quelle instruction doit s’exécuter une seule fois ?</p></details><details><summary>Indice 2</summary><p class=lesson-text>Utilise 1..taskCount pour avancer et <code>taskCount</code> downTo 1 pour reculer. Les deux expressions incluent leurs bornes lorsque le parcours est possible.</p></details><details><summary>Indice 3</summary><p class=lesson-text>Écris for (taskNumber in 1..taskCount) avec <code>println</code>(taskNumber) entre les accolades. Ferme la boucle avant <code>println</code>("---"). Reprends la même structure avec <code>taskCount</code> downTo 1 pour la deuxième boucle.</p></details>
+<details class=solution><summary>Corrigé</summary><pre class=lesson-code><code>// Main.kt
 fun main() {
     val taskCount = 5
 
@@ -199,7 +226,9 @@ fun main() {
     // Seul le séparateur est alors affiché.
     // 4. If taskCount is 0, 1..0 and 0 downTo 1 are empty.
     // Only the separator is printed in that case.
-}</code></pre></details></section>
+}</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Passer au quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Quelles valeurs affiche la boucle for (n in 2..5) { println(n) } ?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

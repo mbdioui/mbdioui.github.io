@@ -91,75 +91,55 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prerequisites — None. This is the first lesson in the course. You can draw on your experience of following everyday instructions. You need no programming experience or development software.</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>What changes when you mark a task as done, and what should the user see?</h2>
+<h3 class=prereq>Prerequisites</h3>
+<p class=lesson-text>None. This is the first lesson in the course. You can draw on your experience of following everyday instructions. You need no programming experience or development software.</p>
+<h3 class=topic><span>01</span>Inputs, processing and output</h3>
 <p class=lesson-text>Think about a meeting you might organise. What information would you need before starting? What would you check to confirm that the preparations were complete?</p>
 <p class=lesson-text>An algorithm is a sequence of precise instructions arranged in an order that produces a result. Three questions help you describe it.</p>
-<p class=lesson-text>• Inputs (INPUT) — What information do you have at the start?</p>
-<p class=lesson-text>• Processing (PROCESS) — What action do you perform on that information?</p>
-<p class=lesson-text>• Output (OUTPUT) — What result do you want to present?</p>
+<ul><li>Inputs (INPUT) — What information do you have at the start?</li><li>Processing (PROCESS) — What action do you perform on that information?</li><li>Output (OUTPUT) — What result do you want to present?</li></ul>
 <p class=lesson-text>Pseudocode is a way to write instructions in simple words without learning the rules of a programming language. You can follow each instruction by hand.</p>
-<p class=lesson-text>Understanding a TaskFlow record</p>
+<h3 class=topic><span>02</span>Understanding a TaskFlow record</h3>
 <p class=lesson-text>Task represents a task record. Each named piece of information in the record is called a field.</p>
-<p class=lesson-text>• id is a whole number that identifies the task.</p>
-<p class=lesson-text>• title is the text that names the task.</p>
-<p class=lesson-text>• isCompleted indicates whether the task is completed. true means completed and false means incomplete.</p>
-<p class=lesson-text>• description is optional additional text. It may be absent.</p>
+<ul><li>id is a whole number that identifies the task.</li><li>title is the text that names the task.</li><li><code>isCompleted</code> indicates whether the task is completed. <code>true</code> means completed and <code>false</code> means incomplete.</li><li>description is optional additional text. It may be absent.</li></ul>
 <p class=lesson-text>A dot selects a field in a record. Task.title refers to the title and Task.isCompleted refers to the status. In the starting data, the equals sign links a field to its value. Quotation marks identify text and disappear when the text is displayed.</p>
-<p class=lesson-text>Reading pseudocode</p>
-<p class=lesson-text>• READ reads supplied information.</p>
-<p class=lesson-text>• SET … TO assigns a value to a field.</p>
-<p class=lesson-text>• DISPLAY shows the current value on a new line.</p>
-<p class=lesson-text>Reading or displaying a field leaves its value unchanged. To check what happens, write down the field values after each instruction. This sequence of notes is called a trace. Keep the displayed lines separate so you can compare what the record contains with what the user sees. Before continuing, choose a field and describe what you would need to do to change it. Which instruction would let you check its new value?</p>
-<p class=lesson-text>Guided example — Rename a task</p>
-<p class=lesson-text>Task 102 has the title “Buy supplies”. Its status is false and its description is absent. A separate input called newTitle contains the text “Buy paper”. The goal is to replace the current title and display the new one.</p>
-<p class=lesson-text>RenameTask.txt</p>
-<p class=lesson-text>INPUT
+<h3 class=topic><span>03</span>Reading pseudocode</h3>
+<ul><li>READ reads supplied information.</li><li>SET … TO assigns a value to a field.</li><li>DISPLAY shows the current value on a new line.</li></ul>
+<p class=lesson-text>Reading or displaying a field leaves its value unchanged. To check what happens, write down the field values after each instruction. This sequence of notes is called a trace. Keep the displayed lines separate so you can compare what the record contains with what the user sees.</p>
+<p class=lesson-text>Before continuing, choose a field and describe what you would need to do to change it. Which instruction would let you check its new value?</p>
+<h3 class=topic><span>04</span>Guided example — Rename a task</h3>
+<p class=lesson-text>Task 102 has the title “Buy supplies”. Its status is <code>false</code> and its description is absent. A separate input called newTitle contains the text “Buy paper”. The goal is to replace the current title and display the new one.</p>
+<pre class=lesson-code><code>RenameTask.txt
+
+INPUT
 READ Task
-READ newTitle</p>
-<p class=lesson-text>PROCESS
-SET Task.title TO newTitle</p>
-<p class=lesson-text>OUTPUT
-DISPLAY Task.title</p>
+READ newTitle
+
+PROCESS
+SET Task.title TO newTitle
+
+OUTPUT
+DISPLAY Task.title</code></pre>
 <p class=lesson-text>Pause here. Write down your prediction before reading the guided solution.</p>
-<p class=lesson-text>Guided solution</p>
-<p class=lesson-text>1. READ Task gives you the record with the title “Buy supplies”. READ newTitle gives you the replacement text “Buy paper”.</p>
-<p class=lesson-text>2. SET Task.title TO newTitle replaces the current title with the supplied text.</p>
-<p class=lesson-text>3. DISPLAY Task.title reads the updated field and displays one line.</p>
-<p class=lesson-text>Expected output</p>
-<p class=lesson-text>Buy paper</p>
-<p class=lesson-text>The identifier remains 102, the status remains false and the description remains absent. If your prediction differs, find the first instruction where your trace and the explanation diverge. This gives you a specific step to revisit.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine making filter coffee. The water and ground coffee are the inputs. Heating the water and passing it through the grounds make up the processing stage. The coffee in the cup is the output. You can describe these three stages before choosing a coffee maker.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Mark a task as completed</h3><p class=lesson-text>In this fictional scenario, a multilingual team in Luxembourg uses TaskFlow to coordinate meeting preparations. The task “Prepare meeting” has just been completed. The team wants to see its title followed by confirmation of its updated status. The supplied record contains all the information you need. Both language versions use the same English text values.</p>
-<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Explore the request (5 min)
-Read the meeting scenario and the starting record. In your own words, describe what you know at the start, what needs to change and what the team wants to see.</p>
-<p class=lesson-text>2. Identify the three stages (10 min)
-Read the theory up to the heading “Guided example — Rename a task”. Stop at that heading. Read the coffee analogy and identify the inputs, processing and output of another familiar activity. Then explain the role of each of the four fields in the starting record.</p>
-<p class=lesson-text>3. Predict and check a result (8 min)
-Read the guided example scenario and the RenameTask.txt pseudocode. Stop before “Guided solution”. Write down the title you expect to see. Follow the instructions by hand and record the title before and after processing. Identify the three fields that stay the same. Now read the guided solution and compare it with your prediction.</p>
-<p class=lesson-text>4. Write your algorithm (12 min)
-Copy TaskFlow_Start.txt onto paper or into a text editor. Replace each question mark with one or more instructions. Read the supplied record under INPUT. Mark the task as completed under PROCESS. Under OUTPUT, display its title and then its updated status on a separate line. Follow the instructions by hand. Record all four field values after each instruction and write down the output separately. Use the three hints in order if needed.
-Optional challenge — Start again with isCompleted already set to true. Predict the output and check it without adding any instructions. Then try the original scenario with no description.</p>
-<p class=lesson-text>5. Take the quiz (5 min)
-Answer the three questions individually. For each answer, identify the field or instruction that supports your choice.</p>
-<p class=lesson-text>6. Review and correct your work (5 min)
-Compare your pseudocode, trace and output with TaskFlow_Solution.txt. Work independently or with a partner. In pairs, take turns reading an instruction and explaining its effect on the record. If you find a difference, return to the first instruction where it appears, make a correction and try again. You can revise your work as often as needed.</p>
-<p class=lesson-text>Deliverable and acceptance criteria</p>
-<p class=lesson-text>• Present your completed pseudocode, a trace of the four fields and the two output lines.</p>
-<p class=lesson-text>• INPUT, PROCESS and OUTPUT appear in that order.</p>
-<p class=lesson-text>• READ Task reads the supplied record with id 101.</p>
-<p class=lesson-text>• In the original scenario, only isCompleted changes from false to true.</p>
-<p class=lesson-text>• The identifier remains 101, the title remains “Prepare meeting” and the description remains “Print agenda”.</p>
-<p class=lesson-text>• Both DISPLAY instructions read fields from the record.</p>
-<p class=lesson-text>• The output contains exactly these two lines in order</p>
-<p class=lesson-text>Prepare meeting
-true</p>
-<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>TaskFlow_Start.txt
+<h4>Guided solution</h4>
+<ol><li>READ Task gives you the record with the title “Buy supplies”. READ newTitle gives you the replacement text “Buy paper”.</li><li>SET Task.title TO newTitle replaces the current title with the supplied text.</li><li>DISPLAY Task.title reads the updated field and displays one line.</li></ol>
+<h4>Expected output</h4>
+<pre class=lesson-code><code>Buy paper</code></pre>
+<p class=lesson-text>The identifier remains 102, the status remains <code>false</code> and the description remains absent. If your prediction differs, find the first instruction where your trace and the explanation diverge. This gives you a specific step to revisit.</p>
+<aside class=lesson-analogie><h3>An analogy</h3><p class=lesson-text>Imagine making filter coffee. The water and ground coffee are the inputs. Heating the water and passing it through the grounds make up the processing stage. The coffee in the cup is the output. You can describe these three stages before choosing a coffee maker.</p></aside>
+<a class=lesson-next href="#tab-exercise">Start the exercise →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Mark a task as completed</h2><p class=lesson-text>In this fictional scenario, a multilingual team in Luxembourg uses TaskFlow to coordinate meeting preparations. The task “Prepare meeting” has just been completed. The team wants to see its title followed by confirmation of its updated status.</p>
+<p class=lesson-text>The supplied record contains all the information you need. Both language versions use the same English text values.</p>
+<details class=starter open><summary>Starting point</summary><pre class=lesson-code><code>TaskFlow_Start.txt
 
 Task
   id = 101
@@ -174,11 +154,44 @@ PROCESS
   ?
 
 OUTPUT
-  ?</code></pre>
-<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Look at the four fields in the starting record. Which one tells you whether the task is completed? Which three should stay the same?</p>
-<p class=lesson-text>2. Start with READ Task under INPUT. Under PROCESS, use SET … TO to change Task.isCompleted. Which value means completed?</p>
-<p class=lesson-text>3. Write SET Task.isCompleted TO true under PROCESS. Under OUTPUT, write DISPLAY Task.title followed by DISPLAY Task.isCompleted on the next line.</p>
-<details><summary>Solution</summary><pre class=lesson-code><code>TaskFlow_Solution.txt
+  ?</code></pre></details>
+<div class=practice-plan><h3>Lesson plan</h3><span>6 steps · 45 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Read the meeting task</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Read the meeting scenario and the starting record. In your own words, describe what you know at the start, what needs to change and what the team wants to see.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Identify inputs, processing and output</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Read the theory up to the heading “Guided example — Rename a task”. Stop at that heading. Read the coffee analogy and identify the inputs, processing and output of another familiar activity. Then explain the role of each of the four fields in the starting record.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Predict the new title in RenameTask.txt</span><span class=step-time>8 min</span></h4>
+<p class=lesson-text>Read the guided example scenario and the <code>RenameTask.txt</code> pseudocode. Stop before “Guided solution”. Write down the title you expect to see. Follow the instructions by hand and record the title before and after processing.</p>
+<p class=lesson-text>Identify the three fields that stay the same. Now read the guided solution and compare it with your prediction.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Write the steps to complete the task</span><span class=step-time>12 min</span></h4>
+<p class=lesson-text>Copy <code>TaskFlow_Start.txt</code> onto paper or into a text editor. Replace each question mark with one or more instructions. Read the supplied record under INPUT. Mark the task as completed under PROCESS. Under OUTPUT, display its title and then its updated status on a separate line.</p>
+<p class=lesson-text>Follow the instructions by hand. Record all four field values after each instruction and write down the output separately. Use the three hints in order if needed.</p>
+<h5>Optional challenge</h5>
+<p class=lesson-text>Start again with <code>isCompleted</code> already set to <code>true</code>. Predict the output and check it without adding any instructions. Then try the original scenario with no description.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Quiz on the task record</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Answer the three questions individually. For each answer, identify the field or instruction that supports your choice.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Check the trace against the output</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare your pseudocode, trace and output with <code>TaskFlow_Solution.txt</code>. Work independently or with a partner. In pairs, take turns reading an instruction and explaining its effect on the record. If you find a difference, return to the first instruction where it appears, make a correction and try again.</p>
+<p class=lesson-text>You can revise your work as often as needed.</p>
+<h5>Deliverable and acceptance criteria</h5>
+<ul><li>Present your completed pseudocode, a trace of the four fields and the two output lines.</li><li>INPUT, PROCESS and OUTPUT appear in that order.</li><li>READ Task reads the supplied record with id 101.</li><li>In the original scenario, only <code>isCompleted</code> changes from <code>false</code> to <code>true</code>.</li><li>The identifier remains 101, the title remains “Prepare meeting” and the description remains “Print agenda”.</li><li>Both DISPLAY instructions read fields from the record.</li><li>The output contains exactly these two lines in order</li></ul>
+<h5>Expected output</h5>
+<pre class=lesson-code><code>Prepare meeting
+true</code></pre>
+</section>
+<h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>Look at the four fields in the starting record. Which one tells you whether the task is completed? Which three should stay the same?</p></details><details><summary>Hint 2</summary><p class=lesson-text>Start with READ Task under INPUT. Under PROCESS, use SET … TO to change Task.isCompleted. Which value means completed?</p></details><details><summary>Hint 3</summary><p class=lesson-text>Write SET Task.isCompleted TO <code>true</code> under PROCESS. Under OUTPUT, write DISPLAY Task.title followed by DISPLAY Task.isCompleted on the next line.</p></details>
+<details class=solution><summary>Solution</summary><pre class=lesson-code><code>TaskFlow_Solution.txt
 
 Task
   id = 101
@@ -229,7 +242,9 @@ instruction ne modifie ni n’affiche ce champ.
 EN — If isCompleted is already true, assigning true keeps that value. Both output
 lines stay the same. In the original scenario without a description, the
 description field remains absent and the output stays the same because no
-instruction changes or displays that field.</code></pre></details></section>
+instruction changes or displays that field.</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Take the quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>What is the input to the algorithm in the meeting exercise?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

@@ -91,57 +91,49 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Prerequisites
-You completed the console task management challenge in lesson 0.2.3. You can declare variables, call functions and run a Kotlin console program.</p>
-<p class=lesson-text>Preparing the workstation before the lesson
-Use a computer compatible with Android Studio, with sufficient disk space, virtualization enabled (this lets the processor speed up virtual device execution) and Internet access. The following tools and resources must already be available for the planned timing. Android Studio must be installed. The Android SDK, the collection of Android development tools and platforms, must include the compilation platform required by the selected template, Platform-Tools to communicate with the device, the required Build-Tools to compile resources and prepare the installation package, and Android Emulator to run the virtual phone. Download a system image in advance. It contains the version of Android used by the virtual phone. Choose Android 15 (API level 35, the number identifying this platform version). Check that the image architecture matches your processor, for example x86_64 for a 64-bit Intel or AMD processor, or arm64-v8a for a 64-bit ARM processor. The Gradle distribution (the build software packaged with its files), plugins (extensions that add features to Gradle) and dependencies required by the template must also be available locally. Dependencies are external libraries or components used by the project. Additional downloads and machine performance can affect the timing. You will create one TaskFlow project and one virtual device during the exercise.</p>
-<p class=lesson-text>From the console to Android
-In the console challenge, main() started your Kotlin program. In this Android project, the system starts an activity, a component that hosts the application screen. The generated MainActivity.kt file contains that activity.</p>
-<p class=lesson-text>Jetpack Compose is a toolkit for describing an interface with Kotlin functions. Material 3 provides visual components and design conventions for that interface. Text is a component that displays text. The template supplies the interface, so you only need to follow the displayed message. A preview is an example of the interface shown in the editor. It can use its own sample values. You will study Compose in module 1.3.</p>
-<p class=lesson-text>The development tools
-Android Studio brings together the code editor, project settings and run commands.</p>
-<p class=lesson-text>SDK Manager installs Android SDK components. An API level is a number identifying a version of the Android platform. minSdk specifies the oldest API level supported by the application. compileSdk identifies the platform used to compile its code. These values can differ. Gradle organizes the build. Its Android plugin adds the steps needed to compile the code and create an installation package. Kotlin DSL is the Kotlin-based syntax used to write Gradle configuration files. Synchronization allows Android Studio to load the project configuration and resolve dependencies. Successful synchronization is a first check. Running the application also requires a successful build, installation and launch. You will explore configuration in greater depth later.</p>
-<p class=lesson-text>The emulator runs a virtual Android phone. Device Manager combines a hardware profile with a system image containing Android. Choose an image compatible with your computer's processor and with an API level at least as high as minSdk. The API 35 image runs Android 15. It is separate from the SDK platform used for compilation. An application can compile against a different platform and run on this image if it supports API 35.</p>
-<p class=lesson-text>Three files to locate</p>
-<p class=lesson-text>• app/src/main/java/com/example/taskflow/MainActivity.kt contains the main activity and generated interface. A java source directory can contain Kotlin files. Some projects use a kotlin directory instead.</p>
-<p class=lesson-text>• app/build.gradle.kts configures the app module, the part of the project that produces the application. It contains SDK settings and dependency declarations or references.</p>
-<p class=lesson-text>• settings.gradle.kts declares the project's modules and other project-wide settings.</p>
-<p class=lesson-text>Guided reading before launch
-Suppose Greeting receives name = "Android" and passes "Hello $name!" to Text. Kotlin inserts the value of name, producing "Hello Android!". Predict the result if name becomes "TaskFlow". Which tool will show the running application? Check your prediction in the TaskFlow project after creating and starting the virtual device in step 5.</p>
-<p class=lesson-text>Menu labels, generated code and source directories can vary with the Android Studio version. Follow the actual code used by the activity. If the template uses Text directly, change its text argument. You do not need to create the Task model yet. It will later contain id of type Long, title of type String, isCompleted of type Boolean and an optional description of type String?.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine setting up a workshop. Android Studio is your workspace. The SDK supplies Android-compatible tools and parts. Gradle follows the assembly instructions to produce an installable application. The emulator acts as the phone on which you inspect the result. If something goes wrong, identify which part of the workshop is involved.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Create and launch your first TaskFlow project</h3><p class=lesson-text>You have completed the console version of TaskFlow. Imagine joining an Android development team in Luxembourg. You need to reproduce the project's development environment and demonstrate that you can run a first version locally. Your deliverable is a TaskFlow project that displays a personalized welcome message on a virtual phone. No personal information or real tasks are needed.</p>
-<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Explore the tools (5 min)
-Review the four tools described in the theory section. Match each action to a tool before checking your answers — editing Kotlin, installing an Android platform, building the application and running a virtual phone. Predict what Greeting(name = "TaskFlow") will display if its body uses "Hello $name!".</p>
-<p class=lesson-text>2. Create TaskFlow (5 min)
-Open Android Studio and choose New Project &gt; Empty Activity with Jetpack Compose. Enter TaskFlow as the project name and com.example.taskflow as the package. Use Kotlin, Minimum SDK API 26 and Kotlin DSL. Keep the other suggested settings and finish creating the project.</p>
-<p class=lesson-text>3. Check the SDK and synchronize (4 min)
-Open app/build.gradle.kts and identify minSdk and compileSdk. In SDK Manager, check that the platform corresponding to compileSdk, Android SDK Platform-Tools, the required Build-Tools and Android Emulator are installed. SDK Platform 35 is required if compileSdk is 35. Wait for Gradle synchronization to finish successfully. If it fails, read the first error before proceeding.</p>
-<p class=lesson-text>4. Inspect the project (3 min)
-Locate MainActivity.kt, app/build.gradle.kts and settings.gradle.kts. Explain the role of each file. Confirm that Material 3 is present by finding an import beginning with
-androidx.compose.material3 in the generated code or the corresponding dependency in the app module. Leave the configuration unchanged.</p>
-<p class=lesson-text>5. Prepare the virtual phone (6 min)
-In Device Manager, create a Pixel 6 virtual device. If that profile is unavailable, choose another compatible phone profile. Select the previously downloaded Android 15 API 35 system image compatible with your processor. Finish creating the device, start it and wait for the Android home screen.</p>
-<p class=lesson-text>6. Run the guided example (4 min)
-Select the app run configuration and your running virtual device. Click Run. Observe the initial application message. In MainActivity.kt, find the code used by the activity to display it. Compare the argument passed to Greeting with the text on the screen. If the template uses Text directly, locate its text argument.</p>
-<p class=lesson-text>7. Personalize and relaunch (6 min)
-In the activity's Greeting call, replace "Android" with "TaskFlow" and preserve the other arguments. Check that Greeting uses text = "Hello $name!". Adapt that argument if the generated format differs. If the activity uses Text directly, set text = "Hello TaskFlow!" and preserve the other arguments. Click Run, check the message, then select Stop followed by Run and check it again.</p>
-<p class=lesson-text>8. Check, complete the quiz and correct your work (7 min)
-Compare your project with the five criteria below. Answer the three quiz questions, then read the explanations. Use the solution to correct any discrepancies and repeat the affected check. A failed attempt can help you identify the stage to investigate. If working in pairs, take turns explaining the role of a file and checking the other person's result.
-Observable acceptance criteria</p>
-<p class=lesson-text>• The TaskFlow project is open with package com.example.taskflow and uses Compose Material</p>
-<p class=lesson-text>3.</p>
-<p class=lesson-text>• minSdk is 26, the platform required by compileSdk is installed and Gradle synchronization finishes without errors.</p>
-<p class=lesson-text>• You can locate the three requested files and explain the role of each.</p>
-<p class=lesson-text>• The virtual device runs Android 15 API 35 and displays the Android home screen before launch.</p>
-<p class=lesson-text>• The build succeeds and the application displays exactly "Hello TaskFlow!" on the emulator, including after Stop followed by Run.</p>
-<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>TaskFlow — 1.1.1
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Follow a Compose app from a new Android Studio project to its first screen.</h2>
+<h3 class=prereq>Prerequisites</h3>
+<p class=lesson-text>You completed the console task management challenge in lesson 0.2.3. You can declare variables, call functions and run a Kotlin console program.</p>
+<h3 class=topic><span>01</span>Preparing the workstation before the lesson</h3>
+<p class=lesson-text>Use a computer compatible with Android Studio, with sufficient disk space, virtualization enabled (this lets the processor speed up virtual device execution) and Internet access. The following tools and resources must already be available for the planned timing.</p>
+<p class=lesson-text>Android Studio must be installed. The Android SDK, the collection of Android development tools and platforms, must include the compilation platform required by the selected template, Platform-Tools to communicate with the device, the required Build-Tools to compile resources and prepare the installation package, and Android Emulator to run the virtual phone.</p>
+<p class=lesson-text>Download a system image in advance. It contains the version of Android used by the virtual phone. Choose Android 15 (API level 35, the number identifying this platform version). Check that the image architecture matches your processor, for example x86_64 for a 64-bit Intel or AMD processor, or arm64-v8a for a 64-bit ARM processor.</p>
+<p class=lesson-text>The Gradle distribution (the build software packaged with its files), plugins (extensions that add features to Gradle) and dependencies required by the template must also be available locally. Dependencies are external libraries or components used by the project.</p>
+<p class=lesson-text>Additional downloads and machine performance can affect the timing. You will create one TaskFlow project and one virtual device during the exercise.</p>
+<h3 class=topic><span>02</span>From the console to Android</h3>
+<p class=lesson-text>In the console challenge, main() started your Kotlin program. In this Android project, the system starts an activity, a component that hosts the application screen. The generated <code>MainActivity.kt</code> file contains that activity.</p>
+<p class=lesson-text>Jetpack Compose is a toolkit for describing an interface with Kotlin functions. Material 3 provides visual components and design conventions for that interface. Text is a component that displays text. The template supplies the interface, so you only need to follow the displayed message.</p>
+<p class=lesson-text>A preview is an example of the interface shown in the editor. It can use its own sample values. You will study Compose in module 1.3.</p>
+<h3 class=topic><span>03</span>The development tools</h3>
+<p class=lesson-text>Android Studio brings together the code editor, project settings and run commands.</p>
+<p class=lesson-text>SDK Manager installs Android SDK components. An API level is a number identifying a version of the Android platform. <code>minSdk</code> specifies the oldest API level supported by the application. <code>compileSdk</code> identifies the platform used to compile its code.</p>
+<p class=lesson-text>These values can differ.</p>
+<p class=lesson-text>Gradle organizes the build. Its Android plugin adds the steps needed to compile the code and create an installation package. Kotlin DSL is the Kotlin-based syntax used to write Gradle configuration files. Synchronization allows Android Studio to load the project configuration and resolve dependencies.</p>
+<p class=lesson-text>Successful synchronization is a first check. Running the application also requires a successful build, installation and launch. You will explore configuration in greater depth later.</p>
+<p class=lesson-text>The emulator runs a virtual Android phone. Device Manager combines a hardware profile with a system image containing Android. Choose an image compatible with your computer's processor and with an API level at least as high as <code>minSdk</code>.</p>
+<p class=lesson-text>The API 35 image runs Android 15. It is separate from the SDK platform used for compilation. An application can compile against a different platform and run on this image if it supports API 35.</p>
+<h3 class=topic><span>04</span>Three files to locate</h3>
+<ul><li>app/src/main/java/com/example/taskflow/<code>MainActivity.kt</code> contains the main activity and generated interface. A java source directory can contain Kotlin files. Some projects use a kotlin directory instead.</li><li>app/build.gradle.kts configures the app module, the part of the project that produces the application. It contains SDK settings and dependency declarations or references.</li><li>settings.gradle.kts declares the project's modules and other project-wide settings.</li></ul>
+<h3 class=topic><span>05</span>Guided reading before launch</h3>
+<p class=lesson-text>Suppose Greeting receives name = "Android" and passes "Hello $name!" to Text. Kotlin inserts the value of name, producing "Hello Android!". Predict the result if name becomes "TaskFlow". Which tool will show the running application?</p>
+<p class=lesson-text>Check your prediction in the TaskFlow project after creating and starting the virtual device in step 5.</p>
+<p class=lesson-text>Menu labels, generated code and source directories can vary with the Android Studio version. Follow the actual code used by the activity. If the template uses Text directly, change its text argument. You do not need to create the Task model yet.</p>
+<p class=lesson-text>It will later contain id of type <code>Long</code>, title of type <code>String</code>, <code>isCompleted</code> of type <code>Boolean</code> and an optional description of type <code>String?</code>.</p>
+<aside class=lesson-analogie><h3>An analogy</h3><p class=lesson-text>Imagine setting up a workshop. Android Studio is your workspace. The SDK supplies Android-compatible tools and parts. Gradle follows the assembly instructions to produce an installable application. The emulator acts as the phone on which you inspect the result.</p>
+<p class=lesson-text>If something goes wrong, identify which part of the workshop is involved.</p></aside>
+<a class=lesson-next href="#tab-exercise">Start the exercise →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Create and launch your first TaskFlow project</h2><p class=lesson-text>You have completed the console version of TaskFlow. Imagine joining an Android development team in Luxembourg. You need to reproduce the project's development environment and demonstrate that you can run a first version locally.</p>
+<p class=lesson-text>Your deliverable is a TaskFlow project that displays a personalized welcome message on a virtual phone. No personal information or real tasks are needed.</p>
+<details class=starter open><summary>Starting point</summary><pre class=lesson-code><code>TaskFlow — 1.1.1
 
 FR — État initial
 Android Studio et les ressources indiquées dans les prérequis sont disponibles.
@@ -177,11 +169,51 @@ dans le projet généré. Les points d’interrogation représentent des résult
 déterminer, pas du code à saisir.
 EN — The kotlin directory may replace java. Read the actual compileSdk value from
 the generated project. The question marks represent results to determine, not code
-to enter.</code></pre>
-<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Separate the stages. SDK Manager prepares the Android components, Gradle handles the build and Device Manager prepares the virtual phone.</p>
-<p class=lesson-text>2. If the application does not launch, check that synchronization succeeded, the installed platform matches compileSdk and the virtual device has finished starting. Read the first relevant error in the Sync or Build window.</p>
-<p class=lesson-text>3. In MainActivity.kt, find the Greeting call inside MainActivity, outside the preview. Set name = "TaskFlow" and check that Greeting uses text = "Hello $name!". If Text is used directly, set text = "Hello TaskFlow!". Preserve the other arguments and click Run.</p>
-<details><summary>Solution</summary><pre class=lesson-code><code>TaskFlow — 1.1.1
+to enter.</code></pre></details>
+<div class=practice-plan><h3>Lesson plan</h3><span>8 steps · 40 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Match each Android tool to its role</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Review the four tools described in the theory section. Match each action to a tool before checking your answers — editing Kotlin, installing an Android platform, building the application and running a virtual phone.</p>
+<p class=lesson-text>Predict what Greeting(name = "TaskFlow") will display if its body uses "Hello $name!".</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Create TaskFlow in Android Studio</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Open Android Studio and choose New Project &gt; Empty Activity with Jetpack Compose. Enter TaskFlow as the project name and com.example.taskflow as the package. Use Kotlin, Minimum SDK API 26 and Kotlin DSL. Keep the other suggested settings and finish creating the project.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Check SDK versions and sync Gradle</span><span class=step-time>4 min</span></h4>
+<p class=lesson-text>Open app/build.gradle.kts and identify <code>minSdk</code> and <code>compileSdk</code>. In SDK Manager, check that the platform corresponding to <code>compileSdk</code>, Android SDK Platform-Tools, the required Build-Tools and Android Emulator are installed.</p>
+<p class=lesson-text>SDK Platform 35 is required if <code>compileSdk</code> is 35. Wait for Gradle synchronization to finish successfully. If it fails, read the first error before proceeding.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Locate the three project files</span><span class=step-time>3 min</span></h4>
+<p class=lesson-text>Locate <code>MainActivity.kt</code>, app/build.gradle.kts and settings.gradle.kts. Explain the role of each file. Confirm that Material 3 is present by finding an import beginning with androidx.compose.material3 in the generated code or the corresponding dependency in the app module.</p>
+<p class=lesson-text>Leave the configuration unchanged.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Start a virtual Pixel 6</span><span class=step-time>6 min</span></h4>
+<p class=lesson-text>In Device Manager, create a Pixel 6 virtual device. If that profile is unavailable, choose another compatible phone profile. Select the previously downloaded Android 15 API 35 system image compatible with your processor.</p>
+<p class=lesson-text>Finish creating the device, start it and wait for the Android home screen.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Launch the app on the emulator</span><span class=step-time>4 min</span></h4>
+<p class=lesson-text>Select the app run configuration and your running virtual device. Click Run. Observe the initial application message. In <code>MainActivity.kt</code>, find the code used by the activity to display it. Compare the argument passed to Greeting with the text on the screen.</p>
+<p class=lesson-text>If the template uses Text directly, locate its text argument.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>7</span><span>Customize the greeting and run again</span><span class=step-time>6 min</span></h4>
+<p class=lesson-text>In the activity's Greeting call, replace "Android" with "TaskFlow" and preserve the other arguments. Check that Greeting uses text = "Hello $name!". Adapt that argument if the generated format differs. If the activity uses Text directly, set text = "Hello TaskFlow!" and preserve the other arguments.</p>
+<p class=lesson-text>Click Run, check the message, then select Stop followed by Run and check it again.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>8</span><span>Check the five criteria and take the quiz</span><span class=step-time>7 min</span></h4>
+<p class=lesson-text>Compare your project with the five criteria below. Answer the three quiz questions, then read the explanations. Use the solution to correct any discrepancies and repeat the affected check. A failed attempt can help you identify the stage to investigate.</p>
+<p class=lesson-text>If working in pairs, take turns explaining the role of a file and checking the other person's result.</p>
+<h5>Observable acceptance criteria</h5>
+<ul><li>The TaskFlow project is open with package com.example.taskflow and uses Compose Material 3.</li><li><code>minSdk</code> is 26, the platform required by <code>compileSdk</code> is installed and Gradle synchronization finishes without errors.</li><li>You can locate the three requested files and explain the role of each.</li><li>The virtual device runs Android 15 API 35 and displays the Android home screen before launch.</li><li>The build succeeds and the application displays exactly "Hello TaskFlow!" on the emulator, including after Stop followed by Run.</li></ul>
+</section>
+<h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>Separate the stages. SDK Manager prepares the Android components, Gradle handles the build and Device Manager prepares the virtual phone.</p></details><details><summary>Hint 2</summary><p class=lesson-text>If the application does not launch, check that synchronization succeeded, the installed platform matches <code>compileSdk</code> and the virtual device has finished starting. Read the first relevant error in the Sync or Build window.</p></details><details><summary>Hint 3</summary><p class=lesson-text>In <code>MainActivity.kt</code>, find the Greeting call inside MainActivity, outside the preview. Set name = "TaskFlow" and check that Greeting uses text = "Hello $name!". If Text is used directly, set text = "Hello TaskFlow!". Preserve the other arguments and click Run.</p></details>
+<details class=solution><summary>Solution</summary><pre class=lesson-code><code>TaskFlow — 1.1.1
 
 FR / EN — Associations des outils / Tool matches
 Modifier du Kotlin / Edit Kotlin → Android Studio
@@ -282,7 +314,9 @@ insufficient.
 
 FR / EN — Résultat attendu / Expected result
 Run &gt; Hello TaskFlow!
-Stop &gt; Run &gt; Hello TaskFlow!</code></pre></details></section>
+Stop &gt; Run &gt; Hello TaskFlow!</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Take the quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>Which tool lets you install a missing Android SDK platform for your project?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>

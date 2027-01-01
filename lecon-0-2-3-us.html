@@ -91,40 +91,42 @@
     <section class="lesson-content section-padding">
       <div class=container>
 
-<nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
+<div class=study-nav><nav class=lesson-tabs><a class="lesson-tabs__btn" href="#tab-theory"><i class="fa fa-book" aria-hidden=true></i> Theory</a>
 <a class="lesson-tabs__btn" href="#tab-exercise"><i class="fa fa-code" aria-hidden=true></i> Exercise</a>
 <a class="lesson-tabs__btn" href="#tab-quiz"><i class="fa fa-question-circle" aria-hidden=true></i> Quiz</a>
 <a class="lesson-tabs__btn" href="#tab-errors"><i class="fa fa-exclamation-triangle" aria-hidden=true></i> Common errors</a>
-<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav>
+<a class="lesson-tabs__btn" href="#tab-resume"><i class="fa fa-list-alt" aria-hidden=true></i> Summary</a></nav></div>
         <div class=lesson-panels>
-      <section id=tab-theory class="lesson-panel is-active"><p class=lesson-text>Module 0.2 — Logic and functions</p>
-<p class=lesson-text>Prerequisites
-You can declare variables with val and var, use Int, String and Boolean, write an if condition, loop over a range and define a function with parameters and a return value. You can run a Kotlin console program.</p>
-<p class=lesson-text>In the previous lesson, you counted two completion statuses stored in separate variables. How could you apply the same rule to three tasks without writing a separate condition for each one? First, predict the completed count for true, false, true.</p>
-<p class=lesson-text>Understanding the supplied Kotlin code
-The declaration data class Task provides a model that groups the information for one task. You will study how to define this class in lesson 1.1.4. For now, keep its declaration unchanged.</p>
+      <section id=tab-theory class="lesson-panel is-active"><div class=study>
+<h2>Build a daily progress report using just the Kotlin console.</h2>
+<h3 class=prereq>Prerequisites</h3>
+<p class=lesson-text>You can declare variables with <code>val</code> and <code>var</code>, use <code>Int</code>, <code>String</code> and <code>Boolean</code>, write an if condition, loop over a range and define a function with parameters and a return value. You can run a Kotlin console program.</p>
+<p class=lesson-text>In the previous lesson, you counted two completion statuses stored in separate variables. How could you apply the same rule to three tasks without writing a separate condition for each one? First, predict the completed count for <code>true</code>, <code>false</code>, <code>true</code>.</p>
+<h3 class=topic><span>01</span>Understanding the supplied Kotlin code</h3>
+<p class=lesson-text>The declaration <code>data class</code> Task provides a model that groups the information for one task. You will study how to define this class in lesson 1.1.4. For now, keep its declaration unchanged.</p>
 <p class=lesson-text>Each named piece of information is called a property.</p>
-<p class=lesson-text>• id is an identifier of type Long, an integer type. The L in 1L indicates a Long.</p>
-<p class=lesson-text>• title is text of type String.</p>
-<p class=lesson-text>• isCompleted is a Boolean value. true means complete and false means pending.</p>
-<p class=lesson-text>• description is optional text. String? allows text or null, which indicates an absent description. The default value is null, so you can omit the description when creating a task.</p>
-<p class=lesson-text>The dot lets you read a property. For Task(4L, "Plan", false) stored in a variable named task, task.title gives "Plan" and task.isCompleted gives false.</p>
-<p class=lesson-text>Moving from a range to a list
-A list is an ordered collection of elements. List&lt;Task&gt; means a list whose elements are tasks. The supplied listOf(...) call groups the three tasks in the order written. The expression tasks.size gives their total number. The expression emptyList&lt;Task&gt;() creates an empty list of tasks whose size is zero. You will study collections in more detail in lesson 1.2.2.</p>
-<p class=lesson-text>In a loop such as for (number in 1..3), number takes the values 1, 2 and 3. In for (task in tasks), task takes each task in turn. Each pass through the loop is called an iteration. With the supplied data, the first iteration processes Read, the second Write and the third Review. An empty list produces zero iterations.</p>
-<p class=lesson-text>Building text
-In a Kotlin string, $ inserts the value of a variable and ${...} inserts the result of an expression. If marker contains "[ ]" and task.title contains "Plan", the string "$marker ${task.title}" produces "[ ] Plan". The space between the two inserted values is part of the text. In "${countCompleted(tasks)}/${tasks.size}", the slash is a text character separating two values. No division takes place, so an empty list can produce 0/0.</p>
-<p class=lesson-text>Prepare your algorithm
-Write your own steps before comparing them with this pseudocode.</p>
-<p class=lesson-text>FUNCTION format(task)
+<ul><li>id is an identifier of type <code>Long</code>, an integer type. The L in 1L indicates a <code>Long</code>.</li><li>title is text of type <code>String</code>.</li><li><code>isCompleted</code> is a <code>Boolean</code> value. <code>true</code> means complete and <code>false</code> means pending.</li><li>description is optional text. <code>String?</code> allows text or <code>null</code>, which indicates an absent description. The default value is <code>null</code>, so you can omit the description when creating a task.</li></ul>
+<p class=lesson-text>The dot lets you read a property. For Task(4L, "Plan", <code>false</code>) stored in a variable named task, task.title gives "Plan" and task.isCompleted gives <code>false</code>.</p>
+<h3 class=topic><span>02</span>Moving from a range to a list</h3>
+<p class=lesson-text>A list is an ordered collection of elements. List&lt;Task&gt; means a list whose elements are tasks. The supplied listOf(...) call groups the three tasks in the order written. The expression tasks.size gives their total number.</p>
+<p class=lesson-text>The expression emptyList&lt;Task&gt;() creates an empty list of tasks whose size is zero. You will study collections in more detail in lesson 1.2.2.</p>
+<p class=lesson-text>In a loop such as for (number in 1..3), number takes the values 1, 2 and 3. In for (task in tasks), task takes each task in turn. Each pass through the loop is called an iteration. With the supplied data, the first iteration processes Read, the second Write and the third Review.</p>
+<p class=lesson-text>An empty list produces zero iterations.</p>
+<h3 class=topic><span>03</span>Building text</h3>
+<p class=lesson-text>In a Kotlin string, $ inserts the value of a variable and ${...} inserts the result of an expression. If marker contains "[ ]" and task.title contains "Plan", the string "$marker ${task.title}" produces "[ ] Plan". The space between the two inserted values is part of the text.</p>
+<p class=lesson-text>In "${countCompleted(tasks)}/${tasks.size}", the slash is a text character separating two values. No division takes place, so an empty list can produce 0/0.</p>
+<h3 class=topic><span>04</span>Prepare your algorithm</h3>
+<p class=lesson-text>Write your own steps before comparing them with this pseudocode.</p>
+<pre class=lesson-code><code>FUNCTION format(task)
 IF the task is complete THEN
-choose the marker "[x]"</p>
-<p class=lesson-text>ELSE
+choose the marker "[x]"
+ELSE
 choose the marker "[ ]"
 END IF
 RETURN the marker, a space and the title
-END FUNCTION</p>
-<p class=lesson-text>FUNCTION count(tasks)
+END FUNCTION
+
+FUNCTION count(tasks)
 set the counter to zero
 FOR EACH task in tasks
 IF the task is complete THEN
@@ -132,36 +134,24 @@ add one to the counter
 END IF
 END FOR
 RETURN the counter
-END FUNCTION</p>
-<p class=lesson-text>Worked example
-Consider Task(4L, "Plan", false). Predict the marker before reading the next line.</p><pre class=lesson-code><code>val marker = if (task.isCompleted) "[x]" else "[ ]"</code></pre><p class=lesson-text>Here, if produces a value that is stored in marker. The condition is false, so the selected marker is "[ ]". The statement return "$marker ${task.title}" returns "[ ] Plan".</p>
-<p class=lesson-text>For the statuses false, true, true, start the counter at 0. Cover the following result and write down the counter after each iteration. The successive values are 0, 1 and 2. The function returns 2 after the loop and main displays 2/3.</p>
-<p class=lesson-text>Understanding the solution
-First, main loops through the list. For each task, main calls formatTask, which chooses the marker and returns the complete label as a String. main immediately displays that label. After this loop, main calls countCompleted, which creates a single Int counter before looping through the list again. Each true status increases it by one. Once the loop ends, return passes the final count back to main. Finally, main displays the summary by combining the completed count with tasks.size. The same calculation works when no tasks are present.</p>
-<p class=lesson-text>The supplied code uses the Kotlin standard library and requires no additional imports or external dependencies.</p><div class=lesson-analogie>
-<span class=lesson-analogie__label>An analogy</span><p class=lesson-text>Imagine reviewing a work checklist on paper. Draw a box beside each title and check off completed tasks. On a separate line, make a tally mark for each checked box. At the end, compare the number of tally marks with the total number of tasks on the checklist. The two functions perform these same two actions.</p></div></section>
-<section id=tab-exercise class="lesson-panel"><h3 class=detail-block__title>Display today’s tasks and progress summary</h3><p class=lesson-text>Imagine preparing a daily handover for a team based in Luxembourg. Your first console version of TaskFlow uses three fictional tasks. The starter program displays their titles and a summary of 0/3. Your job is to make each task’s status visible and calculate the actual summary. Use only the fictional data provided.</p>
-<h3 class=detail-block__title>Your turn</h3><p class=lesson-text>1. Review the challenge (5 min)
-Save your solution from lesson 0.2.2 separately. For this challenge, use a new Main.kt file containing the supplied starter code and run it in your Kotlin console environment. Reuse only the counting logic from the previous lesson, this time with a list of tasks. Identify the two functions to complete. The initial output should be Read, Write, Review and 0/3 on separate lines.</p>
-<p class=lesson-text>2. Prepare the pseudocode (10 min)
-Write the steps for choosing a marker and counting completed tasks. Identify the inputs and return value of each function. Compare your approach with the pseudocode in the theory section.</p>
-<p class=lesson-text>3. Follow the worked example (10 min)
-Use the Kotlin notation guide to identify the title and status of Task(4L, "Plan", false). Predict its formatted label. Trace the counter on paper for false, true, true. If working in pairs, have one person predict the values and the other explain each change, then switch roles for the original data. You can also complete both roles independently.</p>
-<p class=lesson-text>4. Complete Main.kt (25 min)
-Keep the supplied Task model and main function. In formatTask, choose the marker according to isCompleted. Return the marker followed by a space and the title. Omit the description. In countCompleted, initialize a counter before the loop, visit each task and add one only when the task is complete. Return the counter after the loop. Keep all output in main. Use the hints progressively if needed.</p>
-<p class=lesson-text>5. Check the results (10 min)
-Run the completed program. With the original data, the console must display exactly these four lines in this order.
-[x] Read
-[ ] Write
-[x] Review
-2/3</p>
-<p class=lesson-text>Check that Draft is absent and that neither function contains hardcoded titles or totals. Temporarily change Write to true. Its line must become "[x] Write" and the summary must become 3/3. Set all three statuses to false and check for three empty boxes and 0/3. Replace the entire list declaration with val tasks = emptyList&lt;Task&gt;(). This creates a list containing no tasks. Only 0/0 should appear. Restore the original data.</p>
-<p class=lesson-text>Optional challenge if time permits during this step — Add a function remainingTasks(total: Int, completed: Int): Int that subtracts the completed count from the total. Call it from main using tasks.size and countCompleted(tasks). Display the result on an additional line. Expect 1 with the original data and 0 with the empty list. Remove the additional output before checking the four required lines again.</p>
-<p class=lesson-text>6. Complete the quiz (5 min)
-Answer the three questions independently. Justify your answers using the status, the position of return and the number of tasks.</p>
-<p class=lesson-text>7. Review and correct your work (5 min)
-Compare each line with the expected output. A difference gives you a starting point for investigation. If the markers differ, review formatTask. If only the summary differs, trace the counter after each iteration. Compare your code with the solution, correct any differences that affect the result and run it again. Explain why return count comes after the loop. Submit Main.kt with the original data and the four required output lines.</p>
-<span class=lesson-code-label>Starting point</span><pre class=lesson-code><code>// Main.kt
+END FUNCTION</code></pre>
+<h3 class=topic><span>05</span>Worked example</h3>
+<p class=lesson-text>Consider Task(4L, "Plan", <code>false</code>). Predict the marker before reading the next line.</p>
+<pre class=lesson-code><code>val marker = if (task.isCompleted) "[x]" else "[ ]"</code></pre>
+<p class=lesson-text>Here, if produces a value that is stored in marker. The condition is <code>false</code>, so the selected marker is "[ ]". The statement return "$marker ${task.title}" returns "[ ] Plan".</p>
+<p class=lesson-text>For the statuses <code>false</code>, <code>true</code>, <code>true</code>, start the counter at 0. Cover the following result and write down the counter after each iteration. The successive values are 0, 1 and 2. The function returns 2 after the loop and main displays 2/3.</p>
+<h4>Understanding the solution</h4>
+<p class=lesson-text>First, main loops through the list. For each task, main calls formatTask, which chooses the marker and returns the complete label as a <code>String</code>. main immediately displays that label. After this loop, main calls countCompleted, which creates a single <code>Int</code> counter before looping through the list again.</p>
+<p class=lesson-text>Each <code>true</code> status increases it by one. Once the loop ends, return passes the final count back to main. Finally, main displays the summary by combining the completed count with tasks.size. The same calculation works when no tasks are present.</p>
+<p class=lesson-text>The supplied code uses the Kotlin standard library and requires no additional imports or external dependencies.</p>
+<aside class=lesson-analogie><h3>An analogy</h3><p class=lesson-text>Imagine reviewing a work checklist on paper. Draw a box beside each title and check off completed tasks. On a separate line, make a tally mark for each checked box. At the end, compare the number of tally marks with the total number of tasks on the checklist.</p>
+<p class=lesson-text>The two functions perform these same two actions.</p></aside>
+<a class=lesson-next href="#tab-exercise">Start the exercise →</a>
+</div></section>
+<section id=tab-exercise class="lesson-panel"><div class=study>
+<h2>Display today’s tasks and progress summary</h2><p class=lesson-text>Imagine preparing a daily handover for a team based in Luxembourg. Your first console version of TaskFlow uses three fictional tasks. The starter program displays their titles and a summary of 0/3. Your job is to make each task’s status visible and calculate the actual summary.</p>
+<p class=lesson-text>Use only the fictional data provided.</p>
+<details class=starter open><summary>Starting point</summary><pre class=lesson-code><code>// Main.kt
 data class Task(
     val id: Long,
     val title: String,
@@ -189,11 +179,52 @@ fun main() {
     }
 
     println("${countCompleted(tasks)}/${tasks.size}")
-}</code></pre>
-<h3 class=lesson-hints__title>Hints</h3><p class=lesson-text>1. Separate the two questions. Which marker belongs to a given task? How many tasks have isCompleted set to true?</p>
-<p class=lesson-text>2. In formatTask, store the result of if in a variable named marker. In countCompleted, declare var count = 0 before the loop to keep the running total between iterations. Reuse the loop structure provided in main.</p>
-<p class=lesson-text>3. Use val marker = if (task.isCompleted) "[x]" else "[ ]", followed by return "$marker ${task.title}". Inside for (task in tasks), write if (task.isCompleted) { count = count + 1 }. Place return count after the closing brace of the loop.</p>
-<details><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
+}</code></pre></details>
+<div class=practice-plan><h3>Lesson plan</h3><span>7 steps · 70 min</span></div>
+<section class=practice-step>
+<h4><span class=step-index>1</span><span>Prepare the console challenge</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Save your solution from lesson 0.2.2 separately. For this challenge, use a new <code>Main.kt</code> file containing the supplied starter code and run it in your Kotlin console environment. Reuse only the counting logic from the previous lesson, this time with a list of tasks.</p>
+<p class=lesson-text>Identify the two functions to complete. The initial output should be Read, Write, Review and 0/3 on separate lines.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>2</span><span>Plan the markers and completion count</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Write the steps for choosing a marker and counting completed tasks. Identify the inputs and return value of each function. Compare your approach with the pseudocode in the theory section.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>3</span><span>Read a task and format its label</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Use the Kotlin notation guide to identify the title and status of Task(4L, "Plan", <code>false</code>). Predict its formatted label. Trace the counter on paper for <code>false</code>, <code>true</code>, <code>true</code>. If working in pairs, have one person predict the values and the other explain each change, then switch roles for the original data.</p>
+<p class=lesson-text>You can also complete both roles independently.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>4</span><span>Implement the two functions in Main.kt</span><span class=step-time>25 min</span></h4>
+<p class=lesson-text>Keep the supplied Task model and main function. In formatTask, choose the marker according to <code>isCompleted</code>. Return the marker followed by a space and the title. Omit the description. In countCompleted, initialize a counter before the loop, visit each task and add one only when the task is complete.</p>
+<p class=lesson-text>Return the counter after the loop. Keep all output in main. Use the hints progressively if needed.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>5</span><span>Verify the list and progress total</span><span class=step-time>10 min</span></h4>
+<p class=lesson-text>Run the completed program. With the original data, the console must display exactly these four lines in this order.</p>
+<h5>Expected output</h5>
+<pre class=lesson-code><code>[x] Read
+[ ] Write
+[x] Review
+2/3</code></pre>
+<p class=lesson-text>Check that Draft is absent and that neither function contains hardcoded titles or totals. Temporarily change Write to <code>true</code>. Its line must become "[x] Write" and the summary must become 3/3. Set all three statuses to <code>false</code> and check for three empty boxes and 0/3.</p>
+<p class=lesson-text>Replace the entire list declaration with <code>val</code> tasks = emptyList&lt;Task&gt;(). This creates a list containing no tasks. Only 0/0 should appear. Restore the original data.</p>
+<h5>Optional challenge if time permits during this step</h5>
+<p class=lesson-text>Add a function remainingTasks(total: <code>Int</code>, completed: <code>Int</code>): <code>Int</code> that subtracts the completed count from the total. Call it from main using tasks.size and countCompleted(tasks). Display the result on an additional line.</p>
+<p class=lesson-text>Expect 1 with the original data and 0 with the empty list. Remove the additional output before checking the four required lines again.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>6</span><span>Quiz on lists and functions</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Answer the three questions independently. Justify your answers using the status, the position of return and the number of tasks.</p>
+</section>
+<section class=practice-step>
+<h4><span class=step-index>7</span><span>Locate the first unexpected line</span><span class=step-time>5 min</span></h4>
+<p class=lesson-text>Compare each line with the expected output. A difference gives you a starting point for investigation. If the markers differ, review formatTask. If only the summary differs, trace the counter after each iteration. Compare your code with the solution, correct any differences that affect the result and run it again.</p>
+<p class=lesson-text>Explain why return count comes after the loop. Submit <code>Main.kt</code> with the original data and the four required output lines.</p>
+</section>
+<h3>Hints</h3><details><summary>Hint 1</summary><p class=lesson-text>Separate the two questions. Which marker belongs to a given task? How many tasks have <code>isCompleted</code> set to <code>true</code>?</p></details><details><summary>Hint 2</summary><p class=lesson-text>In formatTask, store the result of if in a variable named marker. In countCompleted, declare <code>var</code> count = 0 before the loop to keep the running total between iterations. Reuse the loop structure provided in main.</p></details><details><summary>Hint 3</summary><p class=lesson-text>Use <code>val</code> marker = if (task.isCompleted) "[x]" else "[ ]", followed by return "$marker ${task.title}". Inside for (task in tasks), write if (task.isCompleted) { count = count + 1 }. Place return count after the closing brace of the loop.</p></details>
+<details class=solution><summary>Solution</summary><pre class=lesson-code><code>// Main.kt
 data class Task(
     val id: Long,
     val title: String,
@@ -228,7 +259,9 @@ fun main() {
     }
 
     println("${countCompleted(tasks)}/${tasks.size}")
-}</code></pre></details></section>
+}</code></pre></details>
+<a class=lesson-next href="#tab-quiz">Take the quiz →</a>
+</div></section>
 <section id=tab-quiz class="lesson-panel"><div class=lesson-quiz><div class=quiz-question>
 <h4 class=quiz-question__title><span class=quiz-question__num>1</span><span>What should formatTask return for Task(8L, "Call", false)?</span></h4>
 <div class=quiz-question__options><button class=quiz-option data-correct=false type=button>
