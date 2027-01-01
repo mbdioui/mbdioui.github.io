@@ -311,7 +311,46 @@
   padding-block: 1rem;
   background: white;
 }
-.formation-page .study-nav .lesson-tabs { position: static; }
+.lesson-content > .container:has(.study-nav) {
+  container: lesson / inline-size;
+}
+.formation-page .study-nav .lesson-tabs {
+  position: static;
+  justify-content: center;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.formation-page .study-nav .lesson-tabs__btn {
+  justify-content: center;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@container lesson (max-width: 60rem) {
+  .formation-page .study-nav .lesson-tabs__btn { padding-inline: .8rem; }
+}
+@container lesson (max-width: 52rem) {
+  /* Three short labels, then more room for Common errors and Summary. */
+  .formation-page .study-nav .lesson-tabs {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    width: 100%;
+    border-radius: 2rem;
+  }
+  .formation-page .study-nav .lesson-tabs__btn {
+    grid-column: span 4;
+    min-height: 4.4rem;
+    padding: .6rem .3rem;
+    border-radius: 1.4rem;
+  }
+  .study-nav .lesson-tabs__btn[href="#tab-errors"] { grid-column: span 7; }
+  .study-nav .lesson-tabs__btn[href="#tab-resume"] { grid-column: span 5; }
+  .formation-page .lesson-panel { scroll-margin-top: calc(var(--header-height-mobile) + 14rem); }
+}
+@container lesson (max-width: 36rem) {
+  .study-nav .lesson-tabs__btn i { display: none; }
+}
 @media (max-width: 900px) {
   .study-nav { top: var(--header-height-mobile); }
 }
