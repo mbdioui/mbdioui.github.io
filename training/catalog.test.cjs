@@ -15,6 +15,21 @@ async function checkStudy(page, links, suffix) {
     assert.ok(await theory.locator('h3.topic').count() >= 2, url);
     assert.equal(await theory.locator('.outline a').count(), await theory.locator('h3.topic').count());
     assert.equal(await theory.locator('.concept li').count(), 3);
+    const diagram = theory.locator('.tf-diagram.dv-ready');
+    await diagram.waitFor({state:'visible'});
+    const switches = diagram.locator('.dv-switch button');
+    const count = await switches.count();
+    assert.ok(count >= 2);
+    assert.equal(await diagram.locator('.dv-scene').count(), count);
+    for (let i=0; i<count; i++) {
+      await switches.nth(i).click();
+      assert.equal(await switches.nth(i).getAttribute('aria-pressed'),'true');
+      assert.equal(await diagram.locator('.dv-scene:visible').count(),1);
+      assert.ok(await diagram.locator('.dv-scene').nth(i).isVisible());
+    }
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await switches.first().getAttribute('aria-pressed'),'true');
+    assert.ok(await diagram.locator('.dv-scene').first().isVisible());
     assert.equal(await theory.locator('.prereq').count(), 1, url);
     const lessonDuration = parseInt(await page.locator('.lesson-hero-meta__value').first().textContent());
     const steps = page.locator('.practice-step');
@@ -199,6 +214,8 @@ async function check(page, suffix) {
     assert.equal((lesson.match(/id=tab-/g) || []).length, i < 10 ? 5 : 0);
     assert.equal((lesson.match(/data-correct=true/g) || []).length, i < 10 ? 3 : 0);
     assert.equal(lesson.includes('class=formation-access>'), i >= 10);
+    assert.equal(lesson.includes('class="tf-diagram"'), i < 10);
+    assert.equal(lesson.includes('lesson-diagrams.js'), i < 10);
   }
   const modules = new Set(links.map(l => l.group));
   assert.equal(modules.size, 18);

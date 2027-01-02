@@ -1,0 +1,124 @@
+/* A self-contained drawing surface shared by the public reader and trainer. */
+figure.tf-diagram {
+  --dv-ink:#132d49;--dv-blue:#235c9c;--dv-green:#006448;
+  --dv-rule:#c9dbe5;--dv-paper:#f4f9fc;--dv-mint:#dcf6ec;
+  container-type:inline-size;
+  background:white;color:var(--dv-ink);border:1px solid var(--dv-rule);
+  border-radius:16px;overflow:hidden;text-align:left;overflow-wrap:anywhere;
+  margin:20px auto 28px;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.tf-diagram * {box-sizing:border-box}
+.tf-diagram figcaption {color:var(--dv-ink);padding:19px 22px 0;font-size:20px;font-weight:720;letter-spacing:-.025em;line-height:1.28;text-wrap:balance}
+.tf-diagram .dv-switch {display:none;margin:14px 22px 18px;gap:6px;flex-wrap:wrap}
+.tf-diagram.dv-ready .dv-switch {display:flex}
+.tf-diagram .dv-switch button {
+  appearance:none;border:1px solid #bfceda;background:white;color:#234260;
+  min-height:40px;padding:8px 14px;cursor:pointer;text-align:center;max-width:100%;
+  border-radius:9px;font:600 15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:0;text-transform:none;touch-action:manipulation;
+}
+.tf-diagram .dv-switch button:hover {border-color:var(--dv-green);background:#effaf7}
+.tf-diagram .dv-switch button[aria-pressed=true] {background:var(--dv-green);border-color:var(--dv-green);color:white;box-shadow:inset 0 -3px #003729}
+.tf-diagram .dv-switch button:focus-visible {outline:3px solid #3268b2;outline-offset:2px}
+.tf-diagram .dv-fallback {display:block;margin:16px 22px 10px}
+.tf-diagram.dv-ready .dv-fallback,.tf-diagram .dv-scene[hidden] {display:none!important}
+.tf-diagram .dv-plot {
+  padding:28px 22px;background:radial-gradient(#d5e4ed .8px,transparent 1px) 0 0/15px 15px,var(--dv-paper);
+  border-block:1px solid #dae7ef;line-height:1.35;
+}
+.tf-diagram .dv-note {padding:16px 22px;display:flex;align-items:flex-start;gap:12px;line-height:1.55;color:#29445c}
+.tf-diagram .dv-note::before {content:"";flex:none;width:4px;align-self:stretch;border-radius:4px;background:#13a17b}
+.tf-diagram svg.dv-icon {display:block;width:46px;height:46px;margin:0 auto 10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;color:var(--dv-blue)}
+.tf-diagram .dv-flow,.tf-diagram .dv-change {display:grid;align-items:center;text-align:center;grid-template-columns:1fr 8% 1fr 8% 1fr}
+.tf-diagram .dv-change {grid-template-columns:1fr 29% 1fr}
+.tf-diagram .dv-node {text-align:center;min-width:0}
+.tf-diagram .dv-node b,.tf-diagram .dv-node span {display:block}
+.tf-diagram .dv-node span {color:#364e65;margin-top:3px;font-size:15px}
+.tf-diagram .dv-flow .dv-node:last-child :is(svg,b),.tf-diagram .dv-loop .dv-node:last-child :is(svg,b) {color:var(--dv-green)}
+.tf-diagram .dv-flow i,.tf-diagram .dv-action i {position:relative;display:block;height:2px;background:#547491;margin-inline:4px}
+.tf-diagram i::after {position:absolute;content:"";height:9px;width:9px;right:0;top:-4px;transform:rotate(45deg);border:solid #547491;border-width:2px 2px 0 0}
+.tf-diagram .dv-action {color:var(--dv-blue);padding:0 10px;font-size:14px;font-weight:650}
+.tf-diagram .dv-action i {margin-top:12px}
+.tf-diagram .dv-action svg {width:30px;height:30px}
+.tf-diagram .dv-record {background:white;border:1px solid #b6cadd;border-radius:12px;padding:16px;min-width:0;text-align:left}
+.tf-diagram .dv-record>div {display:flex;justify-content:space-between;color:#435e77;font-size:14px}
+.tf-diagram .dv-record strong {display:block;margin:10px 0 12px;font-size:17px}
+.tf-diagram .dv-record span {display:inline-block;background:var(--dv-paper);padding:4px 9px;border-radius:5px;font:600 15px/1.35 ui-monospace,Menlo,monospace}
+.tf-diagram .dv-record:last-child {border-color:#5eb49f}
+.tf-diagram .dv-record:last-child span,.tf-diagram .dv-record:last-child strong {color:var(--dv-green)}
+.tf-diagram .dv-record:last-child span {background:var(--dv-mint)}
+.tf-diagram .dv-fork {display:grid;grid-template-columns:32% 1fr;align-items:center}
+.tf-diagram .dv-paths {position:relative;padding-left:14%}
+.tf-diagram .dv-paths::before,.tf-diagram .dv-option::before {content:"";position:absolute;top:50%;height:2px;background:#a0b7cb;right:100%;width:8%}
+.tf-diagram .dv-paths::before {left:0;width:7.3%}
+.tf-diagram .dv-option {position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-block:8px;
+  padding:12px 32px 12px 14px;background:white;border:1px solid #bdd0de;color:#405872;border-radius:10px;font-size:15px;min-height:52px}
+.tf-diagram .dv-option::after {content:"";position:absolute;left:calc(-8% - 1px);height:calc(100% + 11px);top:50%;border-left:2px solid #a0b7cb}
+.tf-diagram .dv-option:last-child::after {display:none}
+.tf-diagram .dv-option.dv-on {box-shadow:0 0 0 1px var(--dv-green);border-color:var(--dv-green);background:var(--dv-mint);color:var(--dv-green)}
+.tf-diagram .dv-on::before {background:var(--dv-green);height:3px}
+.tf-diagram .dv-option strong {position:absolute;right:10px;font-size:18px}
+.tf-diagram .dv-option span {text-align:right;font-weight:600}
+.tf-diagram .dv-loop {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 68px;max-width:600px;margin:auto}
+.tf-diagram .dv-loop .dv-node {position:relative;display:flex;align-items:center;gap:12px;text-align:left}
+.tf-diagram .dv-loop svg {margin:0;flex:none;width:38px;height:38px}
+.tf-diagram .dv-loop .dv-node:last-child {grid-row:2;grid-column:1}
+.tf-diagram .dv-loop .dv-node::after {position:absolute;font:26px/1 sans-serif;color:var(--dv-blue)}
+.tf-diagram .dv-loop .dv-node:first-child::after {content:"→";left:calc(100% + 21px)}
+.tf-diagram .dv-loop .dv-node:nth-child(2)::after {content:"↓";left:40%;top:calc(100% + 9px)}
+.tf-diagram .dv-loop .dv-node:nth-child(3)::after {content:"←";right:calc(100% + 21px)}
+.tf-diagram .dv-loop .dv-node:last-child::after {content:"↑";left:40%;bottom:calc(100% + 9px)}
+.tf-diagram .dv-bars {display:grid;gap:14px}
+.tf-diagram .dv-bars>div {display:grid;grid-template-columns:25% 1fr 21%;gap:12px;align-items:center;font-size:15px}
+.tf-diagram .dv-bars strong {font-variant-numeric:tabular-nums;color:var(--dv-green)}
+.tf-diagram .dv-bars svg {width:100%;height:18px;stroke:none;fill:#d7e5ee}
+.tf-diagram .dv-bars rect+rect {fill:#087c68}
+.tf-diagram .dv-seq {display:flex;gap:0;align-items:flex-start}
+.tf-diagram .dv-seq>div {min-width:0;text-align:center;position:relative;flex:1}
+.tf-diagram .dv-seq>div:not(:last-child)::after {content:"";height:3px;background:#7da9bf;position:absolute;left:50%;top:9px;width:100%}
+.tf-diagram .dv-seq b {display:block;padding-inline:3px;font-size:15px}
+.tf-diagram .dv-seq b::before {content:"";box-sizing:border-box;z-index:1;position:relative;width:20px;height:20px;margin:0 auto 12px;display:block;border-radius:50%;border:5px solid var(--dv-blue);background:white}
+.tf-diagram .dv-seq>div:last-child b::before {border-color:var(--dv-green);background:var(--dv-mint)}
+.tf-diagram .dv-seq span {display:block;color:var(--dv-green);font-weight:650;margin-top:6px;padding:0 3px}
+@container (max-width:560px) {
+  .tf-diagram figcaption {padding:16px 14px 0;font-size:18px}
+  .tf-diagram .dv-switch {margin:12px 14px 14px}
+  .tf-diagram .dv-switch button {font-size:14px;padding:8px 10px;flex:1 1 auto}
+  .tf-diagram .dv-note {padding:14px;font-size:15px}
+  .tf-diagram .dv-plot {padding:20px 14px}
+  .tf-diagram .dv-flow,.tf-diagram .dv-change,.tf-diagram .dv-fork {grid-template-columns:1fr;gap:6px}
+  .tf-diagram .dv-node {display:flex;align-items:center;gap:14px;text-align:left}
+  .tf-diagram .dv-node svg {margin:0;width:38px;height:38px;flex:none}
+  .tf-diagram .dv-flow i {width:19px;margin:9px;transform:rotate(90deg)}
+  .tf-diagram .dv-action {display:flex;align-items:center;gap:12px;text-align:left;padding-block:4px}
+  .tf-diagram .dv-action svg {display:none}
+  .tf-diagram .dv-action i {order:-1;width:20px;flex:none;transform:rotate(90deg);margin:12px 0}
+  .tf-diagram .dv-record {padding:12px 14px}
+  .tf-diagram .dv-record strong {margin:6px 0;font-size:16px}
+  .tf-diagram .dv-paths {padding-left:22px}
+  .tf-diagram .dv-paths::before {left:7px;top:-2px;height:40px;width:2px}
+  .tf-diagram .dv-option {padding:9px 24px 9px 10px;flex-wrap:wrap;font-size:14px;gap:4px}
+  .tf-diagram .dv-option::before {width:16px}
+  .tf-diagram .dv-option::after {left:-16px}
+  .tf-diagram .dv-option strong {right:5px}
+  .tf-diagram .dv-bars>div {grid-template-columns:1fr auto;gap:5px}
+  .tf-diagram .dv-bars svg {grid-column:1/-1;grid-row:2;height:13px}
+  .tf-diagram .dv-loop {column-gap:34px}
+  .tf-diagram .dv-loop .dv-node {display:block;text-align:center;font-size:14px}
+  .tf-diagram .dv-loop svg {margin:0 auto 8px}
+  .tf-diagram .dv-loop .dv-node span {font-size:14px}
+  .tf-diagram .dv-loop .dv-node:first-child::after {left:calc(100% + 4px);top:10%}
+  .tf-diagram .dv-loop .dv-node:nth-child(3)::after {right:calc(100% + 4px);top:10%}
+  .tf-diagram .dv-seq {display:grid;gap:0}
+  .tf-diagram .dv-seq>div {display:grid;grid-template-columns:1fr 1fr;text-align:left;align-items:start;gap:8px;padding-bottom:18px}
+  .tf-diagram .dv-seq>div:last-child {padding-bottom:0}
+  .tf-diagram .dv-seq>div:not(:last-child)::after {left:9px;top:8px;width:3px;height:100%}
+  .tf-diagram .dv-seq b {display:flex;align-items:flex-start;gap:10px;padding:0}
+  .tf-diagram .dv-seq b::before {margin:0;flex:none}
+  .tf-diagram .dv-seq span {margin:0;font-size:15px}
+}
+@media print {
+  .tf-diagram.dv-ready .dv-switch {display:none}
+  .tf-diagram.dv-ready .dv-fallback,.tf-diagram.dv-ready .dv-scene[hidden] {display:block!important}
+  .tf-diagram .dv-scene {break-inside:avoid}
+}

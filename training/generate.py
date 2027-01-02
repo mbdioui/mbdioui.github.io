@@ -12,6 +12,7 @@ from pathlib import Path
 from random import Random
 from string import Template
 from urllib.parse import quote
+from visuals import public_diagram
 
 source = Path('Supports')
 catalog = (source / 'Sommaire.html').read_text()
@@ -571,8 +572,9 @@ def full_lesson(num, theory, analogy, summary, onward, workshop_rows):
     theory_html = f'''<div class=study>
 <h2>{lead}</h2>
 <details class=outline><summary>{tr("In this lesson","Dans cette leçon")}</summary><ol>{''.join(topics)}</ol></details>
-<figure class=concept><figcaption>{escape(tr(*review["caption"]))}</figcaption><ol>{flow}</ol></figure>
+{public_diagram(num, lang)}
 {reading}
+<figure class=concept><figcaption>{escape(tr(*review["caption"]))}</figcaption><ol>{flow}</ol></figure>
 <aside class=lesson-analogie><h3>{tr("An analogy","Une image pour comprendre")}</h3>{prose(analogy[:boundary])}</aside>{example}
 <a class=lesson-next href="#tab-exercise">{tr("Start the exercise","Passer à l’exercice")} →</a>
 </div>'''
@@ -750,7 +752,12 @@ def render_lesson(index, num, duration):
 <div class=formation-access__actions>{action}</div></div></div>'''
     main = template.substitute(locals(), tabs=nav, suffix=suffix,
         back=tr('Back to lessons','Retour aux leçons'))
-    Path(url(num)[1:]).write_text(layout.substitute(main=main, title=f'{num} · {heading}', goal=goal))
+    page = layout.substitute(main=main, title=f'{num} · {heading}', goal=goal)
+    if free:
+        page = page.replace('<body>', '<link rel=stylesheet href=/lesson-diagrams.css>'
+                            '<script defer src=/lesson-diagrams.js></script><body>', 1)
+        assert page.count('lesson-diagrams.js') == 1
+    Path(url(num)[1:]).write_text(page)
     return card
 
 
